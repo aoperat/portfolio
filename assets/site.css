@@ -271,3 +271,11 @@ ul { padding: 0; list-style: none; }
   .graph li.done .wire i { animation-name: pkt-y; }
   @keyframes pkt-y { 0% { top: 0; opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 }
+
+/* language switch and English page adjustments */
+.top nav a.lang { margin-left: 8px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; align-self: center; }
+.top nav a.lang:hover { border-color: var(--ink); }
+html[lang="en"] body { word-break: normal; }
+html[lang="en"] .more li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 150px; }
+@media (max-width: 760px) { html[lang="en"] .more li { grid-template-columns: minmax(0, 1fr); } }
+html[lang="en"] .pile .fix::before { content: "Built  "; }

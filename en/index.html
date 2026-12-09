@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jonghwan Lee — I build what I wish existed</title>
+<meta name="description" content="Sample portfolio of Jonghwan Lee, a full-stack developer who turns everyday and workplace annoyances into software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="ko" href="../">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#top">Jonghwan Lee</a>
+    <nav aria-label="Parts">
+      <a data-part="ai" href="#ai">AI</a>
+      <a data-part="auto" href="#auto">Automation</a>
+      <a data-part="small" href="#small">Small fixes</a>
+      <a data-part="big" href="#big">Big fixes</a>
+      <a href="#about">About</a>
+      <a class="lang" href="../" lang="ko" hreflang="ko">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>I build what I wish existed.</h1>
+      <p class="lede">Restaurants post their weekly menus on blogs, so a workflow collects them for me. Card payment texts now write themselves into my budget sheet. To most people these are passing annoyances. To me they are the next thing to build.</p>
+      <p class="who"><strong>Jonghwan Lee</strong>, full-stack developer. I spent 6 years and 9 months building university administration and academic systems, and I live in Busan, South Korea.</p>
+    </div>
+    <div class="pile" aria-label="Annoyances and what I built for them">
+      <a href="#projecthub" style="--i:0;--note:var(--note-ai)"><span class="gripe"><span>Tasks get buried in mail and chat</span></span><span class="fix">ProjectHub</span></a>
+      <a href="#gage" style="--i:1;--note:var(--note-auto)"><span class="gripe"><span>Typing every card payment again</span></span><span class="fix">Automatic budget log</span></a>
+      <a href="#centumbob" style="--i:2;--note:var(--note-auto)"><span class="gripe"><span>Every restaurant posts its menu somewhere else</span></span><span class="fix">Centum Bob</span></a>
+      <a href="#deploy" style="--i:3;--note:var(--note-auto)"><span class="gripe"><span>Logging into the server for every deploy</span></span><span class="fix">Deploy with one push</span></a>
+      <a href="#clipboard" style="--i:4;--note:var(--note-small)"><span class="gripe"><span>What I copied is gone again</span></span><span class="fix">Clipboard slots</span></a>
+      <a href="#tagc" style="--i:5;--note:var(--note-big)"><span class="gripe"><span>Taxi apps are too hard for my parents</span></span><span class="fix">tag-c</span></a>
+      <a href="#myworkona" style="--i:6;--note:var(--note-small)"><span class="gripe"><span>Where did that tab go</span></span><span class="fix">MyWorkona</span></a>
+      <a href="#smileday" style="--i:7;--note:var(--note-small)"><span class="gripe"><span>I haven't smiled once today</span></span><span class="fix">SmileDay</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ AI ═════════ -->
+<section class="part" id="ai" data-part="ai">
+  <div class="wrap">
+    <div class="part-head">
+      <div><h2>AI</h2></div>
+      <p>I hand AI the reading and sorting that people used to do, and keep a person on the final check. It started in 2023 with a hotkey that called ChatGPT.</p>
+    </div>
+    <article class="case" id="projecthub">
+      <div class="memo"><p>Tasks get buried in mail and chat</p><small>And someone still has to write the meeting minutes</small></div>
+      <div class="made">
+        <h3>ProjectHub <span>2025-09 to now, in use at work</span></h3>
+        <p class="sum">An internal work management service that gathers tasks from mail and chat in one place and pulls decisions and action items out of meeting recordings. I planned it, built it and run it on my own.</p>
+        <ol class="graph" aria-label="From meeting recording to minutes">
+          <li data-kind="in"><b>Input</b><span>Upload the recording</span></li>
+          <li data-kind="ai"><b>AI</b><span>Transcribe and separate speakers</span></li>
+          <li data-kind="human"><b>Person</b><span>Name the speakers</span></li>
+          <li data-kind="ai"><b>AI</b><span>Extract decisions, opinions, tasks</span></li>
+          <li data-kind="human"><b>Person</b><span>Review and apply</span></li>
+        </ol>
+        <ul class="points">
+          <li>The AI cites evidence only by line number. Code pulls the timestamps and quotes from the transcript</li>
+          <li>An evaluation script measures how much of a human-written set of minutes the AI draft finds</li>
+          <li>The scheduling chatbot locks each conversation, so a repeated request is recorded once</li>
+          <li>Mail and chat are sorted by rules, not AI. AI runs only when a person asks for it</li>
+        </ul>
+        <dl class="facts">
+          <dt>Stack</dt><dd>Next.js 15, PostgreSQL, Azure OpenAI, Azure Speech, LangGraph.js, Microsoft Graph</dd>
+          <dt>Record</dt><dd>1,224 commits, 2025-09-09 to 2026-12-07. A company tool, so the code and screens are private</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="case" id="studio">
+      <div class="memo"><p>Parenting advice contradicts itself</p><small>Comparing overlapping articles one by one</small></div>
+      <div class="made">
+        <h3>Agizip Studio <span>2026-11</span></h3>
+        <p class="sum">AI splits collected articles into single claims and suggests how the claims relate. Anything about health, safety, money or deadlines is published only after a person approves it.</p>
+        <ol class="graph" aria-label="From collection to publishing">
+          <li data-kind="in"><b>Input</b><span>Collect links and source text</span></li>
+          <li data-kind="ai"><b>AI</b><span>Claude splits text into claims</span></li>
+          <li data-kind="code"><b>Code</b><span>Find similar claims</span></li>
+          <li data-kind="ai"><b>AI</b><span>Claude suggests relations</span></li>
+          <li data-kind="human"><b>Person</b><span>Review and approve</span></li>
+        </ol>
+        <dl class="facts">
+          <dt>Stack</dt><dd>Anthropic SDK (structured output), Voyage embeddings, Supabase (pgvector), Next.js 16</dd>
+          <dt>Record</dt><dd>128 commits, latest 2026-11-25. Private repository</dd>
+        </dl>
+      </div>
+    </article>
+
+    <div class="more">
+      <h3>More work with AI</h3>
+      <ul>
+        <li><span class="g">Hundreds of old screens to port by hand</span><span class="m"><strong>Legacy system migration</strong> One agent ports old screens to the new structure and a separate agent verifies them. Company work</span><span class="y">2026-02 to now</span></li>
+        <li><span class="g">Product sourcing decided by gut feeling</span><span class="m"><strong>Product finder</strong> Cost and scores come from rules, AI only translates and assesses risk, a person decides</span><span class="y">2026-09</span></li>
+        <li><span class="g">Recordings are hard to revisit</span><span class="m"><strong>recode</strong> Transcribes on my own PC, separates speakers and summarizes by recording type</span><span class="y">2026-07 to 08</span></li>
+        <li><span class="g">Videos have no Korean subtitles</span><span class="m"><strong>Subtitle generator</strong> Speech recognition, then translation. Automatic subtitles for lecture videos were delivered at work</span><span class="y">2025-11 to 2026-07</span></li>
+        <li><span class="g">Too many AI sessions to keep track of</span><span class="m"><strong>agentsDash</strong> Shows the state of several Claude Code sessions on one screen and on my phone. 86 commits</span><span class="y">2026-04 to 05</span></li>
+        <li><span class="g">Typing the same prompt into ChatGPT</span><span class="m"><strong><a href="https://github.com/aoperat/chatgpt">ChatGPT hotkeys</a></strong> Hotkeys that type proofreading and summary prompts. My first AI tool</span><span class="y">2023-02</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Automation ═════════ -->
+<section class="part" id="auto" data-part="auto">
+  <div class="wrap">
+    <div class="part-head">
+      <div><h2>Automation</h2></div>
+      <p>If I do something twice, it becomes a script. The habit goes back to 2013, when I automated process monitoring with macros on a factory floor.</p>
+    </div>
+
+    <article class="case" id="gage">
+      <div class="memo"><p>Typing every card payment again</p><small>Reading the text, then copying it into the budget</small></div>
+      <div class="made">
+        <h3>Automatic budget log <span>2026-11, in use</span></h3>
+        <p class="sum">When a card payment text arrives, it lands in my budget sheet in date order, already categorized.</p>
+        <ol class="graph" aria-label="How it runs">
+          <li data-kind="in"><b>Input</b><span>Card payment text arrives</span></li>
+          <li data-kind="code"><b>Code</b><span>iPhone Shortcut forwards it</span></li>
+          <li data-kind="code"><b>Code</b><span>Read amount and merchant</span></li>
+          <li data-kind="ai"><b>AI</b><span>Categorize if the merchant is new</span></li>
+          <li data-kind="code"><b>Code</b><span>Insert at the right date row</span></li>
+        </ol>
+        <ul class="points">
+          <li>Categories are tried in order: the same merchant's past category, AI, then keywords</li>
+          <li>Every 10 minutes it checks statement emails and fills in only what is missing</li>
+          <li>Password-protected zip and Excel attachments are opened inside the script</li>
+          <li>Texts it cannot read are left as "needs review", and the same payment is never added twice</li>
+        </ul>
+        <dl class="facts">
+          <dt>Stack</dt><dd>Google Apps Script, iOS Shortcuts, OpenAI API. The first version ran on n8n</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="case" id="centumbob">
+      <div class="memo"><p>Every restaurant posts its menu somewhere else</p><small>Blogs, KakaoTalk channels and a notice board, every Monday</small></div>
+      <div class="made">
+        <h3>Centum Bob <span>2026-01 to 02</span></h3>
+        <p class="sum">Seven restaurants in Centum City, Busan post their weekly menus on blogs and KakaoTalk channels. An n8n workflow checks them for me. When a new post appears, it extracts the menu, gathers it on one site and sends a Telegram alert. The comparison site is under maintenance right now.</p>
+        <ol class="graph" aria-label="From restaurant post to published menu">
+          <li data-kind="code"><b>Code</b><span>n8n checks each source on schedule</span></li>
+          <li data-kind="code"><b>Code</b><span>Compare titles, pass new posts only</span></li>
+          <li data-kind="ai"><b>AI</b><span>GPT-4o reads menus posted as photos</span></li>
+          <li data-kind="code"><b>Code</b><span>Save menu, publish to site</span></li>
+          <li data-kind="human"><b>Person</b><span>Get Telegram alert, check</span></li>
+        </ol>
+        <ul class="points">
+          <li>Six schedules poll every 1 to 3 minutes, only on the days and hours each restaurant usually posts</li>
+          <li>Menus posted as tables are read straight from the page by code. Only menus posted as photos go to AI</li>
+          <li>Three kinds of sources: Naver blogs, KakaoTalk channels and an institution's notice board</li>
+          <li>The last post title is stored and compared, so the same post is never processed twice</li>
+        </ul>
+        <div class="shots">
+          <figure class="shot-web"><img src="../assets/shots/centumbob-blog.jpg" alt="A blog post with the collected Centum City menus, in Korean" loading="lazy" width="1440" height="900"><figcaption>Blog post with the weekly menus</figcaption></figure>
+        </div>
+        <dl class="facts">
+          <dt>Stack</dt><dd>n8n, GPT-4o Vision, Tesseract, Express, React, Supabase, Telegram</dd>
+          <dt>Record</dt><dd>87 workflow nodes, 99 commits, 2026-01-06 to 02-09</dd>
+        </dl>
+        <div class="links">
+          <a href="https://github.com/aoperat/centumbob">View code</a>
+          <a href="https://aoperat.github.io/posts/centum-menu-2026-01-12/">Read a menu post</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="case" id="deploy">
+      <div class="memo"><p>Logging into the server for every deploy</p><small>Build, copy, restart, back up</small></div>
+      <div class="made">
+        <h3>Deploy with one push <span>2026-09 to 10</span></h3>
+        <p class="sum">For the K9 wholesale mall and tag-c, pushing code updates the server, and the database is backed up every day.</p>
+        <ol class="graph" aria-label="Deploy steps">
+          <li data-kind="human"><b>Person</b><span>Push to main</span></li>
+          <li data-kind="code"><b>Code</b><span>GitHub Actions builds the image</span></li>
+          <li data-kind="code"><b>Code</b><span>Server runs the deploy script</span></li>
+          <li data-kind="code"><b>Code</b><span>Health check</span></li>
+        </ol>
+        <ul class="points">
+          <li>A script rolls back to the previous version when something is wrong</li>
+          <li>Database backups are encrypted and kept in S3, with a restore script</li>
+          <li>The same deploy cannot run twice at once</li>
+          <li>At work I built a Windows tool that makes deploy files and backups from a list of changed files</li>
+        </ul>
+        <dl class="facts">
+          <dt>Stack</dt><dd>GitHub Actions, Docker, AWS EC2 and S3, Caddy, shell scripts, C# WinForms</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="case" id="quickdock">
+      <div class="memo"><p>Three screens just to write down one task</p><small>Register it, then write it again in the daily report</small></div>
+      <div class="made">
+        <h3>Quick Dock <span>2026-06 to 09</span></h3>
+        <p class="sum">A Windows tool that opens a task entry window when I press F1 on any screen. Registered tasks go into the daily work report.</p>
+        <ol class="graph" aria-label="Adding a task">
+          <li data-kind="human"><b>Person</b><span>Press F1 anywhere</span></li>
+          <li data-kind="in"><b>Input</b><span>Write the task in one line</span></li>
+          <li data-kind="ai"><b>AI</b><span>Suggest how to split mixed tasks</span></li>
+          <li data-kind="human"><b>Person</b><span>Confirm</span></li>
+          <li data-kind="code"><b>Code</b><span>Register task, update report</span></li>
+        </ol>
+        <ul class="points">
+          <li>F1 for quick add, F2 for my task list</li>
+          <li>AI splits several tasks written on one line and registers each</li>
+          <li>Pushing a version tag builds, signs and releases the app, and installed copies update themselves</li>
+        </ul>
+        <dl class="facts">
+          <dt>Stack</dt><dd>Tauri 2 (Rust), TypeScript, GitHub Actions</dd>
+          <dt>Record</dt><dd>529 commits, 2026-06-30 to 09-21. A work tool, so the repository is private</dd>
+        </dl>
+      </div>
+    </article>
+
+    <div class="more">
+      <h3>More automation</h3>
+      <ul>
+        <li><span class="g">Copying, remote login and window switching, dozens of times a day</span><span class="m"><strong>Hotkey toolkit</strong> Clipboard slots, a remote connection menu, text expansion, timers</span><span class="y">2025-05 to 2026-01</span></li>
+        <li><span class="g">Copying the day's work into a report</span><span class="m"><strong>Work reports</strong> Features added to open-source Plane. One button sends the daily report, weekly mail goes out on schedule. 98 commits</span><span class="y">2026-07 to 08</span></li>
+        <li><span class="g">Collecting numbers from several sites for a report</span><span class="m"><strong>Investment report generator</strong> One ticker code gathers data from four financial APIs into a report</span><span class="y">2026-06</span></li>
+        <li><span class="g">Checking server settings one by one</span><span class="m"><strong>Server audit scripts</strong> Check patches, firewall, certificates and account policy, then write a report</span><span class="y">2026-04</span></li>
+        <li><span class="g">Working out review dates by hand</span><span class="m"><strong><a href="https://github.com/aoperat/Notion-Reminder">Notion-Reminder</a></strong> F1 enters five review reminders</span><span class="y">2025-05</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Small fixes ═════════ -->
+<section class="part" id="small" data-part="small">
+  <div class="wrap">
+    <div class="part-head">
+      <div><h2>Small fixes</h2></div>
+      <p>Tools made from annoyances only I ran into. When my environment changed, I solved the same annoyance again.</p>
+    </div>
+
+    <article class="case" id="clipboard">
+      <div class="memo"><p>What I copied is gone again</p><small>Every time I paste several values in turn</small></div>
+      <div class="made">
+        <h3>Clipboard series <span>2024 to 2026</span></h3>
+        <p class="sum">Copied items go into numbered slots and come back with a hotkey. It began on Windows, and I solved the same annoyance again on the phone and in the browser.</p>
+        <ul class="points">
+          <li>2024-04 clipboardArray: stacks copies in order and pastes them one after another</li>
+          <li>2025-05 clipboardHelper: slots 0 to 9, images too, restores the original clipboard after pasting</li>
+          <li>2025-10 Quick Copy: a phone app that copies frequently used phrases and images in one tap</li>
+          <li>2026-01 TabClip: an extension that copies the addresses of all open tabs at once</li>
+        </ul>
+        <div class="demo" id="clipdemo">
+          <p>Try it. Type a sentence and press a slot to save it. Press a filled slot to paste it below.</p>
+          <div class="row">
+            <input type="text" id="clipin" aria-label="Sentence to save" value="The meeting moved to 3 pm">
+            <button type="button" id="clipclear">Clear slots</button>
+          </div>
+          <div class="slots" id="clipslots"></div>
+          <output id="clipout" aria-live="polite"></output>
+          <p class="status" id="clipstatus" aria-live="polite">Press an empty slot to save the sentence above.</p>
+        </div>
+        <dl class="facts">
+          <dt>Stack</dt><dd>AutoHotkey v2, React Native (Expo), Chrome extension</dd>
+          <dt>Record</dt><dd>5 repositories, 2024-04 to 2026-01</dd>
+        </dl>
+        <div class="links">
+          <a href="https://github.com/aoperat/clipboardHelper">clipboardHelper code</a>
+          <a href="https://github.com/aoperat/clipboardArray">clipboardArray code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="case" id="myworkona">
+      <div class="memo"><p>Where did that tab go</p><small>Tabs pile up every time the task changes</small></div>
+      <div class="made">
+        <h3>MyWorkona <span>2026-01</span></h3>
+        <p class="sum">A Chrome extension that saves tabs per task and reopens them all at once.</p>
+        <ul class="points">
+          <li>Save and restore tabs per workspace, pin frequently used sites</li>
+          <li>Notes and a task kanban in every workspace</li>
+          <li>Workspace groups, Chrome account sync, Korean and English</li>
+        </ul>
+        <ol class="flow" aria-label="Features added over three weeks">
+          <li>01-06 First version, tasks</li>
+          <li>01-13 Site bundles</li>
+          <li>01-16 Per-window tabs</li>
+          <li>01-20 Kanban drag and drop</li>
+          <li>01-25 Workspace groups</li>
+        </ol>
+        <dl class="facts">
+          <dt>Stack</dt><dd>React, Vite, Tailwind, Chrome Manifest V3</dd>
+          <dt>Record</dt><dd>19 commits, 2026-01-06 to 01-25</dd>
+        </dl>
+        <div class="links"><a href="https://github.com/aoperat/MyWorkona-new">View code</a></div>
+      </div>
+    </article>
+
+    <article class="case" id="smileday">
+      <div class="memo"><p>I haven't smiled once today</p><small>A day with no reason to smile</small></div>
+      <div class="made">
+        <h3>SmileDay <span>2026-07 to 08, on the App Store</span></h3>
+        <p class="sum">An iPhone app that reminds you to smile for five seconds and logs it. It does not score your expression, and it does not scold you for a broken streak.</p>
+        <ul class="points">
+          <li>An "I smiled" button on the lock screen notification logs it without opening the app</li>
+          <li>Works without the camera. With the camera on, no photo is created or stored</li>
+          <li>Records stay on the device. No server, no third-party libraries</li>
+          <li>It was first designed to score expressions. I dropped scoring while building it</li>
+        </ul>
+        <div class="shots">
+          <figure class="shot-web"><img src="../assets/shots/smileday.jpg" alt="SmileDay landing page showing four app screens" loading="lazy" width="1440" height="900"><figcaption>SmileDay landing page</figcaption></figure>
+        </div>
+        <dl class="facts">
+          <dt>Stack</dt><dd>Swift, SwiftUI, SwiftData, ARKit</dd>
+          <dt>Record</dt><dd>245 commits, 2026-07-18 to 08-16, Korean and English</dd>
+        </dl>
+        <div class="links">
+          <a href="https://apps.apple.com/kr/app/id6798056591">View on the App Store</a>
+          <a href="https://github.com/aoperat/SmileDay">View code</a>
+          <a href="https://dolparo.com/smileday">Landing page</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="case" id="studier">
+      <div class="memo"><p>I write notes and never read them again</p><small>Working out review dates by hand</small></div>
+      <div class="made">
+        <h3>From review reminders to Studier <span>2025-05 → 2026-07</span></h3>
+        <p class="sum">It started as a hotkey: press F1 in Notion and review reminders are entered for 1, 3, 7, 15 and 30 days later. Now I am building an iPhone and Mac app that brings each note back for review at set intervals.</p>
+        <ul class="points">
+          <li>During review it shows the question and summary first and keeps the notes folded</li>
+          <li>Syncs between devices over iCloud. No server, and writing and review work offline</li>
+          <li>The review schedule logic lives in its own package with tests</li>
+        </ul>
+        <div class="shots">
+          <figure class="shot-web"><img src="../assets/shots/studier-macos-01-review-session.jpg" alt="Studier on Mac showing a review question" loading="lazy" width="1440" height="886"><figcaption>Studier review on Mac</figcaption></figure>
+          <figure class="shot-phone"><img src="../assets/shots/studier-ios-01-today.jpg" alt="Studier Today screen on iPhone" loading="lazy" width="600" height="1304"><figcaption>Studier on iPhone</figcaption></figure>
+        </div>
+        <dl class="facts">
+          <dt>Stack</dt><dd>SwiftUI (iOS and macOS), SwiftData, CloudKit, AutoHotkey</dd>
+          <dt>Record</dt><dd>Studier has 137 commits, 2026-07-29 to 08-15. Not released yet</dd>
+        </dl>
+        <div class="links">
+          <a href="https://github.com/aoperat/Notion-Reminder">Notion-Reminder code</a>
+          <span class="locked">Studier repository is private</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="more">
+      <h3>More small fixes</h3>
+      <ul>
+        <li><span class="g">Accounts and notes scattered across sites</span><span class="m"><strong>Domemo</strong> An extension that shows notes, accounts and tasks per site and fills in logins. 39 commits</span><span class="y">2025-04 to 2026-06</span></li>
+        <li><span class="g">Opening apps instead of doing the work</span><span class="m"><strong><a href="https://dolparo.com/tobedoba">ToBeDoBa</a></strong> An iPhone app that unlocks chosen apps only after today's tasks are done. Preparing for release</span><span class="y">2026-08</span></li>
+        <li><span class="g">Forgetting to rest my eyes</span><span class="m"><strong>Eye break timer</strong> A Windows tool that covers the screen for 20 seconds every 20 minutes</span><span class="y">2025-11 to 12</span></li>
+        <li><span class="g">Wanting to mark what I was reading</span><span class="m"><strong>Web highlighter</strong> An extension for underlines and notes on web articles. 77 commits</span><span class="y">2025-12 to 2026-08</span></li>
+        <li><span class="g">Resizing icons one at a time</span><span class="m"><strong><a href="https://aoperat.github.io/imageConverter/">Image resizer</a></strong> Saves one image in eight sizes</span><span class="y">2023-03 to 2025-07</span></li>
+        <li><span class="g">Missed the bus again</span><span class="m"><strong>Bus arrival alert</strong> Built three times in two days: web, serverless web, iPhone app</span><span class="y">2024-02</span></li>
+        <li><span class="g">Trip expenses are always confusing</span><span class="m"><strong><a href="https://github.com/aoperat/jtrip">Travel-With</a></strong> A shared web app for itinerary, tickets, bill splitting and packing lists. 32 commits</span><span class="y">2025-12</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Big fixes ═════════ -->
+<section class="part" id="big" data-part="big">
+  <div class="wrap">
+    <div class="part-head">
+      <div><h2>Big fixes</h2></div>
+      <p>Problems I solved for other people and their businesses. I did not stop at the screens: payments, permissions, deployment, backups and handover are part of the work.</p>
+    </div>
+
+    <article class="case" id="tagc">
+      <div class="memo"><p>Taxi apps are too hard for my parents</p><small>Install, sign up, type an address</small></div>
+      <div class="made">
+        <h3>tag-c <span>2026-10 to 11</span></h3>
+        <p class="sum">Hold a phone to the sign at a pickup point and a taxi is called, with no login. I built the whole flow: rider screen, dispatcher console, driver app and admin.</p>
+        <ul class="points">
+          <li>After a call, the search widens at 30 seconds, offers a phone call at 2 minutes and expires at 5</li>
+          <li>When several drivers accept at once, only one gets the ride</li>
+          <li>Driver location and arrival time shown live</li>
+          <li>Location disclosure records are kept and deleted after one year</li>
+        </ul>
+        <div class="shots">
+          <figure class="shot-web"><img src="../assets/shots/tagc.jpg" alt="tag-c landing page, in Korean: tag it and a taxi comes" loading="lazy" width="1440" height="900"><figcaption>tag-c landing page</figcaption></figure>
+          <figure class="shot-phone"><img src="../assets/shots/tagc-m.jpg" alt="tag-c landing page on mobile" loading="lazy" width="780" height="1688"><figcaption>tag-c on mobile</figcaption></figure>
+        </div>
+        <dl class="facts">
+          <dt>Stack</dt><dd>NestJS, PostgreSQL + PostGIS, React 19, SSE, Docker Compose, AWS</dd>
+          <dt>Record</dt><dd>13 commits, 6 apps, 13 database migrations, about 40 test files</dd>
+        </dl>
+        <div class="links">
+          <a href="https://tag-c.kr">Open tag-c.kr</a>
+          <span class="locked">Private repository</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="case" id="k9">
+      <div class="memo"><p>Wholesale prices are for approved buyers only</p><small>Distributor orders an ordinary shop cannot handle</small></div>
+      <div class="made">
+        <h3>K9 wholesale mall <span>2026-09 to 10, live</span></h3>
+        <p class="sum">A B2B ordering site where prices, orders and payment open only after a business is approved. I built it for an acquaintance, put it on a server and handed it over.</p>
+        <ul class="points">
+          <li>Sign-up with a business registration certificate. Admins approve, reject or suspend</li>
+          <li>Before approval, wholesale prices are left out of the server response (row-level security)</li>
+          <li>Order amount, minimum quantity and stock are validated in the database. Card and bank transfer payments</li>
+          <li>Deploy, backup, restore and rollback scripts, plus handover documents</li>
+        </ul>
+        <div class="shots">
+          <figure class="shot-web"><img src="../assets/shots/k9.jpg" alt="K9 wholesale mall home page" loading="lazy" width="1440" height="900"><figcaption>K9 wholesale mall home</figcaption></figure>
+          <figure class="shot-phone"><img src="../assets/shots/k9-m.jpg" alt="K9 wholesale mall on mobile" loading="lazy" width="780" height="1688"><figcaption>K9 on mobile</figcaption></figure>
+        </div>
+        <dl class="facts">
+          <dt>Stack</dt><dd>Next.js 16, PostgreSQL 17 + PostgREST, Toss Payments, Docker Compose, AWS EC2 and S3</dd>
+          <dt>Record</dt><dd>96 commits, 2026-09-21 to 10-10, 41 screens, 44 test files</dd>
+        </dl>
+        <div class="links">
+          <a href="https://k9busan.co.kr">Open k9busan.co.kr</a>
+          <span class="locked">Private repository</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="case" id="bookscan">
+      <div class="memo"><p>Customers have to ask for every quote</p><small>Scan prices change with volume and options</small></div>
+      <div class="made">
+        <h3>Book scanning orders <span>2025-06 to 2026-03</span></h3>
+        <p class="sum">A calculator and ordering site that shows the price as soon as you pick the number of books and options. The price calculator is still online.</p>
+        <ul class="points">
+          <li>Rules for page ranges, OCR, high resolution, table of contents, bundle and bulk discounts</li>
+          <li>The price table is a config file, so prices change without touching code</li>
+          <li>Rebuilt three times, up to orders, a customer page and admin statistics</li>
+        </ul>
+        <div class="shots">
+          <figure class="shot-web"><img src="../assets/shots/bookscanprice.jpg" alt="Book scan price calculator" loading="lazy" width="1440" height="900"><figcaption>Book scan price calculator</figcaption></figure>
+          <figure class="shot-phone"><img src="../assets/shots/bookscanprice-m.jpg" alt="Book scan price calculator on mobile" loading="lazy" width="780" height="1688"><figcaption>Calculator on mobile</figcaption></figure>
+        </div>
+        <dl class="facts">
+          <dt>Stack</dt><dd>React 19, TypeScript, Vite, Next.js 15, Prisma, MariaDB</dd>
+          <dt>Record</dt><dd>Calculator: 42 commits. Ordering site: 17 screens and 24 APIs</dd>
+        </dl>
+        <div class="links">
+          <a href="https://aoperat.github.io/0dobookscanprice/">Open the calculator</a>
+          <a href="https://github.com/aoperat/0dobookscanprice">View code</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="more">
+      <h3>More big fixes</h3>
+      <ul>
+        <li><span class="g">Hard to find advice for a child's exact age</span><span class="m"><strong>Agizip</strong> A parenting portal organized by stage, from planning a pregnancy to school age. 119 commits. Closed to visitors for now</span><span class="y">2026-04 to 05</span></li>
+        <li><span class="g">Wholesale orders and stock run on calls and Excel</span><span class="m"><strong>DOGB2B</strong> A wholesale platform for buyer approval, pricing policy, orders, stock and receivables</span><span class="y">2026-09</span></li>
+        <li><span class="g">Meal plans and orders made by hand</span><span class="m"><strong>Nutrition meal planner</strong> Weekly meal planning, menu management, ingredient suggestions, purchase orders</span><span class="y">2025-12</span></li>
+        <li><span class="g">No way to quote on site</span><span class="m"><strong>Sink quote tool</strong> Mark up a site photo, enter the measurements and get a quote</span><span class="y">2026-02</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>I write annoyances down, then build them away.</h2>
+      <p>When I worked in a factory, I automated process monitoring with macros. When I ran an online shop, I built a product listing tool. After becoming a developer, I built administration and academic systems for more than ten universities, from the screens to the APIs, database and deployment.</p>
+      <p>Since 2026 I have been migrating legacy systems with AI and running AI training inside my company. After work, I build the things on this page.</p>
+    </div>
+    <div class="card">
+      <dl>
+        <dt>GitHub</dt><dd><a href="https://github.com/aoperat">github.com/aoperat</a></dd>
+        <dt>Products</dt><dd><a href="https://dolparo.com">dolparo.com</a></dd>
+        <dt>Blog</dt><dd><a href="https://aoperat.github.io">aoperat.github.io</a></dd>
+        <dt>Based in</dt><dd>Busan, South Korea</dd>
+      </dl>
+      <p class="note">This page is a sample for reviewing the structure. Commit counts and dates were checked on GitHub on 2026-12-09. The products shown are in Korean.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
