@@ -224,3 +224,50 @@ ul { padding: 0; list-style: none; }
 .demo output { display: block; margin-top: 12px; min-height: 2.6em; padding: 8px 10px; border: 1px dashed var(--muted); border-radius: 6px; font-size: .95rem; }
 .demo .status { margin-top: 8px; font-size: .85rem; color: var(--muted); min-height: 1.4em; }
 @media (max-width: 860px) { .demo .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ───────── 움직이는 처리 흐름 (AI·자동화) ─────────
+   꾸러미가 선을 따라 다음 단계로 넘어가고, 도착한 단계가 켜진다.
+   라벨은 누가 그 일을 하는지 알려 준다: 입력 / 코드 / AI / 사람 */
+.graph { --gap: 30px; margin-top: 24px; padding: 0; list-style: none; display: flex; gap: var(--gap); }
+.graph li {
+  position: relative; flex: 1 1 0; min-width: 0;
+  background: var(--surface); border: 1px solid var(--ink); border-radius: 6px;
+  padding: 10px 10px 12px; font-size: .88rem; line-height: 1.45;
+  transition: background-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.graph li b {
+  display: inline-block; margin-bottom: 6px; padding: 0 7px; border: 1px solid var(--ink); border-radius: 999px;
+  font-size: .72rem; font-weight: 700; line-height: 1.6; background: var(--surface);
+}
+.graph li span { display: block; }
+.graph li[data-kind="ai"] b { background: var(--note); }
+.graph li[data-kind="human"] b { background: var(--ink); color: #fff; }
+.graph li[data-kind="human"] { border-style: dashed; }
+.graph li.on { background: var(--note); transform: translateY(-4px); box-shadow: 3px 3px 0 var(--ink); }
+.graph li.on[data-kind="ai"] b { background: var(--surface); }
+.graph li.done { background: color-mix(in srgb, var(--note) 38%, var(--surface)); }
+
+.graph .wire { position: absolute; left: 100%; top: 50%; width: var(--gap); height: 2px; margin: -1px 0 0 1px; background: var(--line); }
+.graph .wire::before { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+.graph .wire i { position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--note); border: 1px solid var(--ink); opacity: 0; }
+.graph li.done .wire::before { transform: scaleX(1); transition: transform .7s ease-in-out; }
+.graph li.done .wire i { animation: pkt-x .7s ease-in-out both; }
+@keyframes pkt-x { 0% { left: 0; opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+
+/* 움직임을 끈 환경: 전체 흐름을 켜진 상태로 보여 준다 */
+.graph.still li { background: color-mix(in srgb, var(--note) 38%, var(--surface)); }
+.graph.still .wire::before { transform: scaleX(1); }
+
+@media (max-width: 860px) {
+  .graph { flex-direction: column; --gap: 22px; }
+  .graph li { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px; }
+  .graph li b { margin-bottom: 0; flex: none; }
+  .graph li.on { transform: none; }
+  .graph .wire { left: 26px; top: 100%; width: 2px; height: var(--gap); margin: 1px 0 0 -1px; }
+  .graph .wire::before { transform: scaleY(0); transform-origin: 50% 0; }
+  .graph li.done .wire::before { transform: scaleY(1); }
+  .graph.still .wire::before { transform: scaleY(1); }
+  .graph .wire i { left: 50%; top: 0; }
+  .graph li.done .wire i { animation-name: pkt-y; }
+  @keyframes pkt-y { 0% { top: 0; opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+}
