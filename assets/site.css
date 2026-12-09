@@ -52,8 +52,8 @@ ul { padding: 0; list-style: none; }
 .top nav::-webkit-scrollbar { display: none; }
 .top nav a {
   color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600;
-  padding: 6px 12px; border-radius: 999px; white-space: nowrap;
-  border-bottom: 3px solid transparent; border-radius: 0;
+  padding: 6px 12px; white-space: nowrap;
+  border-bottom: 3px solid transparent;
 }
 .top nav a[data-part="small"]:hover { border-color: var(--note-small); }
 .top nav a[data-part="big"]:hover { border-color: var(--note-big); }
@@ -163,11 +163,7 @@ ul { padding: 0; list-style: none; }
 .more .y { color: var(--muted); font-size: .85rem; white-space: nowrap; text-align: right; }
 
 /* ───────── 흐름·소개 ───────── */
-.habit { padding: 72px 0; border-top: 1px solid var(--line); }
-.habit h2, .about h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.25; letter-spacing: -0.03em; max-width: 20em; }
-.habit .years { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
-.habit .years li { padding: 16px 20px 8px 0; font-size: .93rem; }
-.habit .years b { display: block; font-size: 1.25rem; letter-spacing: -0.02em; }
+.about h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.25; letter-spacing: -0.03em; max-width: 20em; }
 
 .about { padding: 72px 0 96px; border-top: 1px solid var(--line); background: var(--ink); color: #e9edf3; }
 .about .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; }
