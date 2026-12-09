@@ -1,0 +1,9 @@
+/* English-only typography (loaded by the English page only) */
+:lang(en) h1{font-size:clamp(24px,2.55vw,40px);letter-spacing:-.035em}
+:lang(en) .hero-copy .who{max-width:58ch}
+:lang(en) .ph-rail{letter-spacing:.03em;gap:4px 8px;font-size:9.5px}
+:lang(en) .ph-step h3{font-size:clamp(24px,2.6vw,36px)}
+:lang(en) .tcx .ph-step h3{font-size:clamp(24px,2.5vw,36px)}
+@media (max-width:899px){
+  :lang(en) .ph-step h3,:lang(en) .tcx .ph-step h3{font-size:clamp(21px,5.8vw,26px)}
+}

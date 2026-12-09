@@ -1,0 +1,401 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tag-C 소개 영상</title>
+<meta name="claude:search" content="Tag-C(택씨) 택시 호출 표지 서비스를 소개하는 26초 모션그래픽 영상. 표지에 휴대폰을 대면 택시가 배정되고 도착하는 흐름과 Spot, Dispatch, Driver, Admin 네 화면을 보여 준다. 노란색과 검정 잉크색의 타이포 중심 애니메이션으로 자동 반복 재생되며 일시정지와 다시 보기를 할 수 있다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+<style>
+/* 레이아웃: 16:9 무대 하나와 그 아래 재생 막대. 무대 안은 1em = 무대 폭의 1% 로 전부 비례 축소. */
+:root{
+  --bg:#eceff2; --fg:#17191f; --muted:#5f6672; --line:#cfd4da; --ctl:#ffffff;
+  --ink:#17191f; --yellow:#ffc928; --paper:#ffffff; --fill:#f2f4f6; --mut:#5f6672; --dim:#7b8290; --edge:#e5e8ec;
+  --ok:#166534; --ok-bg:#dcfce7; --wait:#854d0e; --wait-bg:#fef3c7;
+  --sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#0f1115; --fg:#f4f5f7; --muted:#a9afba; --line:#33373f; --ctl:#23262e; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#0f1115; --fg:#f4f5f7; --muted:#a9afba; --line:#33373f; --ctl:#23262e; color-scheme:dark }
+
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);padding-block:24px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.head h1{margin:0;font-size:20px;line-height:28px;font-weight:800;letter-spacing:-.3px}
+.head span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.frame{container-type:inline-size;position:relative;aspect-ratio:16/9;max-width:100%;border-radius:14px;overflow:hidden;background:var(--ink);cursor:pointer}
+.stage{position:absolute;inset:0;font-size:1cqw;line-height:1.25;color:var(--ink)}
+.scene{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.t{margin:0;font-weight:900;letter-spacing:-.03em;line-height:1.18}
+
+/* 재생 */
+.run .scene{animation:wipe .6s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(var(--s) - var(--k,0s))}
+.run .s1{animation:none}
+.run .up{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--s) - var(--k,0s) + var(--d,0s))}
+.run .pop{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--s) - var(--k,0s) + var(--d,0s))}
+.run .lit{animation:lit .4s ease-out both;animation-delay:calc(var(--s) - var(--k,0s) + var(--d,0s))}
+.run .ring{animation:ripple 1.2s ease-out both;animation-delay:calc(var(--s) - var(--k,0s) + var(--d,0s))}
+.run .tap{animation:tapIn 1.1s cubic-bezier(.3,.8,.3,1) both;animation-delay:calc(var(--s) - var(--k,0s) + .8s)}
+.run .scrB{animation:slide .45s cubic-bezier(.3,.8,.2,1) both;animation-delay:calc(var(--s) - var(--k,0s) + 2.2s)}
+.run .scrC{animation:slide .45s cubic-bezier(.3,.8,.2,1) both;animation-delay:calc(var(--s) - var(--k,0s) + 4.1s)}
+.run .press{animation:press .5s ease-in-out both;animation-delay:calc(var(--s) - var(--k,0s) + 1.5s)}
+.run .dot i{animation:blink 1s ease-in-out infinite}
+.run .dot i:nth-child(2){animation-delay:.2s}
+.run .dot i:nth-child(3){animation-delay:.4s}
+.run .drive{animation:drive 2.5s cubic-bezier(.15,.7,.25,1) both;animation-delay:calc(var(--s) - var(--k,0s) + .4s)}
+.run .road{animation:road 2.5s cubic-bezier(.15,.7,.25,1) both;animation-delay:calc(var(--s) - var(--k,0s) + .4s)}
+.run .fillbar{animation:prog 26s linear both;animation-delay:calc(0s - var(--k,0s))}
+.paused *{animation-play-state:paused!important}
+
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes slide{from{transform:translateY(101%)}to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(1.6em)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes win{0%{opacity:0}8%{opacity:1}90%{opacity:1}100%{opacity:0}}
+@keyframes lit{from{color:var(--dim)}to{color:var(--yellow)}}
+@keyframes ripple{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(3.2)}}
+@keyframes tapIn{0%{opacity:0;transform:translate(34em,8em) rotate(16deg)}70%{opacity:1;transform:translate(0,0) rotate(-8deg)}84%{transform:translate(-1.2em,-.4em) rotate(-8deg)}100%{opacity:1;transform:translate(0,0) rotate(-8deg)}}
+@keyframes press{0%{transform:scale(1)}40%{transform:scale(.93)}100%{transform:scale(1)}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes drive{from{transform:translateX(-90em)}to{transform:none}}
+@keyframes road{from{background-position-x:0}to{background-position-x:-60em}}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* 1 · 문제 */
+.s1{background:var(--ink);color:var(--paper)}
+.s1 .t{font-size:8.4em}
+.s1 .y{color:var(--yellow)}
+.s1 .sub{font-size:2em;font-weight:500;color:#a9afba}
+
+/* 2 · 표지 태그 */
+.s2{background:var(--yellow)}
+.board{left:12cqw;top:7cqw;width:22em;height:26em;border-radius:2.2em;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1em;text-align:center}
+.board svg{width:8em;height:8em}
+.board b{font-size:3.2em;font-weight:900;color:var(--yellow);letter-spacing:-.03em}
+.board span{font-size:1.35em;color:var(--paper);font-weight:500}
+.board small{font-size:1em;color:#a9afba;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.pole{left:22.3cqw;top:32cqw;width:1.4em;height:26em;background:var(--ink)}
+.tap{left:33cqw;top:24cqw;width:12em;height:24em;border-radius:2em;background:var(--ink);padding:.7em;box-sizing:border-box;transform:rotate(-8deg);box-shadow:0 1.4em 3em rgba(23,25,31,.28)}
+.tap i{display:block;width:100%;height:100%;border-radius:1.4em;background:var(--paper)}
+.ring{left:31cqw;top:26.5cqw;width:6em;height:6em;border-radius:50%;border:.35em solid var(--ink);opacity:0;box-sizing:border-box}
+.s2 .t{font-size:5.6em}
+.s2 .sub{font-size:2em;font-weight:700}
+
+/* 3 · 휴대폰 화면 */
+.s3{background:var(--fill)}
+.phone{left:13cqw;top:4.6cqw;width:22em;height:47em;border-radius:3.2em;background:var(--ink);padding:.8em;box-sizing:border-box;box-shadow:0 2em 4em rgba(23,25,31,.18)}
+.screen{position:relative;width:100%;height:100%;border-radius:2.5em;background:var(--paper);overflow:hidden}
+.scr{position:absolute;inset:0;background:var(--paper);padding:2em 1.6em 1.6em;box-sizing:border-box;display:flex;flex-direction:column;gap:1.2em}
+.mark{font-size:1.5em;font-weight:900;letter-spacing:-.04em}
+.lab{font-size:1em;color:var(--mut);font-weight:500}
+.h{font-size:1.7em;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.big{font-size:2.2em;font-weight:800;letter-spacing:-.03em}
+.body{font-size:1.1em;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+.opts span{font-size:1.1em;font-weight:700;text-align:center;padding:.9em 0;border-radius:.9em;background:var(--fill)}
+.opts .on{background:var(--paper);box-shadow:inset 0 0 0 .16em var(--ink)}
+.btn{margin-top:auto;font-size:1.5em;font-weight:800;height:2.9em;border-radius:.8em;background:var(--yellow);display:flex;align-items:center;justify-content:center}
+.badge{align-self:flex-start;font-size:1.05em;font-weight:700;padding:.35em .9em;border-radius:99em}
+.badge.w{background:var(--wait-bg);color:var(--wait)}
+.badge.o{background:var(--ok-bg);color:var(--ok)}
+.card{border-radius:1.3em;padding:1.2em;display:flex;flex-direction:column;gap:.3em;border:.1em solid var(--edge)}
+.card.f{background:var(--fill);border-color:transparent;flex-direction:row;align-items:center;justify-content:space-between}
+.num{font-size:3em;font-weight:800;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.dot{display:flex;gap:.6em}
+.dot i{width:.9em;height:.9em;border-radius:50%;background:var(--ink)}
+.rows{left:45cqw;top:13.5cqw;display:flex;flex-direction:column;gap:3.2em}
+.row{display:flex;align-items:center;gap:1.6em}
+.row i{font-style:normal;flex:none;width:4em;height:4em;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center}
+.row i b{font-size:1.9em;font-weight:900}
+.row p{margin:0;font-size:3.4em;font-weight:800;letter-spacing:-.03em}
+
+/* 4 · 도착 */
+.s4{background:var(--ink);color:var(--paper)}
+.s4 .t{font-size:5.4em}
+.steps{left:10cqw;top:27cqw;display:flex;gap:3.4em}
+.step{display:flex;align-items:center;gap:.8em;color:var(--yellow)}
+.step i{width:1.1em;height:1.1em;border-radius:50%;background:currentColor}
+.step span{font-size:1.6em;font-weight:700}
+.road{left:0;right:0;bottom:8.4cqw;height:.3em;background:repeating-linear-gradient(90deg,#5f6672 0 3em,transparent 3em 6em)}
+.taxi{left:50cqw;bottom:9cqw;width:24em}
+.taxi svg{display:block;width:100%;height:auto}
+.stand{left:82cqw;bottom:8.7cqw;width:.7em;height:16em;background:#a9afba}
+.standsign{left:78.35cqw;bottom:20cqw;width:8em;height:8em;border-radius:1.2em;background:var(--yellow);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center}
+.standsign b{font-size:1.5em;font-weight:900;line-height:1.2}
+
+/* 5 · 네 화면 */
+.s5{background:var(--paper)}
+.s5 .t{font-size:3.9em;font-weight:800}
+.four{left:10cqw;right:10cqw;top:23cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5em}
+.col{border-top:.35cqw solid var(--ink);padding-top:1.4cqw;display:flex;flex-direction:column;gap:.7em}
+.col b{font-size:3em;font-weight:900;letter-spacing:-.03em}
+.col em{font-style:normal;align-self:flex-start;font-size:1.3em;font-weight:700;background:var(--yellow);padding:.2em .7em;border-radius:99em}
+.col span{font-size:1.25em;line-height:1.5;color:var(--mut)}
+
+/* 6 · 엔드 카드 */
+.s6{background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4em;text-align:center}
+.s6 .logo{font-size:14em;font-weight:900;letter-spacing:-.05em;line-height:1.3}
+.s6 .tag{font-size:3.6em;font-weight:800;letter-spacing:-.03em}
+.s6 .foot{font-size:1.7em;font-weight:500}
+
+/* 재생 막대 */
+.bar{display:flex;align-items:center;gap:10px}
+.bar button{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--ctl);color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bar button:focus-visible,.frame:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.bar svg{width:18px;height:18px}
+#toggle .play{display:none}
+#toggle[aria-pressed="true"] .play{display:block}
+#toggle[aria-pressed="true"] .pause{display:none}
+.track{flex:1 1 auto;min-width:0;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.fillbar{height:100%;background:var(--fg);transform-origin:left center;transform:scaleX(0)}
+.note{margin:0;font-size:14px;line-height:22px;color:var(--muted)}
+
+@media (prefers-reduced-motion: reduce){
+  .run *{animation:none!important}
+  .bar{display:none}
+}
+</style>
+
+<div class="wrap">
+  <div class="head">
+    <h1>Tag-C 소개 영상</h1>
+    <span>26초 · 자동 반복</span>
+  </div>
+
+  <div class="player run" id="player">
+    <div class="frame" id="frame" tabindex="0" role="img" aria-label="Tag-C 소개 모션그래픽. 택시 앱이 어려운 승객이 표지에 휴대폰을 대면 택시가 배정되고 승차대로 도착하는 흐름을 보여 줍니다.">
+      <div class="stage" aria-hidden="true">
+
+        <section class="scene s1" style="--s:0s;--len:3.6s">
+          <div class="abs" style="left:10cqw;top:13cqw">
+            <p class="t up" style="--d:.15s">택시 부르기,</p>
+            <p class="t y up" style="--d:.7s">앱이 어려웠다면</p>
+          </div>
+          <p class="abs sub up" style="left:10cqw;top:40cqw;margin:0;--d:1.5s">병원·복지관 앞에서 택시를 기다리는 분들을 위해</p>
+        </section>
+
+        <section class="scene s2" style="--s:3.3s;--len:4.7s">
+          <div class="abs pole"></div>
+          <div class="abs board pop" style="--d:.2s">
+            <svg viewBox="0 0 80 80" role="presentation"><circle cx="40" cy="40" r="40" fill="#ffc928"/><g fill="none" stroke="#17191f" stroke-width="5" stroke-linecap="round"><path d="M28 30a14 14 0 0 1 0 20"/><path d="M38 23a24 24 0 0 1 0 34"/><path d="M48 16a34 34 0 0 1 0 48"/></g></svg>
+            <b>택시 호출</b>
+            <span>여기에 휴대폰을 대세요</span>
+            <small>DEMO-BS0001</small>
+          </div>
+          <div class="abs ring" style="--d:1.9s"></div>
+          <div class="abs ring" style="--d:2.3s"></div>
+          <div class="abs ring" style="--d:2.7s"></div>
+          <div class="abs tap"><i></i></div>
+          <div class="abs" style="left:52cqw;top:15cqw">
+            <p class="t up" style="--d:.5s">표지에 휴대폰을</p>
+            <p class="t up" style="--d:.9s">대기만 하세요</p>
+          </div>
+          <p class="abs sub up" style="left:52cqw;top:33cqw;margin:0;--d:2.1s">앱 설치 없이, 휴대폰 웹으로 바로 열려요</p>
+        </section>
+
+        <section class="scene s3" style="--s:7.7s;--len:6.8s">
+          <div class="abs phone">
+            <div class="screen">
+              <div class="scr scrA">
+                <span class="mark">tag-c</span>
+                <div>
+                  <div class="lab">지금 계신 곳</div>
+                  <div class="big">데모병원 정문</div>
+                </div>
+                <div class="body">정문 앞 택시 승차대에서 기다려 주세요.</div>
+                <div class="opts"><span class="on">일반 택시</span><span>대형 택시</span></div>
+                <div class="btn press">택시 부르기</div>
+              </div>
+              <div class="scr scrB">
+                <span class="mark">tag-c</span>
+                <span class="badge w">배차 대기</span>
+                <div class="h">택시를 찾고 있어요</div>
+                <div class="dot"><i></i><i></i><i></i></div>
+                <div class="card">
+                  <span class="lab">타는 곳</span>
+                  <span class="h">데모병원 정문</span>
+                </div>
+              </div>
+              <div class="scr scrC">
+                <span class="mark">tag-c</span>
+                <span class="badge o">배차 완료</span>
+                <div class="h">택시가 정해졌어요</div>
+                <div class="card f">
+                  <span class="lab">호출 번호</span>
+                  <span class="num">0140</span>
+                </div>
+                <div class="card">
+                  <span class="lab">이 번호의 차를 타세요</span>
+                  <span class="big" style="font-size:1.9em">데모 12가 3456</span>
+                  <span class="body">흰색 중형 택시</span>
+                  <span class="h" style="font-size:1.4em;margin-top:.4cqw">약 5분 뒤 도착</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="abs rows">
+            <div class="row up" style="--d:.5s"><i><b>1</b></i><p>지금 계신 곳 확인</p></div>
+            <div class="row up" style="--d:2.2s"><i><b>2</b></i><p>택시 부르기 한 번</p></div>
+            <div class="row up" style="--d:4.1s"><i><b>3</b></i><p>차량 번호까지 바로 안내</p></div>
+          </div>
+        </section>
+
+        <section class="scene s4" style="--s:14.2s;--len:4.8s">
+          <div class="abs" style="left:10cqw;top:7cqw">
+            <p class="t up" style="--d:.2s">승차대에서 기다리면</p>
+            <p class="t up" style="--d:.6s;color:var(--yellow)">택시가 와요</p>
+          </div>
+          <div class="abs steps">
+            <div class="step lit" style="--d:.5s"><i></i><span>배차 대기</span></div>
+            <div class="step lit" style="--d:1.3s"><i></i><span>배차 완료</span></div>
+            <div class="step lit" style="--d:2.7s"><i></i><span>도착</span></div>
+            <div class="step lit" style="--d:3.5s"><i></i><span>탑승 완료</span></div>
+          </div>
+          <div class="abs road"></div>
+          <div class="abs stand"></div>
+          <div class="abs standsign"><b>택시<br>호출</b></div>
+          <div class="abs taxi drive">
+            <svg viewBox="0 0 220 86" role="presentation">
+              <rect x="98" y="4" width="26" height="10" rx="3" fill="#ffffff"/>
+              <path d="M10 60Q10 46 30 44L58 40 78 18Q82 14 90 14H140Q148 14 153 19L172 40 198 44Q212 46 212 58V64Q212 68 208 68H14Q10 68 10 64Z" fill="#ffc928"/>
+              <path d="M85 22 69 39H108V22Z" fill="#17191f"/>
+              <path d="M114 22V39H162L146 22Z" fill="#17191f"/>
+              <circle cx="58" cy="68" r="14" fill="#33373f" stroke="#a9afba" stroke-width="4"/>
+              <circle cx="166" cy="68" r="14" fill="#33373f" stroke="#a9afba" stroke-width="4"/>
+            </svg>
+          </div>
+        </section>
+
+        <section class="scene s5" style="--s:18.7s;--len:4s">
+          <p class="abs t up" style="left:10cqw;top:9cqw;--d:.2s">호출 하나를 네 화면이 이어받아요</p>
+          <div class="abs four">
+            <div class="col up" style="--d:.6s"><b>Spot</b><em>승객 휴대폰 웹</em><span>표지를 찍고 택시를 불러요</span></div>
+            <div class="col up" style="--d:.9s"><b>Dispatch</b><em>배차사 관제</em><span>실시간 호출을 보고 차량을 배정해요</span></div>
+            <div class="col up" style="--d:1.2s"><b>Driver</b><em>기사 휴대폰 웹</em><span>배정 링크로 승차 위치를 안내받아요</span></div>
+            <div class="col up" style="--d:1.5s"><b>Admin</b><em>내부 관리</em><span>지점과 표지, 배차사를 관리해요</span></div>
+          </div>
+        </section>
+
+        <section class="scene s6" style="--s:22.4s;--len:3.6s">
+          <div class="logo pop" style="--d:.3s">tag-c</div>
+          <div class="tag up" style="--d:.9s">찍으면, 택시가 옵니다</div>
+          <div class="foot up" style="--d:1.4s">택씨 · 병원·복지관 앞 택시 호출 표지</div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="bar" style="margin-top:14px">
+      <button type="button" id="toggle" aria-pressed="false" aria-label="일시정지 또는 재생">
+        <svg class="pause" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2" width="4" height="14" rx="1" fill="currentColor"/><rect x="11" y="2" width="4" height="14" rx="1" fill="currentColor"/></svg>
+        <svg class="play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5v13l11-6.5z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" id="replay" aria-label="처음부터 다시 보기">
+        <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a6 6 0 1 0 2-4.5"/><path d="M3 2.5v3.5h3.5"/></svg>
+      </button>
+      <div class="track"><div class="fillbar" id="fillbar"></div></div>
+    </div>
+  </div>
+
+  <p class="note">화면을 누르면 멈추거나 다시 재생돼요. 화면 속 지점 이름과 차량 번호는 목업의 데모 값이에요.</p>
+</div>
+
+<script>
+(function () {
+  var player = document.getElementById('player');
+  var frame = document.getElementById('frame');
+  var toggle = document.getElementById('toggle');
+  var seek = parseFloat(new URLSearchParams(location.search).get('t'));
+  if (!isNaN(seek)) {
+    player.style.setProperty('--k', seek + 's');
+    player.classList.add('paused');
+    toggle.setAttribute('aria-pressed', 'true');
+  }
+  function setPaused(p) {
+    player.classList.toggle('paused', p);
+    toggle.setAttribute('aria-pressed', p ? 'true' : 'false');
+  }
+  function restart() {
+    player.classList.remove('run');
+    void player.offsetWidth;
+    player.classList.add('run');
+    setPaused(false);
+  }
+  toggle.addEventListener('click', function () { setPaused(!player.classList.contains('paused')); });
+  frame.addEventListener('click', function () { setPaused(!player.classList.contains('paused')); });
+  frame.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setPaused(!player.classList.contains('paused')); }
+  });
+  document.getElementById('replay').addEventListener('click', restart);
+  document.getElementById('fillbar').addEventListener('animationend', restart);
+})();
+</script>
+
+<!-- embed bridge: added by samples/c/build-tagc.py for the portfolio page (not part of the original) -->
+<style>
+html.embed,html.embed body{margin:0;padding:0;background:#17191f;overflow:hidden}
+html.embed .wrap{max-width:none;gap:0}
+html.embed .head,html.embed .note{display:none}
+html.embed:not(.withbar) .bar{display:none}
+html.embed .frame{border-radius:0;cursor:default}
+html.embed.withbar body{background:#05090d}
+html.embed.withbar .bar{margin:10px 10px 0!important;--line:#2a3a3f;--ctl:#0c1419;--fg:#e8efee}
+</style>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  if (!q.has('embed')) return;
+  var root = document.documentElement;
+  root.classList.add('embed'); if (q.get('embed') === 'bar') root.classList.add('withbar');
+  /* ?motion=1: the visitor pressed play, so honour that even under prefers-reduced-motion (drop the piece's own off-switch) */
+  if (q.get('motion') === '1'){
+    Array.prototype.forEach.call(document.styleSheets, function(ss){
+      try { for (var i = ss.cssRules.length - 1; i >= 0; i--){ var r = ss.cssRules[i]; if (r.media && /reduced-motion/.test(r.media.mediaText)) ss.deleteRule(i); } } catch(e){}
+    });
+  }
+  var player = document.getElementById('player'), toggle = document.getElementById('toggle'), fill = document.getElementById('fillbar');
+  var LEN = parseFloat(getComputedStyle(fill).animationDuration) || 0;
+  var k0 = parseFloat(q.get('t'));
+  var acc = isNaN(k0) ? 0 : k0, t0 = performance.now(), paused = player.classList.contains('paused');
+  function now(){ var t = paused ? acc : acc + (performance.now() - t0) / 1000; return LEN ? Math.min(t, LEN) : t; }
+  function send(){ try { parent.postMessage({tagc:'time', t:now(), len:LEN, paused:paused}, '*'); } catch(e){} }
+  /* optional segment: play a..b, then hold (pause at b) or loop back to a */
+  var seg = null, segT = 0;
+  function arm(){
+    clearTimeout(segT); if (!seg || paused) return;
+    segT = setTimeout(function(){ if (seg.loop) seek(seg.a, true, seg.b, true); else setPaused(true); }, Math.max(0, (seg.b - now()) * 1000));
+  }
+  function setPaused(p){
+    if (p === paused) return;
+    if (p) acc = now(); else t0 = performance.now();
+    paused = p; player.classList.toggle('paused', p); toggle.setAttribute('aria-pressed', p ? 'true' : 'false'); arm(); send();
+  }
+  function seek(t, play, until, loop){
+    t = Math.max(0, Math.min(LEN ? LEN - .05 : t, t));
+    seg = (until > t) ? {a:t, b:until, loop:!!loop} : null;
+    acc = t; t0 = performance.now(); paused = !play;
+    player.style.setProperty('--k', t + 's');
+    player.classList.remove('run'); void player.offsetWidth; player.classList.add('run');
+    player.classList.toggle('paused', !play); toggle.setAttribute('aria-pressed', play ? 'false' : 'true');
+    arm(); send();
+  }
+  /* the original handlers (frame click, toggle, replay) change the classes directly: follow them */
+  new MutationObserver(function(){
+    var p = player.classList.contains('paused');
+    if (p !== paused){ if (p) acc = acc + (performance.now() - t0) / 1000; else t0 = performance.now(); paused = p; arm(); send(); }
+  }).observe(player, {attributes:true, attributeFilter:['class']});
+  document.getElementById('replay').addEventListener('click', function(){ seek(0, true); });
+  /* loop: the original restart keeps --k, so a seeked run would loop from the seek point; loop from 0 instead */
+  fill.addEventListener('animationend', function(){ seek(0, true); });
+  addEventListener('message', function(e){
+    if (e.source !== parent || !e.data || typeof e.data !== 'object') return;
+    var d = e.data;
+    if (d.tagc === 'seek') seek(+d.t || 0, d.play !== false, +d.until || 0, d.loop);
+    else if (d.tagc === 'pause') setPaused(true);
+    else if (d.tagc === 'play') setPaused(false);
+  });
+  var from = parseFloat(q.get('from'));
+  if (!isNaN(from)) seek(from, true);
+  setInterval(function(){ if (!paused) send(); }, 250);
+  send();
+})();
+</script>
