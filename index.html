@@ -2393,6 +2393,10 @@ async function boot(){
   addEventListener('pointermove', onPointer, {passive:true});
   addEventListener('pointerdown', onPointer, {passive:true});
   document.addEventListener('pointerleave', ()=>{ mouse.inside=false; });
+  /* touch has no hover: let the particles settle back once the finger lifts */
+  const touchOff = e => { if (e.pointerType !== 'mouse') mouse.inside = false; };
+  addEventListener('pointerup', touchOff, {passive:true});
+  addEventListener('pointercancel', touchOff, {passive:true});
   function pickMarker(){
     ndc.set(mouse.x,mouse.y); ray.setFromCamera(ndc,camera);
     const hits = ray.intersectObjects(markers.filter(m=>m.g.visible).flatMap(m=>m.lab.visible?[m.lab,m.hit]:[m.hit]),false);
