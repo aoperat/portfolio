@@ -602,12 +602,19 @@ html.gl .contact{background:linear-gradient(180deg,rgba(5,9,13,0),var(--panel) 2
 .bc-rows a{display:block;text-decoration:none}
 .bc-rows b{font-family:var(--f-display);font-size:15px;font-weight:700;overflow-wrap:anywhere;transition:color .25s}
 .bc-rows a:hover b{color:var(--ice)}
+/* phone: small photo beside the headline, the card full width right under it, so the hand and the card share one screen */
 @media (max-width:760px){
-  .contact-top{grid-template-columns:minmax(0,1fr);align-items:start}
-  .contact-photo{max-width:300px}
-  .bc-rows{grid-template-columns:minmax(0,1fr)}
+  .contact-top{grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:20px 16px;align-items:end}
+  .contact-say{display:contents}
+  .contact-top h2{font-size:clamp(21px,6.2vw,30px);margin-bottom:2px}
+  .bcard{grid-column:1 / -1;padding:18px 18px 16px}
+  .bc-mailrow{margin:18px 0 16px}
+  .bc-rows{grid-template-columns:minmax(0,1fr);gap:9px;padding-top:14px}
+  .bc-rows a{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:baseline}
+  .bc-rows small{margin-bottom:0}
 }
 footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);font-size:11.5px;color:var(--faint)}
+footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 
 /* ===== CENTUM BOB: automation flow (state = final unless .anim; JS drives .on) ===== */
 .cbflow{position:relative;left:50%;transform:translateX(-50%);width:min(1380px,calc(100vw - 48px));margin:40px 0 14px}
@@ -1561,7 +1568,7 @@ html.still *{animation:none!important;transition:none!important}
   </div>
 </section>
 </main>
-<footer><div class="wrap">Jonghwan Lee · Three.js · GLSL · GSAP ScrollTrigger. The photo particles come from my photo-particles project.</div></footer>
+<footer><div class="wrap">Jonghwan Lee · Three.js · GLSL · GSAP ScrollTrigger. The photo particles come from my photo-particles project. <a href="../assets/c/licenses.txt">Open-source credits</a></div></footer>
 
 <script src="../assets/c/data-en.js?v=cc96274e"></script>
 <script src="../assets/c/cases.js?v=fb36b58a" data-base="../"></script>
@@ -1788,11 +1795,12 @@ html.still *{animation:none!important;transition:none!important}
       if (img.complete && img.naturalWidth) ready(); else { img.addEventListener('load', ready); img.addEventListener('error', function(){ gsap.set(card, {opacity:0}); if (started) play(); }); }
 
       gsap.set(h2, {opacity:0});
-      ScrollTrigger.create({trigger:fig, start:'top 78%', once:true, onEnter:function(){ started = Date.now(); play(); }});
-      ScrollTrigger.create({trigger:h2, start:'top 90%', once:true, onEnter:function(){
+      var phone = matchMedia('(max-width:760px)').matches;      /* phone: wait until the card is on screen too, then start with the photo */
+      ScrollTrigger.create({trigger:phone ? card : fig, start:phone ? 'bottom 98%' : 'top 78%', once:true, onEnter:function(){ started = Date.now(); play(); }});
+      ScrollTrigger.create({trigger:phone ? card : h2, start:phone ? 'bottom 98%' : 'top 90%', once:true, onEnter:function(){
         gsap.fromTo(h2, {y:40, opacity:0}, {y:0, opacity:1, duration:.9, ease:'power3.out', clearProps:'all'});
       }});
-      ScrollTrigger.create({trigger:card, start:'top 82%', once:true, onEnter:function(){ cardSeen = true; drawCard(); }});
+      ScrollTrigger.create({trigger:card, start:phone ? 'bottom 98%' : 'top 82%', once:true, onEnter:function(){ cardSeen = true; drawCard(); }});
     })();
     var kc = {in:'#7fd6cc',ai:'#c8d3ff',human:'#ff9d5c',code:'#b9ebd1'};
     gsap.utils.toArray('.graph').forEach(function(ol){

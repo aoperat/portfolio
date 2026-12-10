@@ -1,0 +1,129 @@
+OPEN-SOURCE AND THIRD-PARTY CREDITS
+Portfolio of Jonghwan Lee - https://aoperat.github.io/portfolio/
+
+This site is hand-written HTML, CSS, GLSL and JavaScript. It ships or builds on
+the third-party work listed below. Everything not listed here (page code, the
+particle and business-card effects, text, screenshots, videos) is the author's
+own work.
+
+
+==============================================================================
+1. SOFTWARE SHIPPED WITH THIS SITE
+==============================================================================
+
+------------------------------------------------------------------------------
+three.js  r187                                        assets/vendor/three/
+------------------------------------------------------------------------------
+https://threejs.org - https://github.com/mrdoob/three.js
+Used unmodified for the WebGL scene (particles, background, labels).
+License: MIT. The license file is also shipped at assets/vendor/three/LICENSE.
+
+  The MIT License
+
+  Copyright (c) 2010-2026 three.js authors
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  THE SOFTWARE.
+
+------------------------------------------------------------------------------
+GSAP 3.12.5 and ScrollTrigger 3.12.5                  assets/vendor/gsap/
+------------------------------------------------------------------------------
+https://gsap.com
+Used unmodified for scroll-driven and timeline animation.
+Copyright 2024, GreenSock. All rights reserved.
+GSAP is NOT open source. It is used here under GreenSock's standard
+"no charge" license: https://gsap.com/standard-license
+The copyright header is kept in both shipped files.
+
+------------------------------------------------------------------------------
+webgl-noise: 2D simplex noise (GLSL)                  inlined in the page shaders
+------------------------------------------------------------------------------
+https://github.com/ashima/webgl-noise
+The snoise(vec2) function by Ian McEwan, Ashima Arts, is included in the
+particle vertex shader.
+License: MIT.
+
+  Copyright (C) 2011 by Ashima Arts (Simplex noise)
+  Copyright (C) 2011-2016 by Stefan Gustavson (Classic noise and others)
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  THE SOFTWARE.
+
+
+==============================================================================
+2. TECHNIQUE REFERENCE
+==============================================================================
+
+------------------------------------------------------------------------------
+"Interactive Particles with Three.js" by Bruno Imbrizi (Codrops tutorial)
+------------------------------------------------------------------------------
+https://tympanus.net/codrops/2019/01/17/interactive-particles-with-three-js/
+https://github.com/brunoimbrizi/interactive-particles  (package.json: MIT)
+The photo-to-particles treatment (one particle per image pixel, brightness as
+size, noise-driven depth, a pointer trail texture that pushes particles) follows
+the technique taught in this tutorial. It was first rebuilt in the author's own
+"photo-particles" project and then ported into this site; the portrait in the
+first screen and the business-card photo at the end both use it.
+
+
+==============================================================================
+3. FONTS (loaded from Google Fonts, not redistributed with this site)
+==============================================================================
+
+All four families are licensed under the SIL Open Font License 1.1.
+https://openfontlicense.org
+
+  Hahmlet            https://fonts.google.com/specimen/Hahmlet
+  IBM Plex Sans KR   https://fonts.google.com/specimen/IBM+Plex+Sans+KR
+  IBM Plex Mono      https://fonts.google.com/specimen/IBM+Plex+Mono
+  Noto Sans KR       https://fonts.google.com/noto/specimen/Noto+Sans+KR
+                     (embedded tag-c pages only)
+
+
+==============================================================================
+4. TOOLS USED TO PRODUCE ASSETS (not shipped)
+==============================================================================
+
+  Remotion 4.0.549   https://www.remotion.dev
+                     Rendered the project videos. Source-available under the
+                     Remotion License (free for individuals), not open source.
+  React 19.1.0       https://react.dev - MIT. Used by the Remotion compositions.
+
+
+==============================================================================
+5. IMAGES
+==============================================================================
+
+The business-card photo in the contact section is an AI-generated image of the
+author. Product screenshots and screen recordings were captured by the author
+from the author's own projects.
