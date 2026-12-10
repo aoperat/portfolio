@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="main" data-projects="projects/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
 <title>Jonghwan Lee — Everything has a pattern</title>
 <meta name="description" content="Everything has a pattern, and what has a pattern can be made into a system. Portfolio of Jonghwan Lee, full-stack developer in Busan: scattered particles form a pattern, the pattern becomes 23 cases of systems, and the systems gather into a constellation of skills.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Jonghwan Lee — Everything has a pattern">
+<meta property="og:title" content="Jonghwan Lee — Full-stack developer · AI educator">
 <meta property="og:description" content="Everything has a pattern, and what has a pattern can be made into a system. Portfolio of Jonghwan Lee, full-stack developer in Busan: scattered particles form a pattern, the pattern becomes 23 cases of systems, and the systems gather into a constellation of skills.">
 <meta property="og:url" content="https://aoperat.github.io/portfolio/en/">
 <meta property="og:image" content="https://aoperat.github.io/portfolio/assets/og-en.jpg">
@@ -114,7 +114,7 @@ h1 em{font-style:normal;color:var(--ember)}
 .pile .fix{display:block;margin-top:6px;font-family:var(--f-mono);font-size:11.5px;color:var(--ember)}
 .pile .fix::before{content:"→ "}
 
-html.gl .hero{height:560vh}
+html.gl .hero{height:300vh}
 html.gl .hero-stick{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden;padding:0 0 clamp(30px,6vh,64px);align-items:flex-end;pointer-events:none}
 html.gl .hero-stick::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 18% 70%,rgba(5,9,13,.78),rgba(5,9,13,.3) 60%,transparent 85%);pointer-events:none}
 html.gl .hero-grid{grid-template-columns:minmax(0,1fr)}
@@ -291,7 +291,7 @@ html:not(.gl) .ph-step{padding:30px 0;border-top:1px solid var(--line)}
 
 /* WebGL layout: scroll-pinned film chapter */
 html.gl .phx{padding:0;background:linear-gradient(180deg,rgba(5,9,13,0),rgba(5,9,13,.0))}
-html.gl .phx-track{height:660vh;position:relative}
+html.gl .phx-track{height:430vh;position:relative}
 html.gl .phx-stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;pointer-events:none}
 html.gl .phx-ui{padding-top:44px}
 html.gl .ph-panel{background:rgba(5,9,13,.86);border:1px solid rgba(150,210,204,.12);padding:22px 24px 6px}
@@ -342,7 +342,7 @@ html.gl .ph-step .flow li.lit{opacity:1}
 .tcx .ph-step .sk{color:var(--tc)}
 .tcx .ph-step .gripe-q{border-left-color:var(--ember)}
 .tcx .ph-step h3{font-size:clamp(26px,3.1vw,42px)}
-html.gl .tcx .phx-track{height:600vh}
+html.gl .tcx .phx-track{height:390vh}
 html.gl .tcx .ph-panel{pointer-events:auto}
 .tcx [data-at]{transition:color .45s,opacity .45s,border-color .45s,background .45s,box-shadow .45s}
 /* beat 1: sequence */
@@ -536,7 +536,7 @@ html:not(.gl) .rail{display:none}
 
 /* WebGL layout: scroll-pinned chapter, text left / constellation right */
 html.gl .about-stick{position:sticky;top:0;height:100vh;height:100svh;padding:0;background:transparent;display:flex;align-items:center;overflow:hidden;pointer-events:none}
-html.gl .about-track{height:620vh}
+html.gl .about-track{height:430vh}
 html.gl .about-ui{width:min(1180px,100% - 40px);margin-inline:auto;position:relative}
 html.gl .about-panel{width:min(560px,100%);padding:26px 28px 28px;background:linear-gradient(90deg,rgba(5,9,13,.92),rgba(5,9,13,.82));border:1px solid rgba(150,210,204,.12)}
 html.gl .steps{gap:0}
@@ -766,6 +766,27 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
   .cb-tabs button,.cb-btns button{padding:6px 9px;font-size:11px;min-height:32px}
   .cb-tabs{gap:6px}
 }
+/* phones: the four stages become one stage at a time (tabs + swipe); the clock loops inside the chosen stage */
+.m-fold{display:none}
+@media (max-width:860px){
+  .cbflow{margin-top:22px}
+  .cbflow.tabbed .cb-grid{touch-action:pan-y}
+  .cbflow.tabbed .cbs:not(.sel),.cbflow.tabbed .cb-link,.cbflow.tabbed .cb-canvas:not(.sel){display:none}
+  .cbflow.tabbed .cbs{max-width:none}
+  .cbflow.tabbed .cb-canvas{margin-top:10px}
+  .cbflow.tabbed .cb-tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cbflow.tabbed .cb-tabs button{width:100%;padding:6px 2px;font-size:11px;white-space:nowrap}
+  .cbflow.tabbed .cb-btns{margin-top:6px}
+  .cb-legend{margin-top:10px}
+  .cb-clips{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px;margin-top:16px;padding-bottom:4px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .cb-clips figure{flex:0 0 84%;min-width:0;scroll-snap-align:start}
+  #centumbob .cols{margin-top:18px;gap:14px}
+  #centumbob .points{gap:7px}
+  .m-fold{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px;margin-top:10px;padding:9px 12px;font:inherit;font-size:13.5px;font-weight:600;text-align:left;color:var(--ink);background:var(--back,rgba(10,18,22,.7));border:1px solid var(--line);border-radius:3px;cursor:pointer}
+  .m-fold::after{content:"+";font-family:var(--f-mono);font-weight:400;font-size:20px;line-height:1;color:var(--ice)}
+  .m-fold[aria-expanded="true"]::after{content:"\2212"}
+  .m-shut{display:none!important}
+}
 
 @media (max-width:860px){
   .ch-head,.cols,.hero-grid{grid-template-columns:minmax(0,1fr)}
@@ -781,7 +802,8 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
   .name{font-size:16px;white-space:nowrap}
   .proj-head{flex-direction:column;align-items:flex-start;gap:6px}
   .stack li{grid-template-columns:1fr}
-  html.gl .hero{height:520vh}
+  html.gl .hero{height:240vh}
+  html.gl .phx-track,html.gl .tcx .phx-track,html.gl .about-track{height:290vh}
   html.gl .hero-stick::before{background:linear-gradient(0deg,rgba(5,9,13,.9) 0,rgba(5,9,13,.72) 38%,transparent 62%)}
   html.gl .hero-copy .who{display:none}
   html.gl .hero-copy .lede{font-size:14.5px;margin-top:14px}
@@ -862,7 +884,7 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
   <div class="wrap">
     <div class="ch-head" data-r>
       <h2><small>WORK</small>How repeated work<br>became systems</h2>
-      <p>The cases come in four parts: two told at length, then cases shown with video and screens, then cases kept as cards.</p>
+      <p></p>
     </div>
 
   </div>
@@ -1394,6 +1416,7 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
       </dialog>
     </section>
 
+    <section id="k9"></section>
   </div>
 </section>
 
@@ -1658,7 +1681,7 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
       o.el.style.top = (-(o.f[1] / fh) * 100 * p).toFixed(1) + '%';
     }
     /* which stage is active */
-    var cur = t < STAGE_AT[1] ? 0 : t < STAGE_AT[2] ? 1 : t < 13.2 ? 2 : t < STAGE_AT[3] ? 1 : 3;
+    var cur = sel >= 0 ? sel : t < STAGE_AT[1] ? 0 : t < STAGE_AT[2] ? 1 : t < 13.2 ? 2 : t < STAGE_AT[3] ? 1 : 3;
     for (i = 0; i < stages.length; i++) stages[i].classList.toggle('act', i === cur);
     for (i = 0; i < tabs.length; i++){
       tabs[i].classList.toggle('cur', i === cur);
@@ -1669,7 +1692,13 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
   }
 
   var st = { t: 0 };
-  var tw = gsap.to(st, { t: T, duration: T, ease: 'none', repeat: -1, paused: true, onUpdate: function(){ render(st.t); } });
+  /* phones: one stage at a time. SEG = the clock window each stage loops in (includes a short hold on the finished state) */
+  var mqT = matchMedia('(max-width:860px)'), sel = -1, canvas = fig.querySelector('.cb-canvas');
+  var SEG = [[0, 5.6], [2.4, 9.0], [8.2, 14.0], [14.4, 20]];
+  var tw = gsap.to(st, { t: T, duration: T, ease: 'none', repeat: -1, paused: true, onUpdate: function(){
+    if (sel >= 0 && (st.t >= SEG[sel][1] || st.t < SEG[sel][0] - .01)){ seek(SEG[sel][0], true); return; }
+    render(st.t);
+  } });
   var userPaused = false, inView = false;
   var playBtn = document.getElementById('cbPlay'), replayBtn = document.getElementById('cbReplay');
 
@@ -1688,10 +1717,40 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
     userPaused = !userPaused; setPlayLabel();
     if (userPaused) tw.pause(); else if (inView) tw.play();
   });
-  replayBtn.addEventListener('click', function(){ userPaused = false; setPlayLabel(); inView = true; seek(0, true); tw.play(); });
+  replayBtn.addEventListener('click', function(){ userPaused = false; setPlayLabel(); inView = true; seek(sel >= 0 ? SEG[sel][0] : 0, true); tw.play(); });
+  function keepView(){
+    var r = fig.querySelector('.cb-grid').getBoundingClientRect();
+    if (r.top < 130) window.scrollTo(0, window.scrollY + r.top - 140);
+  }
+  function applyTab(i){
+    sel = i;
+    stages.forEach(function(s, k){ s.classList.toggle('sel', k === i); });
+    if (canvas) canvas.classList.toggle('sel', i === 1);
+    seek(SEG[i][0], true);
+  }
+  function modeSync(){
+    if (mqT.matches){ fig.classList.add('tabbed'); applyTab(sel >= 0 ? sel : 0); }
+    else {
+      fig.classList.remove('tabbed'); sel = -1;
+      stages.forEach(function(s){ s.classList.remove('sel'); }); if (canvas) canvas.classList.remove('sel');
+      render(st.t);
+    }
+    ScrollTrigger.refresh();
+  }
+  /* swipe sideways inside the flow = next / previous stage (vertical scrolling stays with the page) */
+  var sx = 0, sy = 0, sT = 0, grid = fig.querySelector('.cb-grid');
+  grid.addEventListener('touchstart', function(e){ if (!mqT.matches || e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; sT = Date.now(); }, { passive: true });
+  grid.addEventListener('touchend', function(e){
+    if (!mqT.matches || sel < 0) return;
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2 && Date.now() - sT < 1600){
+      var n = sel + (dx < 0 ? 1 : -1); if (n >= 0 && n < SEG.length){ applyTab(n); keepView(); ScrollTrigger.refresh(); }
+    }
+  }, { passive: true });
   tabs.forEach(function(b){
     b.addEventListener('click', function(){
       var i = +b.dataset.go;
+      if (mqT.matches){ applyTab(i); keepView(); ScrollTrigger.refresh(); return; }
       seek(stageStart(i), true);
       if (narrow()) stages[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
     });
@@ -1702,7 +1761,7 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
     onToggle: function(s){ inView = s.isActive; if (inView && !userPaused) tw.play(); else tw.pause(); }
   });
   /* stacked layout: restart the clock at the stage that scrolls into view */
-  gsap.matchMedia().add('(max-width:1280px)', function(){
+  gsap.matchMedia().add('(min-width:861px) and (max-width:1280px)', function(){
     stages.forEach(function(el, i){
       ScrollTrigger.create({
         trigger: el, start: 'top 62%', end: 'bottom 38%',
@@ -1725,7 +1784,24 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
   $('img').forEach(function(im){ im.addEventListener('load', function(){ ScrollTrigger.refresh(); }); });
 
   render(0);
+  modeSync(); if (mqT.addEventListener) mqT.addEventListener('change', modeSync);
   window.__cb = { paused: function(){ return tw.paused(); }, now: function(){ return st.t; }, seek: function(t){ userPaused = true; tw.pause(); setPlayLabel(); seek(t, false); }, T: T };
+})();
+</script>
+
+<script>
+/* ---- phones: long secondary text folds behind a tap (it stays in the DOM; desktop never sees the buttons) ---- */
+(function(){
+  var LB = ['How the graph was drawn', '4 key points'];
+  [['#cbflow .cb-cap', LB[0]], ['#centumbob .points', LB[1]]].forEach(function(d){
+    var t = document.querySelector(d[0]); if (!t) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'm-fold'; b.textContent = d[1]; b.setAttribute('aria-expanded', 'false');
+    t.classList.add('m-shut'); t.parentNode.insertBefore(b, t);
+    b.addEventListener('click', function(){
+      var sh = t.classList.toggle('m-shut'); b.setAttribute('aria-expanded', sh ? 'false' : 'true');
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+  });
 })();
 </script>
 
@@ -2365,7 +2441,7 @@ async function boot(){
   /* ---------- pointer ---------- */
   const mouse = {x:0,y:0,sx:0,sy:0,inside:false,cx:0,cy:0,target:null,rw:0};
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let lastHit = null, hovered = -1;
-  const interactive = t => t && t.closest && t.closest('a,button,input,nav,.pile-wrap,.about-panel,.ph-panel,.fullbtns,dialog,.pf-case,.pf-card,.pf-hold,.pf-strip,.pf-more,.part-head,.pf-index');
+  const interactive = t => t && t.closest && t.closest('a,button,input,nav,.pile-wrap,.about-panel,.ph-panel,.fullbtns,dialog,.pf-case,.pf-card,.pf-hold,.pf-strip,.pf-more,.part-head,.pf-index,.pf-oth');
   function onPointer(e){
     mouse.x = (e.clientX/W)*2-1; mouse.y = -((e.clientY/H)*2-1); mouse.inside = true; mouse.cx = e.clientX; mouse.cy = e.clientY; mouse.target = e.target;
     bgU.uMouse.value.set(e.clientX/W, 1-e.clientY/H);
@@ -2390,6 +2466,7 @@ async function boot(){
     if (!hits.length) return -1; return markers.findIndex(m=>m.lab===hits[0].object||m.hit===hits[0].object);
   }
   function go(href){
+    if (href[0] !== '#'){ location.href = href; return; }   // a case that lives on the projects page
     const el = document.querySelector(href); if(!el) return;
     scrollTo({top: el.getBoundingClientRect().top + scrollY - 70, behavior:'smooth'});
   }

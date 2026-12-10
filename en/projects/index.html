@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-page="projects" data-main="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="ko" href="../../projects/">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="x-default" href="../../projects/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2305090d%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23ff9d5c%27/%3E%3C/svg%3E">
+<title>All projects — Jonghwan Lee</title>
+<meta name="description" content="All work in the portfolio of Jonghwan Lee. The 19 cases beyond the 4 flagship chapters, shown with video, real screens and cards.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="All projects — Jonghwan Lee">
+<meta property="og:description" content="All work in the portfolio of Jonghwan Lee. The 19 cases beyond the 4 flagship chapters, shown with video, real screens and cards.">
+<meta property="og:url" content="https://aoperat.github.io/portfolio/en/projects/">
+<meta property="og:image" content="https://aoperat.github.io/portfolio/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* WebGL layout (live 3D screens + particle backdrop) unless motion is reduced or WebGL is missing; otherwise the static layout. */
+(function(){
+  var root = document.documentElement, ok = false;
+  try {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var c = document.createElement('canvas');
+      ok = !!(c.getContext('webgl2') || c.getContext('webgl'));
+    }
+  } catch(e){}
+  if (ok) root.classList.add('gl');
+})();
+</script>
+<style>
+:root{
+  --bg:#05090d;
+  --panel:rgba(5,9,13,.9);
+  --ink:#e8efee;
+  --dim:#a3b5b6;
+  --faint:#647a7c;
+  --line:rgba(150,210,204,.16);
+  --ice:#7fd6cc;
+  --ember:#ff9d5c;
+  --peri:#c8d3ff;
+  --mint:#b9ebd1;
+  --gold:#ffe066;
+  --f-display:"Hahmlet","IBM Plex Sans KR",serif;
+  --f-body:"IBM Plex Sans KR",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+img{display:block;max-width:100%}
+ul,ol{list-style:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:none;pointer-events:none}
+html.gl #gl{display:block}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 50% at 75% 20%,rgba(18,65,74,.55),transparent 70%),radial-gradient(40% 40% at 15% 85%,rgba(255,157,92,.08),transparent 70%),var(--bg)}
+html.gl body::before{display:none}
+main,header.top{position:relative;z-index:2}
+
+header.top{position:fixed;top:0;left:0;right:0;z-index:50;padding:13px 0;background:rgba(5,9,13,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(150,210,204,.08)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.name{font-family:var(--f-display);font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.name i{font-style:normal;color:var(--ember)}
+nav{display:flex;gap:clamp(12px,2.6vw,28px);font-family:var(--f-mono);font-size:12px;letter-spacing:.02em}
+nav a{text-decoration:none;color:var(--dim);padding:6px 0;transition:color .2s}
+/* ===== sections ===== */
+.chapter{position:relative;padding:clamp(70px,11vw,140px) 0 clamp(40px,6vw,80px);background:var(--panel)}
+html.gl #work{background:linear-gradient(180deg,rgba(5,9,13,0),var(--panel) 30vh)}
+.ch-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(30px,5vw,60px);padding-bottom:26px;border-bottom:1px solid var(--line)}
+.ch-head h2{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,7.4vw,100px);line-height:1.02;letter-spacing:-.05em}
+.ch-head small{display:block;font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.16em;color:var(--ember);margin-bottom:14px}
+.ch-head p{color:var(--dim);max-width:46ch}
+
+h3{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.6vw,58px);line-height:1.1;letter-spacing:-.03em}
+.gripe-q{position:relative;margin:clamp(22px,3.5vw,40px) 0 0;padding:6px 0 6px 22px;border-left:2px solid var(--ember);font-family:var(--f-display);font-weight:700;font-size:clamp(22px,3.2vw,40px);line-height:1.25;letter-spacing:-.02em;max-width:24em;text-shadow:0 0 28px rgba(255,157,92,.28)}
+.gripe-q i{display:block;font-style:normal;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.16em;color:var(--ember);margin-bottom:8px}
+.gripe-q small{display:block;margin-top:10px;font-family:var(--f-body);font-weight:400;font-size:14px;letter-spacing:0;color:var(--dim);text-shadow:none}
+.sum{margin-top:24px;font-size:clamp(16px,1.6vw,18px);color:#d3dfde;max-width:66ch}
+.cols{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.points{display:grid;gap:10px}
+.points li{position:relative;padding-left:22px;color:#c3d1d0;font-size:15px}
+.points li::before{content:"";position:absolute;left:0;top:.78em;width:10px;height:1px;background:var(--ember)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:13.5px;border-top:1px solid var(--line);padding-top:16px}
+.facts dt{font-family:var(--f-mono);color:var(--ice);font-size:12px;padding-top:1px}
+.facts dd{color:var(--dim)}
+.links{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.links a,.links .locked{font-family:var(--f-mono);font-size:12.5px;padding:9px 16px;border:1px solid var(--ice);color:var(--ice);text-decoration:none;border-radius:99px;transition:all .2s}
+.links a:hover{background:var(--ice);color:#05090d}
+.links .locked{border-color:var(--faint);color:var(--faint)}
+.others li{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr) auto;gap:8px 28px;padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:90px;transition:background .6s}
+.others li:last-child{border-bottom:1px solid var(--line)}
+.others li:target{background:rgba(255,157,92,.08)}
+.others .g{font-family:var(--f-display);font-weight:500;font-size:18px;line-height:1.35;color:var(--ember)}
+.others .m{font-size:14.5px;color:var(--dim)}
+.others .m strong{color:var(--ink);display:block;font-family:var(--f-display);font-size:17px}
+.others .y{font-family:var(--f-mono);font-size:11.5px;color:var(--faint);white-space:nowrap}
+.flow{margin:18px 0 4px;display:grid;gap:0}
+.flow li{position:relative;padding:0 0 12px 30px;color:var(--faint);transition:color .5s;--c:var(--ice)}
+.flow li::before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--faint);background:var(--bg);transition:all .5s}
+.flow li::after{content:"";position:absolute;left:6px;top:20px;width:2px;height:calc(100% - 12px);background:var(--faint);opacity:.45}
+.flow li:last-child::after{display:none}
+.flow li[data-kind="ai"]{--c:var(--peri)} .flow li[data-kind="human"]{--c:var(--ember)} .flow li[data-kind="code"]{--c:var(--mint)}
+.flow b{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.1em}
+.flow span{display:block;font-size:13px;line-height:1.45;margin-top:1px}
+html:not(.gl) .flow li,.flow li.lit{color:var(--ink)}
+.scr{background:#071014;border:1px solid rgba(150,210,204,.3);border-radius:12px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.95),0 0 80px -8px rgba(127,214,204,.28)}
+.scr-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#0d1a20;border-bottom:1px solid var(--line)}
+.scr-bar i{width:8px;height:8px;border-radius:50%;background:var(--faint);opacity:.7}
+.scr-bar i:first-child{background:var(--ember)}
+.scr-bar span{margin-left:8px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;color:var(--dim)}
+.scr-bar em{margin-left:auto;font-style:normal;font-family:var(--f-mono);font-size:10.5px;color:var(--ice)}
+.scr video{display:block;width:100%;background:#071014}
+footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);font-size:11.5px;color:var(--faint)}
+/* the calm backdrop is a transparent canvas over the page glow */
+html.gl body::before{display:block}
+main{padding-bottom:0}
+html.gl #work{background:linear-gradient(180deg,rgba(5,9,13,0),rgba(5,9,13,.5) 30vh)}
+footer{position:relative;z-index:2}
+footer a{color:var(--ice);text-decoration:none}
+@media (max-width:860px){
+  .ch-head,.cols{grid-template-columns:minmax(0,1fr)}
+  .others li{grid-template-columns:minmax(0,1fr)}
+  nav{font-size:11px;gap:12px}
+  .name{font-size:16px;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+<link rel="stylesheet" href="../../assets/c/cases.css">
+<link rel="stylesheet" href="../../assets/c/en.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="../">Jonghwan Lee<i>.</i></a>
+    <nav aria-label="Site navigation">
+      <a href="#work" id="navWork">Projects</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+      <a class="lang" href="../../projects/" lang="ko" hreflang="ko">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="chapter" id="work" aria-label="All projects">
+  <div class="wrap">
+    <div class="ch-head" data-r>
+      <h2></h2>
+      <p></p>
+    </div>
+  </div>
+</section>
+<div id="work-more"></div>
+</main>
+<footer><div class="wrap">Jonghwan Lee · All projects</div></footer>
+
+<script src="../../assets/c/data-en.js"></script>
+<script src="../../assets/c/cases.js" data-base="../../"></script>
+<script type="module">
+/* Calm particle backdrop for the projects page: one Points object, drifting slowly, tinted by the part being read.
+   No pinned chapters and no scroll-driven formations; capped at 30 fps, paused when the tab is hidden. */
+const root = document.documentElement;
+const THREE_URL = '../../assets/vendor/three/three.module.js';
+async function boot(){
+  if (!root.classList.contains('gl')) return;
+  const THREE = await import(THREE_URL);
+  const canvas = document.getElementById('gl');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:true, powerPreference:'low-power'});
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, 1, .1, 80);
+  camera.position.set(0, 0, 8);
+  const small = innerWidth < 760;
+  const N = small ? 1300 : 3000, SPAN_Y = 22;
+  const pos = new Float32Array(N*3), rnd = new Float32Array(N*4);
+  let seed = 7; const R = () => { seed = (seed*16807) % 2147483647; return seed/2147483647; };
+  for (let i=0;i<N;i++){
+    pos[i*3] = (R()-.5)*36; pos[i*3+1] = R()*SPAN_Y; pos[i*3+2] = -R()*30 + 3;
+    rnd[i*4] = R(); rnd[i*4+1] = R(); rnd[i*4+2] = R(); rnd[i*4+3] = R();
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('rnd', new THREE.BufferAttribute(rnd,4));
+  const U = { uTime:{value:0}, uScroll:{value:0}, uScale:{value:600}, uAccent:{value:new THREE.Color(0xc8d3ff)}, uSpan:{value:SPAN_Y} };
+  const mat = new THREE.ShaderMaterial({
+    uniforms:U, transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending,
+    vertexShader:`
+      uniform float uTime, uScroll, uScale, uSpan; attribute vec4 rnd; varying vec3 vCol; varying float vA;
+      uniform vec3 uAccent;
+      void main(){
+        vec3 p = position;
+        p.x += sin(uTime*.12 + rnd.x*6.283)*.9 + sin(uTime*.05 + rnd.y*9.)*.6;
+        p.z += sin(uTime*.1 + rnd.z*6.283)*.7;
+        p.y = mod(p.y + uScroll*(.35 + rnd.w*.5) + uTime*.05*(rnd.y-.3) + uSpan*.5, uSpan) - uSpan*.5;
+        vec4 mv = modelViewMatrix * vec4(p,1.);
+        gl_Position = projectionMatrix * mv;
+        float s = .5 + rnd.w*1.1;
+        gl_PointSize = clamp(s * uScale / -mv.z, 1., 9.);
+        vCol = mix(vec3(.5,.84,.8), uAccent, .25 + rnd.z*.6) * (.55 + rnd.x*.6);
+        vA = smoothstep(46., 8., -mv.z) * (.22 + rnd.y*.42);
+      }`,
+    fragmentShader:`
+      varying vec3 vCol; varying float vA;
+      void main(){ float d = length(gl_PointCoord-.5); float a = smoothstep(.5,.05,d); gl_FragColor = vec4(vCol, a*vA); }`
+  });
+  scene.add(new THREE.Points(geo, mat));
+  const dpr = () => Math.min(devicePixelRatio || 1, 1.5);
+  function resize(){
+    renderer.setPixelRatio(dpr()); renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    U.uScale.value = renderer.domElement.height / (2*Math.tan(camera.fov*Math.PI/360));
+  }
+  addEventListener('resize', resize); resize();
+  const target = new THREE.Color(0xc8d3ff);
+  function setPart(){ const P = window.PF; if (!P || !P.parts[P.active.part]) return; const c = P.parts[P.active.part].rgb; target.setRGB(c[0], c[1], c[2]); }
+  addEventListener('pf:active', setPart); setPart();
+  let mx = 0, my = 0, sx = 0, sy = 0, last = performance.now(), acc = 0, running = true, lastDraw = 0;
+  addEventListener('pointermove', e => { mx = e.clientX/innerWidth*2-1; my = -(e.clientY/innerHeight*2-1); }, {passive:true});
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running){ last = performance.now(); requestAnimationFrame(frame); } });
+  function frame(now){
+    if (!running) return;
+    requestAnimationFrame(frame);
+    if (now - lastDraw < 32) return;
+    const dt = Math.min(.1, (now-last)/1000); last = now; lastDraw = now; acc += dt;
+    sx += (mx - sx) * Math.min(1, dt*2); sy += (my - sy) * Math.min(1, dt*2);
+    U.uTime.value = acc; U.uScroll.value = scrollY / innerHeight;
+    U.uAccent.value.lerp(target, Math.min(1, dt*1.6));
+    camera.position.x = sx*.7; camera.position.y = sy*.4; camera.lookAt(0, 0, -6);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+boot().catch(err => { console.warn('WebGL backdrop unavailable, static layout', err); root.classList.remove('gl'); });
+</script>
+</body>
+</html>
