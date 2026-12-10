@@ -28,8 +28,10 @@ var STR = {
     shotsTitle: '실제 화면', playVideo: '재생', video: '영상', recording: '화면 녹화',
     menu: '프로젝트', menuLabel: '프로젝트 목록', menuAll: '프로젝트 전체 보기', rail: '사례 바로가기',
     menuFlag: '대표 사례', menuOther: '그 밖의 작업',
+    fx: {off:'효과 끄기', on:'효과 켜기', tip:'화면 효과(3D 배경과 움직임)를 끄거나 켭니다'},
     workSmall: function(n){ return 'WORK / ' + n + ' CASES'; },
     workSmallMain: function(k,n){ return 'WORK / ' + k + ' OF ' + n; },
+    workH: '되풀이되는 일이<br>시스템이 되기까지',
     workPMain: function(k,r){ return '대표 사례 ' + k + '건을 골랐습니다. 나머지 ' + r + '건은 아래 목록에서 고를 수 있습니다.'; },
     allSmall: function(r){ return 'ALL WORK / ' + r; }, allH: '전체 작업',
     allP: function(k,r,s,c){ return '대표 사례 ' + k + '건은 메인 페이지에 있습니다. 여기에는 나머지 ' + r + '건을 네 갈래로 모았습니다. 영상과 화면으로 보여 주는 사례 ' + s + '건, 카드로 정리한 사례 ' + c + '건입니다.'; },
@@ -85,6 +87,7 @@ var STR = {
     shotsTitle: 'Real screens', playVideo: 'Play', video: 'Video', recording: 'Screen recording',
     menu: 'Projects', menuLabel: 'Project list', menuAll: 'All projects', rail: 'Jump to a case',
     menuFlag: 'Flagship cases', menuOther: 'Other work',
+    fx: {off:'Motion off', on:'Motion on', tip:'Turn the screen effects (3D backdrop and motion) off or on'},
     workSmall: function(n){ return 'WORK / ' + n + ' CASES'; },
     workSmallMain: function(k,n){ return 'WORK / ' + k + ' OF ' + n; },
     workPMain: function(k,r){ return 'These ' + k + ' are the flagship cases. Pick any of the other ' + r + ' from the list below.'; },
@@ -148,7 +151,7 @@ function $$(s, r){ return Array.prototype.slice.call((r || document).querySelect
 function hex(h){ return [parseInt(h.slice(1,3),16)/255, parseInt(h.slice(3,5),16)/255, parseInt(h.slice(5,7),16)/255]; }
 var KC = {'in':'#7fd6cc', ai:'#c8d3ff', human:'#ff9d5c', code:'#b9ebd1'};
 var PCOL = {ai:'#c8d3ff', auto:'#b9ebd1', small:'#ffe066', big:'#ff9d5c'};
-var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reduceMotion = document.documentElement.classList.contains('still');   /* visitor turned effects off (the OS motion setting is not used) */
 var hasIO = 'IntersectionObserver' in window;
 
 /* ---- data views ---- */
@@ -847,6 +850,48 @@ function buildNav(){
     $$('a', navA.parentNode).forEach(function(a){ if (a !== navA) a.addEventListener('click', function(){ open(false); }); });
   }
 }
+/* motion toggle: header corner (desktop), menu row, footer. The choice lives in localStorage and is read by the head bootstrap on the next load. */
+function buildFx(){
+  var still = root.classList.contains('still'), F = T.fx, btns = [];
+  function mk(cls){
+    var b = el('button', 'fx-toggle ' + cls, {type:'button', text:still ? F.on : F.off, title:F.tip, 'aria-pressed':still ? 'true' : 'false'});
+    b.addEventListener('click', function(){
+      try { localStorage.setItem('pf-motion', still ? 'on' : 'off'); } catch(e){}
+      location.reload();
+    });
+    btns.push(b); return b;
+  }
+  var hd = $('header.top nav'); if (hd) hd.appendChild(mk('in-head'));
+  var inn = $('#pfMenu .pf-menu-in'); if (inn) inn.appendChild(add(el('p', 'fx'), mk('in-menu')));
+  var ft = $('footer .wrap'); if (ft) ft.appendChild(add(el('span', 'fx-foot'), mk('in-foot')));
+}
+/* ?debug: a small selectable box with the mode and the facts that decide it (nothing is shown without the parameter) */
+var CSRC = document.currentScript && document.currentScript.src || '';
+function buildDebug(){
+  if (!/[?&]debug(=|&|$)/.test(location.search)) return;
+  var box = el('div', 'pf-debug', {id:'pfDebug'}), pre = el('pre'), cp = el('button', '', {type:'button', text:'copy'});
+  box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:45vh;overflow:auto;margin:0;padding:8px 12px;background:#000;color:#9f9;font:12px/1.5 monospace;border-top:1px solid #3a3;user-select:text;-webkit-user-select:text';
+  pre.style.cssText = 'margin:0;white-space:pre-wrap;word-break:break-all;user-select:text;-webkit-user-select:text'; cp.style.cssText = 'position:absolute;right:8px;top:6px;font:11px monospace';
+  add(box, cp, pre); document.body.appendChild(box);
+  function gl(kind){ try { var c = document.createElement('canvas'), g = c.getContext(kind); if (!g) return null; var x = g.getExtension('WEBGL_debug_renderer_info'); var o = {r:x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER), v:x ? g.getParameter(x.UNMASKED_VENDOR_WEBGL) : g.getParameter(g.VENDOR)}; var l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return o; } catch(e){ return {err:String(e && e.message || e)}; } }
+  function lines(){
+    var d = root.dataset, g2 = gl('webgl2'), g1 = gl('webgl'), st = '';
+    try { st = localStorage.getItem('pf-motion'); } catch(e){ st = 'unreadable'; }
+    return [
+      'mode: ' + (root.classList.contains('gl') ? 'gl' : 'fallback') + (d.fallback ? '  code=' + d.fallback : '') + (d.fallbackMsg ? '  msg=' + d.fallbackMsg : ''),
+      'html class: ' + root.className, 'contextLost=' + (d.contextLost || '-') + '  shaderError=' + (d.shaderError || '-') + '  pf-motion=' + st,
+      'prefers-reduced-motion: ' + matchMedia('(prefers-reduced-motion: reduce)').matches,
+      'WebGL2: ' + (g2 ? 'yes' : 'no') + '  WebGL1: ' + (g1 ? 'yes' : 'no'),
+      'renderer: ' + (g2 ? g2.r + ' / ' + g2.v : g1 ? g1.r + ' / ' + g1.v : 'n/a'),
+      'devicePixelRatio: ' + devicePixelRatio + '  viewport: ' + innerWidth + 'x' + innerHeight,
+      'page: ' + location.pathname + '  cases.js: ' + CSRC, 'userAgent: ' + navigator.userAgent
+    ].join('\n');
+  }
+  function paint(){ pre.textContent = lines(); }
+  paint(); [1200, 4000, 9000].forEach(function(t){ setTimeout(paint, t); });
+  if (window.MutationObserver) new MutationObserver(paint).observe(root, {attributes:true});
+  cp.addEventListener('click', function(){ try { navigator.clipboard.writeText(pre.textContent); cp.textContent = 'copied'; } catch(e){} });
+}
 var curId = '';
 function setActive(id, pid){
   var p = D.parts.filter(function(q){ return q.id === pid; })[0] || partOf[id].p;
@@ -915,7 +960,7 @@ function landOnHash(){
 
 /* ======== go ======== */
 var rootEl = assemble();
-buildIndex(); syncFlagships(); buildStrip(); fillHero(); buildNav(); if (PAGE === 'projects') buildBack();
+buildIndex(); syncFlagships(); buildStrip(); fillHero(); buildNav(); buildFx(); buildDebug(); if (PAGE === 'projects') buildBack();
 syncMedia(); reveal(); trackActive(); relayout(); if (PAGE === 'projects'){ openFromHash(false); addEventListener('hashchange', function(){ openFromHash(true); }); } landOnHash();
 $$('.pf-case').forEach(function(a){ litSteps(a); });
 $$('#projecthub, #centumbob, #tagc').forEach(function(n){ n.classList.add('pf-flag'); });

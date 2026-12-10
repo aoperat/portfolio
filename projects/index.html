@@ -23,15 +23,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
-/* WebGL layout (live 3D screens + particle backdrop) unless motion is reduced or WebGL is missing; otherwise the static layout. */
+/* WebGL layout (live 3D screens + particle backdrop) unless the visitor turned effects off or WebGL is missing; otherwise the static layout. */
 (function(){
-  var root = document.documentElement, ok = false;
-  try {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var c = document.createElement('canvas');
-      ok = !!(c.getContext('webgl2') || c.getContext('webgl'));
-    }
-  } catch(e){}
+  var root = document.documentElement, ok = false, still = false;
+  try { still = localStorage.getItem('pf-motion') === 'off'; } catch(e){}
+  /* every route into the static layout records why: html[data-fallback] (+ data-fallback-msg); add ?debug to the URL to see it */
+  if (still){ root.classList.add('still'); root.dataset.fallback = 'still'; }
+  else {
+    try {
+      var c = document.createElement('canvas'), g = c.getContext('webgl2');
+      ok = !!g;
+      if (g){ var lc = g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); }
+      else root.dataset.fallback = document.createElement('canvas').getContext('webgl') ? 'no-webgl2' : 'no-webgl';   /* three.js needs WebGL2 */
+    } catch(e){ root.dataset.fallback = 'no-webgl'; root.dataset.fallbackMsg = String(e && e.message || e).slice(0, 300); }
+    if (!ok) root.classList.add('nogl');
+  }
   if (ok) root.classList.add('gl');
 })();
 </script>
@@ -134,11 +140,9 @@ footer a{color:var(--ice);text-decoration:none}
   nav{font-size:11px;gap:12px}
   .name{font-size:16px;white-space:nowrap}
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-}
+html.still *{animation:none!important;transition:none!important}
 </style>
-<link rel="stylesheet" href="../assets/c/cases.css">
+<link rel="stylesheet" href="../assets/c/cases.css?v=1e943e93">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -168,18 +172,25 @@ footer a{color:var(--ice);text-decoration:none}
 </main>
 <footer><div class="wrap">이종환 · 전체 작업</div></footer>
 
-<script src="../assets/c/data-ko.js"></script>
-<script src="../assets/c/cases.js" data-base="../"></script>
+<script src="../assets/c/data-ko.js?v=705dd625"></script>
+<script src="../assets/c/cases.js?v=fb36b58a" data-base="../"></script>
 <script type="module">
 /* Calm particle backdrop for the projects page: one Points object, drifting slowly, tinted by the part being read.
    No pinned chapters and no scroll-driven formations; capped at 30 fps, paused when the tab is hidden. */
 const root = document.documentElement;
-const THREE_URL = '../assets/vendor/three/three.module.js';
+const THREE_URL = '../assets/vendor/three/three.module.js?v=e1732139';
+function fallback(code, err){
+  root.classList.remove('gl'); root.classList.add('nogl');
+  root.dataset.fallback = code; root.dataset.fallbackMsg = String((err && err.message) || err || '').slice(0, 300);
+  console.warn('static fallback [' + code + ']', err);
+}
 async function boot(){
   if (!root.classList.contains('gl')) return;
-  const THREE = await import(THREE_URL);
+  let THREE;
+  try { THREE = await import(THREE_URL); } catch(e){ fallback('three-import', e); return; }
   const canvas = document.getElementById('gl');
-  const renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:true, powerPreference:'low-power'});
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:true, powerPreference:'low-power'}); } catch(e){ fallback('renderer', e); return; }
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(55, 1, .1, 80);
@@ -244,7 +255,7 @@ async function boot(){
   }
   requestAnimationFrame(frame);
 }
-boot().catch(err => { console.warn('WebGL backdrop unavailable, static layout', err); root.classList.remove('gl'); });
+boot().catch(err => fallback('boot-error', err));
 </script>
 </body>
 </html>

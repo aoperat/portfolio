@@ -257,9 +257,7 @@ html:not(.pf-in-proj) .pf-menu ul a[aria-current="true"]{color:var(--dim)}
   .pf-fig.phone{flex-basis:34%}
   .pf-copy{padding:16px 16px 18px}
 }
-@media (prefers-reduced-motion:reduce){
-  .pf-zoom{transition:none}
-}
+html.still .pf-zoom{transition:none}
 
 /* flagship holders (centumbob / tagc keep their own markup) */
 .pf-holdw{margin-block:clamp(20px,4vw,50px)}
@@ -485,4 +483,27 @@ html.gl .k9-lane.in .k9-n:nth-of-type(2){transition-delay:.12s}html.gl .k9-lane.
   .k9-foot .links{margin-top:2px}
   .k9-thumbs{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:8px;margin:8px -14px 0;padding:0 14px 4px;overscroll-behavior-x:contain}
   .k9-thumbs button{flex:0 0 62%;scroll-snap-align:start}
+}
+
+/* ===== motion toggle (effects on/off) ===== */
+.fx-toggle{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;line-height:1;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:99px;padding:6px 11px;cursor:pointer;transition:color .2s,border-color .2s;white-space:nowrap}
+.fx-toggle:hover,.fx-toggle:focus-visible{color:var(--ink);border-color:var(--ice)}
+html.nogl .fx-toggle{display:none}
+.fx-toggle.in-head{margin-left:6px;flex:0 0 auto}
+.fx-toggle.in-menu{display:none}
+.fx-foot{display:block;margin-top:10px}
+.pf-menu-in .fx{grid-column:1/-1;margin-top:8px}
+@media (max-width:860px){
+  .fx-toggle.in-head{display:none}
+  .fx-toggle.in-menu{display:inline-block}
+  html.nogl .fx-toggle.in-menu{display:none}
+}
+
+/* ===== static layout (effects off / no WebGL): keep it compact ===== */
+html:not(.gl) .hero-stick{min-height:0;padding:96px 0 40px}
+html:not(.gl) .portrait-static{width:min(320px,100%)}
+html:not(.gl) .ph-static,html:not(.gl) .tc-static,html:not(.gl) .tc-shots-static{max-width:640px}
+@media (max-width:860px){
+  html:not(.gl) .hero-stick{padding:84px 0 28px}
+  html:not(.gl) .portrait-static{width:min(220px,62%);justify-self:start}
 }

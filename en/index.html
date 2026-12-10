@@ -25,13 +25,20 @@
 <script>
 
 (function(){
-  var root = document.documentElement, ok = false;
-  try {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var c = document.createElement('canvas');
-      ok = !!(c.getContext('webgl2') || c.getContext('webgl'));
-    }
-  } catch(e){}
+  var root = document.documentElement, ok = false, still = false;
+  /* Motion is on whenever WebGL works, whatever the OS reduced-motion setting says; only the visitor's own toggle (pf-motion=off) turns it off. */
+  try { still = localStorage.getItem('pf-motion') === 'off'; } catch(e){}
+  /* every route into the static layout records why: html[data-fallback] (+ data-fallback-msg); add ?debug to the URL to see it */
+  if (still){ root.classList.add('still'); root.dataset.fallback = 'still'; }
+  else {
+    try {
+      var c = document.createElement('canvas'), g = c.getContext('webgl2');
+      ok = !!g;
+      if (g){ var lc = g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); }
+      else root.dataset.fallback = document.createElement('canvas').getContext('webgl') ? 'no-webgl2' : 'no-webgl';   /* three.js needs WebGL2 */
+    } catch(e){ root.dataset.fallback = 'no-webgl'; root.dataset.fallbackMsg = String(e && e.message || e).slice(0, 300); }
+    if (!ok) root.classList.add('nogl');
+  }
   if (!ok) return;
   root.classList.add('gl','pre');
   var done = function(){ root.classList.remove('pre'); };
@@ -94,7 +101,7 @@ nav .lang{color:var(--ice)}
 .kicker b{color:var(--ember);font-weight:500}
 h1{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,3.05vw,46px);line-height:1.2;letter-spacing:-.04em}
 h1 .l{display:block;text-wrap:balance}
-@media (min-width:900px){h1 .l{white-space:nowrap}.hero-copy{max-width:none}}
+@media (min-width:900px){html.gl h1 .l{white-space:nowrap}html.gl .hero-copy{max-width:none}}
 h1 em{font-style:normal;color:var(--ember)}
 .en{font-family:var(--f-mono);font-size:13px;color:var(--dim);margin-top:14px;letter-spacing:.04em}
 .lede{margin-top:22px;color:#c6d4d3;max-width:52ch;font-size:clamp(15px,1.5vw,17px)}
@@ -124,8 +131,8 @@ html.gl .hint,html.gl .cue{display:block}
 html.gl .hero-outro{display:block;position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;opacity:0;pointer-events:none;padding:0 20px}
 .hero-outro p{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,5.2vw,64px);line-height:1.14;letter-spacing:-.03em;text-shadow:0 2px 30px #000}
 .hero-outro small{display:block;margin-top:16px;font-family:var(--f-mono);font-size:12px;color:var(--ice);letter-spacing:.14em}
-html.gl .pile-wrap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
-html.gl .pile-wrap:focus-within{width:auto;height:auto;clip-path:none;overflow:visible;left:20px;right:20px;top:70px;z-index:5;background:var(--panel);padding:14px;pointer-events:auto}
+.pile-wrap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.pile-wrap:focus-within{width:auto;height:auto;clip-path:none;overflow:visible;left:20px;right:20px;top:70px;z-index:5;background:var(--panel);padding:14px;pointer-events:auto}
 html.gl.hov,html.gl.hov *{cursor:pointer}
 
 /* ===== sections ===== */
@@ -830,11 +837,9 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
   html.gl .how b{font-size:15px}
   html.gl .pull{margin-top:14px;font-size:20px}
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-}
+html.still *{animation:none!important;transition:none!important}
 </style>
-<link rel="stylesheet" href="../assets/c/cases.css">
+<link rel="stylesheet" href="../assets/c/cases.css?v=1e943e93">
 <link rel="stylesheet" href="../assets/c/en.css">
 </head>
 <body>
@@ -1511,15 +1516,15 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
 </main>
 <footer><div class="wrap">Jonghwan Lee · Three.js · GLSL · GSAP ScrollTrigger. The photo particles come from my photo-particles project.</div></footer>
 
-<script src="../assets/c/data-en.js"></script>
-<script src="../assets/c/cases.js" data-base="../"></script>
-<script src="../assets/vendor/gsap/gsap.min.js"></script>
-<script src="../assets/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="../assets/c/data-en.js?v=cc96274e"></script>
+<script src="../assets/c/cases.js?v=fb36b58a" data-base="../"></script>
+<script src="../assets/vendor/gsap/gsap.min.js?v=2d26f4c0"></script>
+<script src="../assets/vendor/gsap/ScrollTrigger.min.js?v=489bcf6d"></script>
 
 <script>
 /* ---- DOM motion (classic script): reveals, pipeline, 3D stage tilt ---- */
 (function(){
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (document.documentElement.classList.contains('still')) return;
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     gsap.utils.toArray('[data-r]').forEach(function(el){
@@ -1565,7 +1570,7 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
 (function(){
   var root = document.documentElement, fig = document.getElementById('cbflow');
   if (!fig) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !root.classList.contains('gl') || !window.gsap || !window.ScrollTrigger) return;
+  if (!root.classList.contains('gl') || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
   var T = 20;                         /* loop length (s); the last ~3 s hold the finished state */
@@ -1934,16 +1939,23 @@ footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);fon
 </script>
 
 <script type="module">
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = document.documentElement.classList.contains('still');
 const root = document.documentElement;
 const canvas = document.getElementById('gl');
-const THREE_URL = '../assets/vendor/three/three.module.js';
+const THREE_URL = '../assets/vendor/three/three.module.js?v=e1732139';
 const PHOTO = { src:'../assets/img/profile-id.jpg', key:true, gamma:1.7, zoom:1.3, focusY:.42, threshold:12, floor:.3 };
 
 function hasGL(){
-  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
+  try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); }   /* the vendored three.js is WebGL2-only */
   catch(e){ return false; }
 }
+/* every drop to the static layout goes through here: html[data-fallback] = short code, data-fallback-msg = message (?debug shows both) */
+function fallback(code, err){
+  root.classList.remove('gl'); root.classList.add('nogl');
+  root.dataset.fallback = code; root.dataset.fallbackMsg = String((err && err.message) || err || '').slice(0, 300);
+  console.warn('static fallback [' + code + ']', err);
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
 const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
 const lerp = (a,b,t)=>a+(b-a)*t;
 const sstep = (a,b,x)=>{ const t = clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); };
@@ -2135,18 +2147,25 @@ const particleFS = `
   }`;
 
 async function boot(){
-  if (reduce || !hasGL()) return;
+  if (reduce || root.dataset.fallback) return;   // effects turned off, or the head bootstrap already found no WebGL2 (and recorded why)
+  if (!hasGL()){ fallback('no-webgl2', 'WebGL2 context unavailable'); return; }
   root.classList.add('gl');   // layout switches immediately so there is no jump
-  const THREE = await import(THREE_URL);
+  let THREE;
+  try { THREE = await import(THREE_URL); }
+  catch(e){ fallback('three-import', e); return; }
 
   let data, img;
-  try { img = await loadImage(PHOTO.src); data = samplePhoto(img, PHOTO); }
-  catch(e){ console.warn('photo particles unavailable, static fallback', e); root.classList.remove('gl'); return; }
-  try { await Promise.all([document.fonts.load('700 40px "Hahmlet"','Tasks get buried in mail and chat'), document.fonts.load('500 26px "IBM Plex Mono"','→ ProjectHub PART 01 / 04')]); } catch(e){}
+  try { img = await loadImage(PHOTO.src); } catch(e){ fallback('portrait-image', e); return; }
+  try { data = samplePhoto(img, PHOTO); } catch(e){ fallback('portrait-sample', e); return; }
+  /* fonts only polish the first paint: never wait for them longer than 2.5 s, and never fail because of them */
+  try { await withTimeout(Promise.all([document.fonts.load('700 40px "Hahmlet"','Tasks get buried in mail and chat'), document.fonts.load('500 26px "IBM Plex Mono"','→ ProjectHub PART 01 / 04')]), 2500); } catch(e){}
 
   let renderer;
   try { renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:false, powerPreference:'high-performance'}); }
-  catch(e){ root.classList.remove('gl'); return; }
+  catch(e){ fallback('renderer', e); return; }
+  /* recorded only (a mid-run switch to the static layout would leave the pinned chapters half built) */
+  canvas.addEventListener('webglcontextlost', () => { root.dataset.contextLost = '1'; console.warn('webgl context lost'); });
+  renderer.debug.onShaderError = () => { root.dataset.shaderError = '1'; console.warn('webgl shader compile/link error'); };
   const dpr = ()=>Math.min(window.devicePixelRatio||1, 2);
   renderer.setPixelRatio(dpr()); renderer.setClearColor(0x05090d,1);
   const scene = new THREE.Scene();
@@ -2875,7 +2894,7 @@ async function boot(){
   window.__gl = { get p(){return progS}, n };
 }
 
-boot().catch(err=>{ console.warn('WebGL boot failed, static fallback', err); root.classList.remove('gl'); });
+boot().catch(err => fallback('boot-error', err));
 </script>
 </body>
 </html>
