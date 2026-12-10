@@ -3,8 +3,7 @@ Portfolio of Jonghwan Lee - https://aoperat.github.io/portfolio/
 
 This site is hand-written HTML, CSS, GLSL and JavaScript. It ships or builds on
 the third-party work listed below. Everything not listed here (page code, the
-particle and business-card effects, text, screenshots, videos) is the author's
-own work.
+business-card effect, text, screenshots, videos) is the author's own work.
 
 
 ==============================================================================
@@ -81,19 +80,35 @@ License: MIT.
 
 
 ==============================================================================
-2. TECHNIQUE REFERENCE
+2. WORK THIS SITE IS BUILT UPON
 ==============================================================================
 
 ------------------------------------------------------------------------------
-"Interactive Particles with Three.js" by Bruno Imbrizi (Codrops tutorial)
+"Interactive Particles with Three.js" by Bruno Imbrizi (Codrops)
 ------------------------------------------------------------------------------
-https://tympanus.net/codrops/2019/01/17/interactive-particles-with-three-js/
-https://github.com/brunoimbrizi/interactive-particles  (package.json: MIT)
-The photo-to-particles treatment (one particle per image pixel, brightness as
-size, noise-driven depth, a pointer trail texture that pushes particles) follows
-the technique taught in this tutorial. It was first rebuilt in the author's own
-"photo-particles" project and then ported into this site; the portrait in the
-first screen and the business-card photo at the end both use it.
+Article: https://tympanus.net/codrops/2019/01/17/interactive-particles-with-three-js/
+Source:  https://github.com/brunoimbrizi/interactive-particles
+Author:  Bruno Imbrizi - https://brunoimbrizi.com
+
+The photo-to-particles effect on this site is adapted from this work: one
+particle per image pixel, brightness as particle size, noise-driven depth, and
+a pointer trail texture that pushes particles. The particle vertex shader keeps
+the original's structure and uniform names (uTime, uRandom, uDepth, uSize,
+uTouch). It was first rebuilt in the author's own "photo-particles" project,
+then ported into this site and extended (scroll states, colour treatment, gaze,
+the contact-section variant). The portrait in the first screen and the
+business-card photo at the end both use it.
+
+License of the original, as stated by its author:
+  package.json:  "license": "MIT"
+  README:        "This resource can be used freely if integrated or build upon
+                 in personal or commercial projects such as websites, web apps
+                 and web templates intended for sale. It is not allowed to take
+                 the resource "as-is" and sell it, redistribute, re-publish it,
+                 or sell "pluginized" versions of it. Free plugins built using
+                 this resource should have a visible mention and link to the
+                 original work."
+  (c) Codrops 2018
 
 
 ==============================================================================
@@ -104,9 +119,15 @@ All four families are licensed under the SIL Open Font License 1.1.
 https://openfontlicense.org
 
   Hahmlet            https://fonts.google.com/specimen/Hahmlet
+                     Copyright 2020 The Hahmlet Project Authors
+                     (https://github.com/hyper-type/hahmlet)
   IBM Plex Sans KR   https://fonts.google.com/specimen/IBM+Plex+Sans+KR
+                     Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex"
   IBM Plex Mono      https://fonts.google.com/specimen/IBM+Plex+Mono
+                     Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex"
   Noto Sans KR       https://fonts.google.com/noto/specimen/Noto+Sans+KR
+                     Copyright 2014-2021 Adobe (http://www.adobe.com/), with
+                     Reserved Font Name 'Source'
                      (embedded tag-c pages only)
 
 
@@ -124,6 +145,5 @@ https://openfontlicense.org
 5. IMAGES
 ==============================================================================
 
-The business-card photo in the contact section is an AI-generated image of the
-author. Product screenshots and screen recordings were captured by the author
-from the author's own projects.
+Product screenshots and screen recordings were captured by the author from the
+author's own projects.
