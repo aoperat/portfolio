@@ -615,6 +615,7 @@ html.gl .contact{background:linear-gradient(180deg,rgba(5,9,13,0),var(--panel) 2
   .bc-rows small{margin-bottom:0}
 }
 footer{padding:26px 0 40px;background:var(--panel);font-family:var(--f-mono);font-size:11.5px;color:var(--faint)}
+footer{position:relative;z-index:2}
 footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 
 /* ===== CENTUM BOB: automation flow (state = final unless .anim; JS drives .on) ===== */
@@ -2309,7 +2310,7 @@ const particleVS = `
   attribute float aIndex, aGrey, aMark, aGrp;
   uniform float uMaxPx,uTime,uS1,uS2,uRandom,uDepth,uSize,uSizeF,uScale,uSwirl,uLift,uAlpha,uFocus,uRayW,uPA;
   uniform float uForm,uOrder,uFormMix,uFormA,uFormRot; uniform vec2 uFormT; uniform vec3 uFormO,uAccent;
-  uniform vec2 uGrid; uniform sampler2D uTouch; uniform vec3 uGaze; uniform vec3 uEyes; uniform vec3 uRayO,uRayD; uniform float uPhase; uniform vec4 uRect; uniform vec3 uPhHot;
+  uniform vec2 uGrid; uniform sampler2D uTouch; uniform vec3 uRayO,uRayD; uniform float uPhase; uniform vec4 uRect; uniform vec3 uPhHot;
   varying vec3 vCol; varying float vAlpha;
   ${NOISE}
   float stg(float u,float r,float w){ float c = .5 + (r-.5)*(1.-w); return clamp((u-(c-w*.5))/w,0.,1.); }
@@ -2350,21 +2351,6 @@ const particleVS = `
     p.z  += arc2*uLift*(aRnd.z-.5);
 
     float pw = (1.-e1)*(1.-e2);
-    // gaze: while the eyes are awake each eye opening is redrawn as eye-white + iris + catchlight, and the iris slides with uGaze.xy
-    vec3 colA = aColA; float gA = aGrey;
-    if (uGaze.z > .002){
-      vec2 q = position.xy - vec2(position.x < (uEyes.x+uEyes.y)*.5 ? uEyes.x : uEyes.y, uEyes.z);
-      float lid = 1. - smoothstep(.6,1., dot(q/vec2(.27,.1), q/vec2(.27,.1)));
-      if (lid > 0.){
-        vec2 c = q - uGaze.xy;
-        float iris = 1. - smoothstep(.075,.1, length(c));
-        float glint = 1. - smoothstep(.012,.04, length(c - vec2(-.035,.035)));
-        float g2 = mix(mix(.95, .02, iris), 1., glint);
-        vec3 c2 = mix(mix(vec3(.86,.97,.95), vec3(.02,.07,.09), iris), vec3(1.,.96,.9), glint);
-        float k = lid*uGaze.z;
-        colA = mix(colA, c2, k); gA = mix(gA, g2, k);
-      }
-    }
     p.xy += (aRnd.xy-.5)*uRandom;
     float rndz = aRnd.x + snoise(vec2(aIndex*.1, uTime*.1));
     p.z += rndz*(aRnd.x*2.*uDepth)*mix(1.,.08,1.-pw);
@@ -2398,7 +2384,7 @@ const particleVS = `
     }
 
     float psz = snoise(vec2(uTime,aIndex)*.5)*.35 + 1.6;
-    float sA = max(gA,.2)*uSize;
+    float sA = max(aGrey,.2)*uSize;
     float sF = uSizeF*(.55+aRnd.y*.9)*(1.+aMark*.6);
     psz *= mix(sA, sF, e1)*mix(1.,.7,e2);
 
@@ -2406,9 +2392,9 @@ const particleVS = `
     gl_Position = projectionMatrix*mv;
     gl_PointSize = clamp(psz*uScale/-mv.z, 1.5, uMaxPx)*mix(1.,.78,uForm);
 
-    vCol = mix(mix(colA,aColB,e1), aColC, e2);
+    vCol = mix(mix(aColA,aColB,e1), aColC, e2);
     float fieldA = (.3+.7*aRnd.x)*(1.+aMark*.25);
-    float tone = smoothstep(.12,.9,gA)*1.25 + .1;
+    float tone = smoothstep(.12,.9,aGrey)*1.25 + .1;
     float base = mix(mix(uPA*tone, fieldA, e1), .5, e2);
     float same = step(abs(aGrp-uFocus),.5);
     float fd = mix(1., mix(.14,1.,same), e2*step(-.5,uFocus));
@@ -2642,10 +2628,7 @@ async function boot(){
     touchTex.needsUpdate = true;
   }
 
-  const EYE = {l:(79-GW/2)*CELL, r:(127.5-GW/2)*CELL, y:(GH/2-117)*CELL};   // iris centres in the sampling grid
-  const gaze = {x:0, y:0, a:0, on:false, sum:0, move:0}, eyeV = new THREE.Vector3();
   const U = {
-    uGaze:{value:new THREE.Vector3()}, uEyes:{value:new THREE.Vector3(EYE.l, EYE.r, EYE.y)},
     uPhase:{value:0}, uRect:{value:new THREE.Vector4(0,0,.5,.4)}, uPhHot:{value:new THREE.Vector3(1,.62,.36)},
     uTime:{value:0}, uS1:{value:0}, uS2:{value:0}, uScale:{value:1},
     uRandom:{value:.06}, uDepth:{value:1.2}, uSize:{value:0}, uSizeF:{value:.032},
@@ -2767,13 +2750,12 @@ async function boot(){
   const interactive = t => t && t.closest && t.closest('a,button,input,nav,.pile-wrap,.about-panel,.ph-panel,.fullbtns,dialog,.pf-case,.pf-card,.pf-hold,.pf-strip,.pf-more,.part-head,.pf-index,.pf-oth');
   function onPointer(e){
     mouse.x = (e.clientX/W)*2-1; mouse.y = -((e.clientY/H)*2-1); mouse.inside = true; mouse.cx = e.clientX; mouse.cy = e.clientY; mouse.target = e.target;
-    bgU.uMouse.value.set(e.clientX/W, 1-e.clientY/H); gaze.move = performance.now();
+    bgU.uMouse.value.set(e.clientX/W, 1-e.clientY/H);
     if (scrollY < heroSpan*.3){
       ndc.set(mouse.x,mouse.y); ray.setFromCamera(ndc,camera);
       const h = ray.intersectObject(hitPlane)[0];
       if (!h){ lastHit = null; return; }
       let f = 0; if (lastHit){ const dx=h.uv.x-lastHit.x, dy=h.uv.y-lastHit.y; f = Math.min((dx*dx+dy*dy)*10000,1); }
-      if (!gaze.on && (gaze.sum += f) > 5) gaze.on = true;     // the eyes wake up once the face has been scattered
       trail.push({x:h.uv.x,y:h.uv.y,age:0,force:f}); if (trail.length>200) trail.shift(); lastHit = h.uv.clone();
     }
   }
@@ -2859,16 +2841,6 @@ async function boot(){
     const a0 = 1 - .78*sstep(heroH-H*1.1, heroH, sy)*(1-ab);
     U.uRayW.value = mouse.rw;
     U.uPA.value = .95;
-    // gaze: follow the pointer after the first scatter, drift back when it rests, leaves or the page scrolls on
-    { let gx = 0, gy = 0, ga = 0;
-      if (gaze.on && mouse.inside && p < .05 && performance.now() - gaze.move < 2200){
-        eyeV.set((EYE.l+EYE.r)/2, EYE.y, 0).project(camera);
-        const dx = (mouse.x - eyeV.x)*(W/H), dy = mouse.y - eyeV.y, k = 1/(Math.hypot(dx,dy) + .35);
-        gx = dx*k*.12; gy = dy*k*.035; ga = 1;
-      }
-      const kk = 1-Math.pow(ga ? .004 : .1, dt);
-      gaze.x = lerp(gaze.x, gx, kk); gaze.y = lerp(gaze.y, gy, kk); gaze.a = lerp(gaze.a, ga, 1-Math.pow(ga ? .02 : .3, dt));
-      U.uGaze.value.set(gaze.x, gaze.y, gaze.a); }
     bgU.uTime.value = tAcc; bgU.uScroll.value = clamp(sy/Math.max(1,document.body.scrollHeight),0,1);
     bgU.uLine.value = lerp(.42, .75, sstep(.05,.3,p)) * (1 - .5*sstep(heroH-H, heroH, sy));
 
@@ -2892,7 +2864,8 @@ async function boot(){
     fc.set(form.ox, 0, ZEND - 2.5 - 15);
     U.uForm.value = form.on < .004 ? 0 : form.on; U.uOrder.value = sstep(0,1,form.order); U.uFormMix.value = sstep(0,1,form.mix);
     U.uFormT.value.set(form.tA, form.tB); U.uFormO.value.copy(fc); U.uFormRot.value = form.rot; U.uAccent.value.set(form.col[0],form.col[1],form.col[2]);
-    U.uAlpha.value = lerp(a0, 1, form.on) * ent;
+    const endFade = 1 - sstep(abTop+abSpan+H*.1, abTop+abSpan+H*.7, sy);   // the constellation clears before the contact section
+    U.uAlpha.value = lerp(a0, 1, form.on) * ent * endFade;
 
     // ---- camera ----
     const wHero = 1 - sstep(.05,.26,p);
@@ -2960,7 +2933,7 @@ async function boot(){
     } else if (hovered !== -1){ hovered = -1; tipRoot.classList.remove('hov'); }
 
     // ---- constellation labels ----
-    const cl = sstep(.55,1,s2Sm) * (sy > abTop - H*.5 ? 1 : 0);
+    const cl = sstep(.55,1,s2Sm) * (sy > abTop - H*.5 ? 1 : 0) * endFade;
     cGroup.visible = cl > .01;
     if (cGroup.visible){
       lines.material.opacity = .22*cl;

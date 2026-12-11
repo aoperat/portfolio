@@ -95,7 +95,7 @@ particle per image pixel, brightness as particle size, noise-driven depth, and
 a pointer trail texture that pushes particles. The particle vertex shader keeps
 the original's structure and uniform names (uTime, uRandom, uDepth, uSize,
 uTouch). It was first rebuilt in the author's own "photo-particles" project,
-then ported into this site and extended (scroll states, colour treatment, gaze,
+then ported into this site and extended (scroll states, colour treatment,
 the contact-section variant). The portrait in the first screen and the
 business-card photo at the end both use it.
 
