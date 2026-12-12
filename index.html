@@ -138,11 +138,53 @@ html.gl.hov,html.gl.hov *{cursor:pointer}
 
 /* ===== sections ===== */
 .chapter{position:relative;padding:clamp(70px,11vw,140px) 0 clamp(40px,6vw,80px);background:var(--panel)}
-html.gl #work{background:linear-gradient(180deg,rgba(5,9,13,0),var(--panel) 30vh)}
+html.gl #career{background:linear-gradient(180deg,rgba(5,9,13,0),var(--panel) 30vh)}
 .ch-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(30px,5vw,60px);padding-bottom:26px;border-bottom:1px solid var(--line)}
 .ch-head h2{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,7.4vw,100px);line-height:1.02;letter-spacing:-.05em}
 .ch-head small{display:block;font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.16em;color:var(--ember);margin-bottom:14px}
 .ch-head p{color:var(--dim);max-width:46ch}
+
+/* ===== CAREER ===== */
+.career{scroll-margin-top:40px}
+.career .ch-head h2{font-size:clamp(40px,6.6vw,88px)}
+.cr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:clamp(40px,6vw,72px)}
+.cr-stats li{display:flex;flex-direction:column;gap:10px;padding:4px clamp(14px,2vw,26px);border-left:1px solid var(--line)}
+.cr-stats li:first-child{border-left:0;padding-left:0}
+.cr-stats b{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,4.4vw,58px);line-height:1;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+.cr-stats b em{font-style:normal;font-family:var(--f-body);font-weight:500;font-size:.36em;letter-spacing:0;color:var(--ember);margin-left:4px}
+.cr-stats span{color:var(--dim);font-size:14.5px;line-height:1.5}
+.cr-stats small{display:block;margin-top:4px;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--faint)}
+.cr-cols{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(32px,6vw,90px);align-items:start}
+.cr-cols h3{font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.16em;color:var(--ice);padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.cr-path ol{position:relative;margin-left:4px;border-left:1px solid var(--line)}
+.cr-path li{position:relative;padding:0 0 17px 22px}
+.cr-path li:last-child{padding-bottom:0}
+.cr-path li::before{content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--ice)}
+.cr-path li.up::before{background:var(--ember);box-shadow:0 0 0 4px rgba(255,157,92,.16)}
+.cr-path time{display:block;font-family:var(--f-mono);font-size:12px;color:var(--ice);line-height:1.5}
+.cr-path span{font-size:15px;line-height:1.55}
+.cr-work li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cr-work li:first-child{padding-top:2px}
+.cr-work time{font-family:var(--f-mono);font-size:12px;color:var(--faint);line-height:1.6;padding-top:3px}
+.cr-work b{font-family:var(--f-display);font-weight:700;font-size:17.5px;letter-spacing:-.01em;line-height:1.45}
+.cr-work em{display:inline-block;margin-left:10px;font-style:normal;font-family:var(--f-mono);font-size:11.5px;color:var(--ember);white-space:nowrap}
+.cr-work p{color:var(--dim);font-size:14.5px;line-height:1.65;margin-top:4px}
+.cr-note{margin-top:18px;color:var(--faint);font-size:13.5px}
+.cr-note a{color:var(--ice);text-decoration:none;border-bottom:1px solid rgba(127,214,204,.35)}
+.cr-cta{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:clamp(40px,6vw,72px);padding-top:26px;border-top:1px solid var(--line)}
+.cr-cta p{color:var(--dim);font-size:15px}
+.cr-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.cr-cta-btns a{font-family:var(--f-mono);font-size:12.5px;padding:11px 20px;border:1px solid var(--line);border-radius:99px;color:var(--dim);text-decoration:none;white-space:nowrap;transition:all .2s}
+.cr-cta-btns a:hover,.cr-cta-btns a:focus-visible{color:var(--ink);border-color:var(--ice)}
+.cr-cta-btns a.go{background:var(--ember);border-color:var(--ember);color:#05090d;font-weight:500}
+.cr-cta-btns a.go:hover,.cr-cta-btns a.go:focus-visible{background:#ffb37f;border-color:#ffb37f;color:#05090d}
+@media (max-width:860px){
+  .cr-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+  .cr-stats li:nth-child(3){border-left:0;padding-left:0}
+  .cr-cols{grid-template-columns:minmax(0,1fr)}
+  .cr-work li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cr-work em{display:block;margin:2px 0 0}
+}
 
 .proj{padding:clamp(34px,5vw,64px) 0;scroll-margin-top:70px}
 .proj + .proj{border-top:1px solid var(--line)}
@@ -885,7 +927,7 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 }
 html.still *{animation:none!important;transition:none!important}
 </style>
-<link rel="stylesheet" href="./assets/c/cases.css?v=1e943e93">
+<link rel="stylesheet" href="./assets/c/cases.css?v=63b30cf5">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -894,9 +936,10 @@ html.still *{animation:none!important;transition:none!important}
   <div class="wrap">
     <a class="name" href="#top">이종환<i>.</i></a>
     <nav aria-label="바로가기">
+      <a href="#career" class="nav-career">경력</a>
       <a href="#work" id="navWork">프로젝트</a>
       <a href="#about">소개</a>
-      <a href="#contact">연락</a>
+      <a href="#contact" class="nav-cta">연락</a>
       <a class="lang" href="en/" lang="en" hreflang="en">English</a>
     </nav>
   </div>
@@ -912,7 +955,7 @@ html.still *{animation:none!important;transition:none!important}
           <p class="kicker"><b>●</b> Full-stack developer / Busan</p>
           <h1><span class="l">모든 일은 <em>패턴</em>이 있고,</span> <span class="l">패턴이 있으면 <em>시스템화</em>할 수 있습니다.</span></h1>
           <p class="en">Every task has a pattern. A pattern can become a system.</p>
-          <p class="lede">식당들이 매주 올리는 식단표를 확인하는 일도, 카드 문자를 가계부에 옮겨 적는 일도 되풀이되는 모양이 같았습니다. 패턴을 찾으면 규칙으로 적고, 규칙이 되면 시스템에 맡깁니다.</p>
+          <p class="lede">아무리 복잡한 일도 되풀이되는 모양이 늘 존재했습니다. 패턴을 찾으면 규칙으로 적고, 규칙이 되면 시스템에 맡깁니다.</p>
           <p class="who"><strong>이종환</strong>, 풀스택 개발자. 대학 행정·학사 시스템을 6년 9개월 만들었고 부산에 삽니다.</p>
           <p class="hint">마우스를 올리면 입자가 흩어집니다 · 아래로 스크롤하면 흩어진 입자에서 패턴이 나타나 시스템이 됩니다</p>
         </div>
@@ -925,7 +968,56 @@ html.still *{animation:none!important;transition:none!important}
     <div class="cue" aria-hidden="true">SCROLL</div>
     <div class="hero-outro" id="heroOutro" aria-hidden="true">
       <p>흩어진 일에서 패턴을 찾아,<br>시스템으로 만들었습니다.</p>
-      <small>▼ SELECTED WORK</small>
+      <small>▼ CAREER</small>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAREER ===== -->
+<section class="chapter career" id="career" aria-label="경력">
+  <div class="wrap">
+    <div class="ch-head" data-r>
+      <h2><small>CAREER / 2020.03 ~ 재직 중</small>대학 시스템<br>6년 9개월</h2>
+      <p>부산의 대학 정보시스템 전문 기업에서 2020년 인턴으로 시작해 지금은 플랫폼사업팀 책임입니다. 대학 행정·학사 시스템을 설계부터 운영까지 맡았고, 2022년부터는 팀을 이끌며 설계와 PM까지 해 왔습니다.</p>
+    </div>
+    <ul class="cr-stats" data-r>
+      <li><b>10<em>여 곳</em></b><span>시스템을 만들고 고친 대학</span></li>
+      <li><b>1,188<em>건</em></b><span>버전관리 본인 체크인<small>2021.09 ~ 2026.12</small></span></li>
+      <li><b>2.5~7<em>배</em></b><span>느린 화면의 응답 단축<small>교체 전후 실측</small></span></li>
+      <li><b>22<em>개+</em></b><span>AI로 새 구조로 옮긴 기존 시스템<small>2026</small></span></li>
+    </ul>
+    <div class="cr-cols">
+      <div class="cr-path" data-r>
+        <h3>직급과 역할</h3>
+        <ol>
+          <li><time>2020.03</time><span>인턴 입사, 5월 사원</span></li>
+          <li><time>2020.10</time><span>고객사 파견, 신입 2명 사수</span></li>
+          <li class="up"><time>2021.03</time><span>대리 승진 (입사 1년)</span></li>
+          <li><time>2022.05</time><span>팀원 3명 업무 배정, 프로젝트 리드(PL)</span></li>
+          <li><time>2023.09</time><span>상담 시스템 설계 주도</span></li>
+          <li class="up"><time>2024.03</time><span>과장 승진, 대학 통합 시스템 구축 PL</span></li>
+          <li class="up"><time>2026.03</time><span>책임 (직제 개편), 플랫폼사업팀</span></li>
+          <li><time>2026.10</time><span>팀장·임원 AI 교육, 신규 사업 PM 대행</span></li>
+        </ol>
+      </div>
+      <div class="cr-work" data-r>
+        <h3>주요 업무</h3>
+        <ul>
+          <li><time>2020.11 ~ 2026</time><div><b>대학 성과·학생역량 관리 시스템 운영과 고도화</b><em>개발 → PL</em><p>전자결재, 상담, 로드맵, 마일리지 장학을 만들었습니다. 보안 진단에서 나온 웹쉘 업로드·경로 조작·SQL Injection을 막고 콘텐츠 보안 정책(CSP)으로 전환했으며, 데이터 접근 계층을 바꿔 화면 응답을 2.5~7배 줄였습니다.</p></div></li>
+          <li><time>2024.03 ~ 2026</time><div><b>대학 통합인재양성 시스템 구축</b><em>PL · 개발</em><p>비교과, 마일리지, 상담, 역량진단을 한 시스템으로 묶었습니다. 소스 1.9만 개를 정리하고 공통 컨트롤, 데이터 이관, 역량장학금 모듈을 맡았습니다.</p></div></li>
+          <li><time>2025.11 ~ 2026.01</time><div><b>강의 영상 다국어 자막 자동 생성</b><em>PL · 개발</em><p>음성 인식과 번역으로 한국어·영어·베트남어 자막을 만드는 엔진을 만들어 학습관리시스템의 강의 등록 화면에 붙였습니다.</p></div></li>
+          <li><time>2026</time><div><b>의과대학 수업 지원 시스템</b><em>개발 책임</em><p>QR 출석, 성적, 강의계획, 시간표를 다룹니다. 화면 32개, API 124개, 저장 프로시저 126개를 계층으로 나눠 설계했습니다.</p></div></li>
+          <li><time>2026.02 ~</time><div><b>AI로 레거시 시스템 이관</b><em>파이프라인 설계 · 리드</em><p>LangGraph 오케스트레이터와 생성·검증 에이전트로 오래된 WebForms 시스템 22개 이상을 .NET + React 구조로 옮겼습니다. 사내 보고 기준 수작업보다 5~10배 빨랐습니다.</p></div></li>
+        </ul>
+        <p class="cr-note">회사에서 만든 ProjectHub는 <a href="#projecthub">아래 대표 사례</a>에서 자세히 보여 드립니다.</p>
+      </div>
+    </div>
+    <div class="cr-cta" data-r>
+      <p>경력은 여기까지입니다. 아래로는 직접 만든 프로젝트가 이어집니다.</p>
+      <div class="cr-cta-btns">
+        <a class="go" href="#contact">연락처 바로 보기 →</a>
+        <a href="#work">프로젝트 계속 보기 ↓</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1575,7 +1667,7 @@ html.still *{animation:none!important;transition:none!important}
 <footer><div class="wrap">이종환 · Three.js · GLSL · GSAP ScrollTrigger. 사진 입자는 photo-particles 작업물에서 가져왔습니다. <a href="./assets/c/licenses.txt">오픈소스 출처</a></div></footer>
 
 <script src="./assets/c/data-ko.js?v=705dd625"></script>
-<script src="./assets/c/cases.js?v=fb36b58a" data-base="./"></script>
+<script src="./assets/c/cases.js?v=14de649e" data-base="./"></script>
 <script src="./assets/vendor/gsap/gsap.min.js?v=2d26f4c0"></script>
 <script src="./assets/vendor/gsap/ScrollTrigger.min.js?v=489bcf6d"></script>
 

@@ -507,3 +507,16 @@ html:not(.gl) .ph-static,html:not(.gl) .tc-static,html:not(.gl) .tc-shots-static
   html:not(.gl) .hero-stick{padding:84px 0 28px}
   html:not(.gl) .portrait-static{width:min(220px,62%);justify-self:start}
 }
+
+/* ===== header contact button ===== */
+header.top nav a.nav-cta{padding:5px 12px;border:1px solid rgba(255,157,92,.55);border-radius:99px;color:var(--ember);transition:background .2s,color .2s,border-color .2s}
+header.top nav a.nav-cta:hover,header.top nav a.nav-cta:focus-visible{background:var(--ember);border-color:var(--ember);color:#05090d}
+@media (max-width:860px){header.top nav a.nav-cta{padding:5px 9px}}
+/* English labels are wider: keep the header on one line on small phones */
+@media (max-width:480px){html[lang="en"] .nav-career{display:none}html[lang="en"] header.top nav{gap:10px}}
+@media (max-width:400px){
+  html[lang="en"] header.top nav{gap:7px;font-size:10.5px}
+  html[lang="en"] header.top .name{font-size:14.5px}
+  html[lang="en"] header.top nav a.nav-cta{padding:6px 0;border:0;border-radius:0}
+  html[lang="en"] header.top nav a.nav-cta:hover,html[lang="en"] header.top nav a.nav-cta:focus-visible{background:transparent;color:var(--ink)}
+}

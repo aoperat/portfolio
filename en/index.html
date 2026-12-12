@@ -137,11 +137,53 @@ html.gl.hov,html.gl.hov *{cursor:pointer}
 
 /* ===== sections ===== */
 .chapter{position:relative;padding:clamp(70px,11vw,140px) 0 clamp(40px,6vw,80px);background:var(--panel)}
-html.gl #work{background:linear-gradient(180deg,rgba(5,9,13,0),var(--panel) 30vh)}
+html.gl #career{background:linear-gradient(180deg,rgba(5,9,13,0),var(--panel) 30vh)}
 .ch-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(30px,5vw,60px);padding-bottom:26px;border-bottom:1px solid var(--line)}
 .ch-head h2{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,7.4vw,100px);line-height:1.02;letter-spacing:-.05em}
 .ch-head small{display:block;font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.16em;color:var(--ember);margin-bottom:14px}
 .ch-head p{color:var(--dim);max-width:46ch}
+
+/* ===== CAREER ===== */
+.career{scroll-margin-top:40px}
+.career .ch-head h2{font-size:clamp(40px,6.6vw,88px)}
+.cr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:clamp(40px,6vw,72px)}
+.cr-stats li{display:flex;flex-direction:column;gap:10px;padding:4px clamp(14px,2vw,26px);border-left:1px solid var(--line)}
+.cr-stats li:first-child{border-left:0;padding-left:0}
+.cr-stats b{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,4.4vw,58px);line-height:1;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+.cr-stats b em{font-style:normal;font-family:var(--f-body);font-weight:500;font-size:.36em;letter-spacing:0;color:var(--ember);margin-left:4px}
+.cr-stats span{color:var(--dim);font-size:14.5px;line-height:1.5}
+.cr-stats small{display:block;margin-top:4px;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--faint)}
+.cr-cols{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(32px,6vw,90px);align-items:start}
+.cr-cols h3{font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.16em;color:var(--ice);padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.cr-path ol{position:relative;margin-left:4px;border-left:1px solid var(--line)}
+.cr-path li{position:relative;padding:0 0 17px 22px}
+.cr-path li:last-child{padding-bottom:0}
+.cr-path li::before{content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--ice)}
+.cr-path li.up::before{background:var(--ember);box-shadow:0 0 0 4px rgba(255,157,92,.16)}
+.cr-path time{display:block;font-family:var(--f-mono);font-size:12px;color:var(--ice);line-height:1.5}
+.cr-path span{font-size:15px;line-height:1.55}
+.cr-work li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cr-work li:first-child{padding-top:2px}
+.cr-work time{font-family:var(--f-mono);font-size:12px;color:var(--faint);line-height:1.6;padding-top:3px}
+.cr-work b{font-family:var(--f-display);font-weight:700;font-size:17.5px;letter-spacing:-.01em;line-height:1.45}
+.cr-work em{display:inline-block;margin-left:10px;font-style:normal;font-family:var(--f-mono);font-size:11.5px;color:var(--ember);white-space:nowrap}
+.cr-work p{color:var(--dim);font-size:14.5px;line-height:1.65;margin-top:4px}
+.cr-note{margin-top:18px;color:var(--faint);font-size:13.5px}
+.cr-note a{color:var(--ice);text-decoration:none;border-bottom:1px solid rgba(127,214,204,.35)}
+.cr-cta{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:clamp(40px,6vw,72px);padding-top:26px;border-top:1px solid var(--line)}
+.cr-cta p{color:var(--dim);font-size:15px}
+.cr-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.cr-cta-btns a{font-family:var(--f-mono);font-size:12.5px;padding:11px 20px;border:1px solid var(--line);border-radius:99px;color:var(--dim);text-decoration:none;white-space:nowrap;transition:all .2s}
+.cr-cta-btns a:hover,.cr-cta-btns a:focus-visible{color:var(--ink);border-color:var(--ice)}
+.cr-cta-btns a.go{background:var(--ember);border-color:var(--ember);color:#05090d;font-weight:500}
+.cr-cta-btns a.go:hover,.cr-cta-btns a.go:focus-visible{background:#ffb37f;border-color:#ffb37f;color:#05090d}
+@media (max-width:860px){
+  .cr-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+  .cr-stats li:nth-child(3){border-left:0;padding-left:0}
+  .cr-cols{grid-template-columns:minmax(0,1fr)}
+  .cr-work li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cr-work em{display:block;margin:2px 0 0}
+}
 
 .proj{padding:clamp(34px,5vw,64px) 0;scroll-margin-top:70px}
 .proj + .proj{border-top:1px solid var(--line)}
@@ -884,7 +926,7 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 }
 html.still *{animation:none!important;transition:none!important}
 </style>
-<link rel="stylesheet" href="../assets/c/cases.css?v=1e943e93">
+<link rel="stylesheet" href="../assets/c/cases.css?v=63b30cf5">
 <link rel="stylesheet" href="../assets/c/en.css">
 </head>
 <body>
@@ -894,9 +936,10 @@ html.still *{animation:none!important;transition:none!important}
   <div class="wrap">
     <a class="name" href="#top">Jonghwan Lee<i>.</i></a>
     <nav aria-label="Site navigation">
+      <a href="#career" class="nav-career">Career</a>
       <a href="#work" id="navWork">Projects</a>
       <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Contact</a>
       <a class="lang" href="../" lang="ko" hreflang="ko">한국어</a>
     </nav>
   </div>
@@ -911,7 +954,7 @@ html.still *{animation:none!important;transition:none!important}
         <div class="hero-copy" id="heroCopy">
           <p class="kicker"><b>●</b> Full-stack developer / Busan</p>
           <h1><span class="l">Everything has a <em>pattern</em>,</span> <span class="l">and what has a pattern can be made into a <em>system</em>.</span></h1>
-                    <p class="lede">Checking the menus restaurants post every week, copying card payment texts into my budget: the work came back in the same shape each time. When I find the pattern, I write it down as rules. Once it is rules, I hand it to a system.</p>
+                    <p class="lede">However complex the work, there was always a shape that kept repeating. When I find the pattern, I write it down as rules. Once it is rules, I hand it to a system.</p>
           <p class="who"><strong>Jonghwan Lee</strong>, full-stack developer. I spent 6 years and 9 months building university administration and academic systems, and I live in Busan, South Korea.</p>
           <p class="hint">Move the pointer to scatter the particles · Scroll down: a pattern emerges from the scattered particles and becomes a system</p>
         </div>
@@ -924,7 +967,56 @@ html.still *{animation:none!important;transition:none!important}
     <div class="cue" aria-hidden="true">SCROLL</div>
     <div class="hero-outro" id="heroOutro" aria-hidden="true">
       <p>Finding the pattern in scattered work,<br>and turning it into a system.</p>
-      <small>▼ SELECTED WORK</small>
+      <small>▼ CAREER</small>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAREER ===== -->
+<section class="chapter career" id="career" aria-label="Career">
+  <div class="wrap">
+    <div class="ch-head" data-r>
+      <h2><small>CAREER / 2020.03 – PRESENT</small>University systems,<br>since 2020</h2>
+      <p>I joined a Busan company that builds information systems for universities as an intern in 2020, and I am now a Senior Engineer on its platform business team. I have owned university administration and academic systems from design to operation, and since 2022 I have led the team, the design and project management.</p>
+    </div>
+    <ul class="cr-stats" data-r>
+      <li><b>10<em>+</em></b><span>Universities whose systems I built and fixed</span></li>
+      <li><b>1,188</b><span>Version-control check-ins of my own<small>2021.09 – 2026.12</small></span></li>
+      <li><b>2.5–7<em>×</em></b><span>Faster response on slow screens<small>Measured before and after</small></span></li>
+      <li><b>22<em>+</em></b><span>Legacy systems moved to a new stack with AI<small>2026</small></span></li>
+    </ul>
+    <div class="cr-cols">
+      <div class="cr-path" data-r>
+        <h3>TITLES AND ROLES</h3>
+        <ol>
+          <li><time>2020.03</time><span>Joined as intern; full-time staff from May</span></li>
+          <li><time>2020.10</time><span>Placed on a client site; mentored two new hires</span></li>
+          <li class="up"><time>2021.03</time><span>Promoted to Assistant Manager (after 1 year)</span></li>
+          <li><time>2022.05</time><span>Assigning work to three teammates; project lead</span></li>
+          <li><time>2023.09</time><span>Led the design of a counseling system</span></li>
+          <li class="up"><time>2024.03</time><span>Promoted to Manager; led a university system build</span></li>
+          <li class="up"><time>2026.03</time><span>Senior Engineer (title restructuring), platform business team</span></li>
+          <li><time>2026.10</time><span>AI training for team leads and executives; acting PM for a new business</span></li>
+        </ol>
+      </div>
+      <div class="cr-work" data-r>
+        <h3>KEY WORK</h3>
+        <ul>
+          <li><time>2020.11 ~ 2026</time><div><b>Running and extending a university performance and student-competency system</b><em>Developer → project lead</em><p>Built electronic approval, counseling, roadmaps and mileage scholarships. Fixed the web-shell upload, path traversal and SQL injection issues a security audit found, moved the site to a Content Security Policy, and replaced the data access layer to make screens respond 2.5–7× faster.</p></div></li>
+          <li><time>2024.03 ~ 2026</time><div><b>Building an integrated student-development system for a university</b><em>Project lead · developer</em><p>Brought extracurriculars, mileage, counseling and competency assessment into one system. Cleaned up 19,000 source files and owned the shared controls, data migration and the competency-scholarship module.</p></div></li>
+          <li><time>2025.11 ~ 2026.01</time><div><b>Automatic multilingual subtitles for lecture videos</b><em>Project lead · developer</em><p>Built an engine that uses speech recognition and translation to make Korean, English and Vietnamese subtitles, and added it to the lecture upload screen of the learning management system.</p></div></li>
+          <li><time>2026</time><div><b>Teaching support system for a medical school</b><em>Development lead</em><p>Covers QR attendance, grading, syllabi and timetables. Designed 32 screens, 124 APIs and 126 stored procedures in separate layers.</p></div></li>
+          <li><time>2026.02 ~</time><div><b>Migrating legacy systems with AI</b><em>Pipeline design · lead</em><p>Used a LangGraph orchestrator with generation and verification agents to move 22+ old WebForms systems to .NET + React, 5–10× faster than manual work, per internal report.</p></div></li>
+        </ul>
+        <p class="cr-note">ProjectHub, built at the company, is shown in detail in <a href="#projecthub">the flagship cases below</a>.</p>
+      </div>
+    </div>
+    <div class="cr-cta" data-r>
+      <p>That is the career. The projects I built come next.</p>
+      <div class="cr-cta-btns">
+        <a class="go" href="#contact">Jump to contact →</a>
+        <a href="#work">Keep reading: projects ↓</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1573,7 +1665,7 @@ html.still *{animation:none!important;transition:none!important}
 <footer><div class="wrap">Jonghwan Lee · Three.js · GLSL · GSAP ScrollTrigger. The photo particles come from my photo-particles project. <a href="../assets/c/licenses.txt">Open-source credits</a></div></footer>
 
 <script src="../assets/c/data-en.js?v=cc96274e"></script>
-<script src="../assets/c/cases.js?v=fb36b58a" data-base="../"></script>
+<script src="../assets/c/cases.js?v=14de649e" data-base="../"></script>
 <script src="../assets/vendor/gsap/gsap.min.js?v=2d26f4c0"></script>
 <script src="../assets/vendor/gsap/ScrollTrigger.min.js?v=489bcf6d"></script>
 
