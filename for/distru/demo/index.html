@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account follow-up agent: demo and process</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Tokens are the portfolio's own (aoperat.github.io/portfolio): same palette, same three typefaces. */
+  :root {
+    color-scheme: dark;
+    --bg: #05090d; --panel: #0a1116; --ink: #e8efee; --dim: #a3b5b6; --faint: #647a7c;
+    --line: rgba(150, 210, 204, .16); --line-strong: rgba(150, 210, 204, .32); --wash: rgba(150, 210, 204, .07);
+    --ember: #ff9d5c; --ice: #7fd6cc; --mint: #b9ebd1; --gold: #ffe066; --peri: #c8d3ff; --rose: #ff9a9a;
+    --f-display: "Hahmlet", "IBM Plex Sans KR", serif;
+    --f-body: "IBM Plex Sans KR", system-ui, sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15.5px/1.65 var(--f-body); overflow-wrap: break-word; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 56px 24px 96px; }
+  .eyebrow { font: 500 12px var(--f-mono); color: var(--ice); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 14px; }
+  h1 { font: 800 clamp(28px, 3.6vw, 48px)/1.16 var(--f-display); letter-spacing: -.04em; margin: 0 0 18px; max-width: 22ch; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--ember); }
+  h2 { font: 800 clamp(24px, 2.6vw, 34px)/1.15 var(--f-display); letter-spacing: -.04em; margin: 72px 0 10px; }
+  h3 { font: 500 12px var(--f-mono); color: var(--ice); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
+  p { margin: 0 0 10px; }
+  .lede { color: var(--dim); max-width: 68ch; }
+  .note { display: inline-flex; gap: 10px; align-items: baseline; margin-top: 14px; padding: 8px 14px; border: 1px solid var(--line); border-left: 2px solid var(--gold); color: var(--dim); font-size: 13.5px; }
+  .note::before { content: "NOTE"; font: 500 11px var(--f-mono); color: var(--gold); letter-spacing: .08em; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 44px 0 16px; }
+  .tab { padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--dim); font-size: 14px; transition: border-color .15s, color .15s; }
+  .tab:hover { border-color: var(--line-strong); color: var(--ink); }
+  .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+  .blurb { max-width: 76ch; font-size: 17px; }
+  .injected { color: var(--gold); font: 12.5px var(--f-mono); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 16px; }
+  .btn { padding: 7px 16px; border: 1px solid var(--line-strong); border-radius: 99px; background: transparent; font-size: 14px; transition: background .15s, border-color .15s; }
+  .btn:hover:not(:disabled) { background: var(--wash); }
+  .btn.primary { background: var(--ember); border-color: var(--ember); color: var(--bg); font-weight: 600; }
+  .btn.primary:hover:not(:disabled) { background: #ffb27e; }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .progress { flex: 1; min-width: 120px; height: 2px; background: var(--line); overflow: hidden; }
+  .progress > i { display: block; height: 100%; background: var(--ember); width: 0; transition: width .12s linear; }
+  .count { font: 12px var(--f-mono); color: var(--faint); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .wrap { padding: 36px 16px 72px; } }
+  @media (min-width: 901px) { .split > .panel:last-child { position: sticky; top: 12px; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; min-width: 0; }
+  .stage { display: flex; gap: 10px; padding: 3px 0; font-size: 14.5px; color: var(--dim); }
+  .stage::before { content: "✓"; color: var(--mint); flex: none; font-family: var(--f-mono); }
+  .stage.err { color: var(--rose); } .stage.err::before { content: "!"; color: var(--rose); font-weight: 500; }
+  .stage.wait { color: var(--gold); } .stage.wait::before { content: "…"; color: var(--gold); }
+  .empty { color: var(--faint); font-size: 14px; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 14px; margin-top: 10px; cursor: pointer; transition: border-color .15s; }
+  .card:hover { border-color: var(--line-strong); }
+  .card.focus { border-color: var(--ember); }
+  .card header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .card strong { font: 700 17px var(--f-display); letter-spacing: -.02em; }
+  .tag { font: 500 11px var(--f-mono); letter-spacing: .04em; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--ice); white-space: nowrap; }
+  .tag.ok { color: var(--mint); border-color: rgba(185, 235, 209, .4); } .tag.bad { color: var(--rose); border-color: rgba(255, 154, 154, .4); }
+  .tag.warn, .skip span.tag.warn { color: var(--gold); border-color: rgba(255, 224, 102, .4); } .tag.plain { color: var(--dim); }
+  .why { color: var(--dim); font-size: 13.5px; margin: 4px 0 10px; }
+  .msg { font: inherit; font-size: 14px; white-space: pre-wrap; background: var(--wash); border-left: 2px solid var(--line-strong); padding: 10px 12px; margin: 0 0 10px; overflow-wrap: anywhere; }
+  .meta { font: 12px var(--f-mono); color: var(--faint); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .meta > span:first-child:not(.tag) { color: var(--dim); }
+  .flag { color: var(--gold); font-size: 13.5px; margin: 0 0 8px; }
+  .skip { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; cursor: pointer; }
+  .skip:first-of-type { border-top: 0; }
+  .skip b { font-weight: 600; } .skip.focus b { color: var(--ember); }
+  .skip span { display: block; color: var(--dim); font-size: 13.5px; }
+  .skip span.tag { display: inline-block; font-weight: 500; margin-left: 6px; }
+  .sub { margin-top: 24px; }
+  .rail { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .node { font: 12px var(--f-mono); padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--faint); }
+  .node.done { color: var(--mint); border-color: rgba(185, 235, 209, .35); }
+  .node.active { background: var(--ember); border-color: var(--ember); color: var(--bg); font-weight: 500; }
+  .node.wait { border-color: var(--gold); color: var(--gold); }
+  .node.crashed { border-color: var(--rose); color: var(--rose); }
+  .node.pick { outline: 1px solid var(--ember); outline-offset: 2px; }
+  .log { max-height: 580px; overflow-y: auto; border-top: 1px solid var(--line); scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
+  .ev { display: grid; grid-template-columns: 28px 88px minmax(0, 1fr); gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); font: 12px/1.5 var(--f-mono); color: var(--dim); }
+  .ev.dim { opacity: .2; }
+  .ev .n { color: var(--faint); text-align: right; }
+  .ev .k { color: var(--faint); }
+  .ev b { color: var(--ink); font-weight: 500; }
+  .ev.tool_call .k { color: var(--ice); } .ev.rule .k, .ev.decision .k { color: var(--mint); }
+  .ev.model_call .k { color: var(--peri); } .ev.interrupt .k, .ev.resume .k { color: var(--gold); }
+  .ev.crash .k, .ev.tool_error .k, .ev.crash b, .ev.tool_error b { color: var(--rose); } .ev.recover .k { color: var(--mint); }
+  .ev.node_start { border-top: 1px solid var(--line-strong); } .ev.node_start b { color: var(--ember); }
+  .ev .d { overflow-wrap: anywhere; }
+  .ev .d small { color: var(--dim); font-size: 12px; }
+  .ev details summary { cursor: pointer; list-style: none; }
+  .ev details summary::-webkit-details-marker { display: none; }
+  .ev details pre { margin: 6px 0 2px; padding: 10px; background: var(--wash); border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font: 500 11px var(--f-mono); color: var(--ice); text-transform: uppercase; letter-spacing: .08em; }
+  td:first-child { color: var(--ink); } td { color: var(--dim); }
+  td.num { white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  td details summary { cursor: pointer; color: var(--ink); }
+  td ul { margin: 8px 0 2px; padding-left: 0; list-style: none; color: var(--dim); font-size: 13.5px; }
+  td li { padding: 1px 0; }
+  .areas { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 22px 0 22px; }
+  .area b { display: block; font: 800 34px/1.1 var(--f-display); letter-spacing: -.04em; }
+  .area:first-child b { color: var(--ember); }
+  .area span { font: 500 11px var(--f-mono); color: var(--faint); text-transform: uppercase; letter-spacing: .08em; }
+  code { font: 13px var(--f-mono); color: var(--ice); background: var(--wash); padding: 1px 6px; border-radius: 4px; }
+  .limits p { color: var(--dim); max-width: 78ch; padding-left: 14px; border-left: 1px solid var(--line-strong); margin-bottom: 14px; }
+  .limits p:last-child { margin-bottom: 0; }
+  footer { margin-top: 56px; color: var(--faint); font: 12px var(--f-mono); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* Korean: break lines between words, and set labels in the body face (Plex Mono has no Hangul). */
+  body { word-break: keep-all; }
+  :lang(ko) :is(.eyebrow, h3, th, .tag, .area span, .injected, .count, footer, .note::before) { font-family: var(--f-body); letter-spacing: .02em; }
+  :lang(ko) :is(.eyebrow, h3, th) { font-size: 13px; font-weight: 600; }
+  :lang(ko) h1 { max-width: 16ch; }
+  .mq-h { margin-top: 8px; }
+  .history { list-style: none; padding: 0; margin: 0 0 22px; counter-reset: h; }
+  .history li { position: relative; padding: 10px 0 10px 44px; border-top: 1px solid var(--line); counter-increment: h; color: var(--dim); font-size: 14.5px; }
+  .history li::before { content: counter(h); position: absolute; left: 0; top: 9px; width: 26px; height: 26px; border-radius: 99px; border: 1px solid var(--line-strong); display: grid; place-items: center; font: 500 12px var(--f-mono); color: var(--ice); }
+  .history li b { color: var(--ink); font-weight: 600; }
+  .history .score { font: 500 13px var(--f-mono); margin-left: 8px; }
+  .history .score.full { color: var(--mint); } .history .score.part { color: var(--gold); }
+  .history .fail { display: block; margin-top: 2px; color: var(--rose); font-size: 13.5px; }
+  .history .fix { display: block; margin-top: 2px; color: var(--mint); font-size: 13.5px; }
+  .grp td { font: 500 11px var(--f-mono); color: var(--ice); text-transform: uppercase; letter-spacing: .08em; padding-top: 18px; }
+  :lang(ko) .grp td { font-family: var(--f-body); font-size: 13px; font-weight: 600; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+  .top .eyebrow { margin: 0; }
+  .lang { display: flex; gap: 4px; font: 500 12px var(--f-mono); }
+  .lang a { padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--dim); text-decoration: none; }
+  .lang a[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .gloss { font-size: 13.5px; color: var(--dim); margin: -2px 0 10px; padding-left: 12px; border-left: 2px solid var(--ember); }
+  .nodeinfo { font-size: 13.5px; color: var(--dim); min-height: 3.3em; margin: 0 0 12px; }
+  .nodeinfo b { font: 500 12px var(--f-mono); color: var(--ember); margin-right: 8px; }
+  .loghint { font-size: 12.5px; color: var(--faint); margin: 0 0 10px; }
+  .loghint:empty { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <p class="eyebrow" data-t="eyebrow"></p>
+    <nav class="lang" aria-label="Language"><a id="toStory" href="story.html" style="color:var(--ember);border-color:rgba(255,157,92,.45);font-family:var(--f-body);letter-spacing:0"></a><a href="?lang=en" data-lang="en">EN</a><a href="?lang=ko" data-lang="ko">한국어</a></nav>
+  </div>
+  <h1 data-h="title"></h1>
+  <p class="lede" data-t="lede"></p>
+  <div class="note"><span id="provenance"></span></div>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <p class="blurb" id="blurb"></p>
+  <p class="injected" id="injected"></p>
+
+  <div class="bar">
+    <button class="btn primary" id="play"></button>
+    <button class="btn" id="step" data-t="step"></button>
+    <button class="btn" id="skip" data-t="skip"></button>
+    <button class="btn" id="reset" data-t="reset"></button>
+    <div class="progress"><i id="prog"></i></div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="split">
+    <section class="panel">
+      <h3 data-t="opTitle"></h3>
+      <div id="stages"></div>
+      <div id="proposals"></div>
+      <div id="outcome"></div>
+    </section>
+    <section class="panel">
+      <h3 data-t="hxTitle"></h3>
+      <div class="rail" id="rail"></div>
+      <p class="nodeinfo" id="nodeinfo"></p>
+      <p class="loghint" data-t="logHint"></p>
+      <div class="log" id="log"></div>
+    </section>
+  </div>
+
+  <h2 data-t="evalsTitle"></h2>
+  <p class="lede" data-t="evalsLede"></p>
+  <div class="areas" id="areas"></div>
+  <div class="panel scroll"><table id="evals"></table></div>
+
+  <section id="mq" hidden>
+    <h2 data-t="mqTitle"></h2>
+    <p class="lede" id="mq-lede"></p>
+    <div class="areas" id="mq-areas"></div>
+    <h3 class="mq-h" data-t="mqHistory"></h3>
+    <ol class="history" id="mq-history"></ol>
+    <div class="panel scroll"><table id="mq-table"></table></div>
+  </section>
+
+  <h2 data-t="evTitle"></h2>
+  <div class="panel scroll"><table id="evidence"></table></div>
+
+  <h2 data-t="limitsTitle"></h2>
+  <div class="panel limits" id="limits"></div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="model-quality.js" onerror="window.MODEL_QUALITY=null"></script>
+<script src="i18n.js"></script>
+<script>
+(() => {
+  const D = window.DEMO;
+  const params = new URLSearchParams(location.search);
+  const lang = params.get("lang") === "ko" ? "ko" : "en";
+  const L = window.I18N[lang];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const short = (v, n = 110) => { const s = typeof v === "string" ? v : JSON.stringify(v); return s.length > n ? s.slice(0, n) + "…" : s; };
+  const money = (cents) => "$" + (cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  let sc = D.scenarios[0], cursor = 0, timer = null, released = false, focus = null, pickNode = null;
+
+  // ---- static text ----
+  document.documentElement.lang = L.htmlLang;
+  document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = L[el.dataset.t]; });
+  document.querySelectorAll("[data-h]").forEach((el) => { el.innerHTML = L[el.dataset.h]; });
+  document.querySelectorAll("[data-lang]").forEach((a) => {
+    a.setAttribute("aria-current", a.dataset.lang === lang);
+    a.addEventListener("click", () => { a.href = "?lang=" + a.dataset.lang + location.hash; });
+  });
+  $("toStory").textContent = lang === "ko" ? "▶ 전체 과정 보기" : "▶ Watch the whole process";
+  $("toStory").href = "story.html" + (lang === "ko" ? "?lang=ko" : "");
+  const scripted = /scripted/i.test(D.evals.model);
+  $("provenance").textContent = L.provenance(D.evals.model);
+  $("limits").innerHTML = [scripted ? L.limitScripted : L.limitLive, ...L.limits].map((t) => `<p>${esc(t)}</p>`).join("");
+  $("evidence").innerHTML = `<tr><th>${esc(L.thReq)}</th><th>${esc(L.thWhere)}</th></tr>` + L.evidence.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${b}</td></tr>`).join("");
+  $("foot").textContent = L.foot(D.recordedAt.slice(0, 10));
+
+  // ---- tabs ----
+  D.scenarios.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.role = "tab"; b.textContent = (i + 1) + ". " + L.scenario(s).title;
+    b.onclick = () => { history.replaceState(null, "", location.pathname + location.search + "#" + s.id); select(s); };
+    $("tabs").appendChild(b);
+  });
+
+  function select(s) {
+    sc = s; stop(); cursor = 0; released = false; focus = null; pickNode = null;
+    [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-selected", D.scenarios[i] === s));
+    const t = L.scenario(s);
+    $("blurb").textContent = t.blurb;
+    $("injected").textContent = t.injected ? L.injectedLabel + t.injected : "";
+    render();
+  }
+
+  // ---- playback ----
+  const atPause = () => cursor === sc.pauseSeq && !released;
+  const atEnd = () => cursor >= sc.events.length;
+  function advance() {
+    if (atEnd() || atPause()) return stop();
+    cursor++;
+    render();
+    if (atEnd() || atPause()) stop();
+  }
+  function play() { if (timer || atEnd() || atPause()) return; timer = setInterval(advance, 130); $("play").textContent = L.pause; }
+  function stop() { clearInterval(timer); timer = null; $("play").textContent = L.play; }
+  $("play").onclick = () => (timer ? stop() : play());
+  $("step").onclick = () => { stop(); advance(); };
+  $("skip").onclick = () => { stop(); if (cursor < sc.pauseSeq) { cursor = sc.pauseSeq; render(); } };
+  $("reset").onclick = () => select(sc);
+
+  // ---- plain-language stages for the operator ----
+  function stages(evs) {
+    const out = [];
+    let x = { calls: 0, rows: 0, drafts: 0, rejected: 0, notes: 0 };
+    for (const e of evs) {
+      if (e.kind === "node_start") x = { calls: 0, rows: 0, drafts: 0, rejected: 0, notes: 0 };
+      if (e.kind === "tool_result") { x.calls++; if (Array.isArray(e.data)) x.rows += e.data.length; }
+      if (e.kind === "model_call" && e.label === "draft") x.drafts++;
+      if (e.kind === "rule" && e.label === "draft_rejected") x.rejected++;
+      if (e.kind === "tool_result" && e.label === "memory_write" && e.data.written) x.notes++;
+      if (e.kind === "crash") out.push({ err: true, text: L.crash(e.label) });
+      if (e.kind === "interrupt") out.push({ wait: true, text: L.waiting });
+      if (e.kind === "node_end" && L.stage[e.label]) {
+        out.push({ text: L.stage[e.label](e.data || {}, x), err: e.label === "validate" && x.rejected > 0 });
+      }
+    }
+    return out;
+  }
+
+  function eventLine(e) {
+    const d = e.data;
+    switch (e.kind) {
+      case "node_start": return `<b>${esc(e.label)}</b>`;
+      case "node_end": return d ? `<small>${esc(short(d))}</small>` : "";
+      case "tool_call": return `<b>${esc(e.label)}</b> <small>${esc(d.system)} · ${esc(d.kind)} · ${esc(short(d.input, 70))}</small>`;
+      case "tool_result": return `${esc(e.label)} <small>→ ${Array.isArray(d) ? d.length + " row" + (d.length === 1 ? "" : "s") : esc(short(d, 80))}</small>`;
+      case "tool_error": return `<b>${esc(e.label)}</b> <small>${esc(d.message)}</small>`;
+      case "model_call": return `<b>${esc(e.label)}</b> <small>${esc(d.account)}${d.attempt ? " · attempt " + d.attempt : ""} · ${esc(short(d.output, 70))}</small>`;
+      case "rule": return `<b>${esc(e.label)}</b> <small>${esc(d.account || "")}${d.reason ? " · " + esc(d.reason) : ""}${d.violations && d.violations.length ? " · " + esc(d.violations.join(" ")) : ""}${d.detail ? " · " + esc(d.detail) : ""}</small>`;
+      case "decision": return `<b>${esc(e.label)}</b> <small>${esc(d.item)}${d.note ? " · " + esc(d.note) : ""}</small>`;
+      default: return `<b>${esc(e.label)}</b>`;
+    }
+  }
+
+  const lines = (ls) => ls.map((l) => esc(l.qty + " × " + l.name)).join(", ");
+
+  function render() {
+    const evs = sc.events.slice(0, cursor);
+    const paused = cursor >= sc.pauseSeq;
+    const done = atEnd();
+
+    $("prog").style.width = (100 * cursor / sc.events.length) + "%";
+    $("count").textContent = L.eventCount(cursor, sc.events.length);
+    if (!timer) $("play").textContent = L.play;
+    $("play").disabled = done || atPause();
+    $("step").disabled = done || atPause();
+    $("skip").disabled = paused;
+
+    // left: stages
+    const st = stages(evs);
+    $("stages").innerHTML = st.length
+      ? st.map((s) => `<div class="stage${s.err ? " err" : ""}${s.wait ? " wait" : ""}">${esc(s.text)}</div>`).join("")
+      : `<p class="empty">${esc(L.pressPlay)}</p>`;
+
+    // left: proposals
+    let h = "";
+    if (paused) {
+      const act = sc.items.filter((i) => i.decision === "act");
+      const skip = sc.items.filter((i) => i.decision !== "act");
+      h += `<div class="sub"><h3>${esc(L.needDecision(act.length))}</h3>`;
+      for (const it of act) {
+        const dec = sc.decisions[it.id];
+        const decided = released && dec;
+        const gloss = L.gloss(it, money);
+        h += `<div class="card${focus === it.account.name ? " focus" : ""}" data-acc="${esc(it.account.name)}">
+          <header><strong>${esc(it.account.name)}</strong><span class="tag">${esc(L.type[it.type])}</span></header>
+          <p class="why">${esc(L.reason(it.reason))}</p>
+          ${it.flags.map((f) => `<p class="flag">⚠ ${esc(L.flag(f))}</p>`).join("")}
+          <pre class="msg">${esc(it.message)}</pre>
+          ${gloss ? `<p class="gloss">${esc(gloss)}</p>` : ""}
+          <div class="meta"><span>${esc(L.channel(it.channel))} → ${esc(it.to)}</span>${it.evidence.map((x) => `<span class="tag plain">${esc(x)}</span>`).join("")}</div>
+          ${it.lines ? `<div class="meta" style="margin-top:6px">${esc(L.draftOrder)}${lines(it.lines)}</div>` : ""}
+          <div class="meta" style="margin-top:8px">${decided
+            ? (dec.approved ? `<span class="tag ok">${esc(L.approved)}</span>` : `<span class="tag bad">${esc(L.declined)}</span> ${esc(L.note(dec.note || ""))}`)
+            : `<span class="tag warn">${esc(L.awaiting)}</span>`}</div>
+        </div>`;
+      }
+      if (!released) {
+        const parts = act.map((it) => (sc.decisions[it.id] && sc.decisions[it.id].approved ? L.recApproved : L.recDeclined)(it.account.name));
+        h += `<p style="margin-top:12px"><button class="btn primary" id="release">${esc(L.release)}</button></p><p class="empty">${esc(L.recorded(parts))}</p>`;
+      }
+      h += `</div><div class="sub"><h3>${esc(L.leftAlone(skip.length))}</h3>`;
+      for (const it of skip) {
+        h += `<div class="skip${focus === it.account.name ? " focus" : ""}" data-acc="${esc(it.account.name)}"><b>${esc(it.account.name)}</b><span>${esc(L.reason(it.reason))}</span></div>`;
+      }
+      h += `</div>`;
+    }
+    $("proposals").innerHTML = h;
+    const rel = $("release");
+    if (rel) rel.onclick = () => { released = true; render(); play(); };
+    document.querySelectorAll("[data-acc]").forEach((el) => {
+      el.onclick = () => { focus = focus === el.dataset.acc ? null : el.dataset.acc; pickNode = null; render(); };
+    });
+
+    // left: outcome
+    let o = "";
+    if (done) {
+      const a = sc.after;
+      o += `<div class="sub"><h3>${esc(L.changed)}</h3>`;
+      o += a.outbox.map((m) => `<div class="skip"><b>${esc(L.sent(m.channel, m.account))}</b><span>${esc(short(m.body, 140))}</span></div>`).join("");
+      o += a.orders.map((r) => `<div class="skip"><b>${esc(L.draftOrderFor(r.account))} <span class="tag warn">${esc(L.status(r.status))}</span></b><span>${lines(r.lines)}</span></div>`).join("");
+      if (!a.outbox.length && !a.orders.length) o += `<p class="empty">${esc(L.nothing)}</p>`;
+      o += `</div><div class="sub"><h3>${esc(L.remembered)}</h3>`;
+      o += a.memory.map((m) => `<div class="skip"><b>${esc(m.account)}</b><span>${esc(L.memory(m.note))}</span></div>`).join("");
+      o += `</div>`;
+    }
+    $("outcome").innerHTML = o;
+
+    // right: step rail
+    const seen = new Set(evs.filter((e) => e.kind === "node_end").map((e) => e.label));
+    const last = evs[evs.length - 1];
+    const crashedAt = last && (last.kind === "tool_error" || last.kind === "crash") ? evs.filter((e) => e.kind === "node_start").pop() : null;
+    let active = null;
+    for (const e of evs) { if (e.kind === "node_start") active = e.label; if (e.kind === "node_end") active = null; }
+    $("rail").innerHTML = D.nodes.map((n) => {
+      let c = seen.has(n) ? "done" : "";
+      if (n === active) c = atPause() && n === "approval" ? "wait" : "active";
+      if (crashedAt && crashedAt.label === n) c = "crashed";
+      return `<button class="node ${c}${pickNode === n ? " pick" : ""}" data-node="${n}">${n}</button>`;
+    }).join("");
+    document.querySelectorAll("[data-node]").forEach((el) => {
+      el.onclick = () => { pickNode = pickNode === el.dataset.node ? null : el.dataset.node; focus = null; render(); };
+    });
+    const shown = pickNode || active;
+    $("nodeinfo").innerHTML = shown ? `<b>${esc(shown)}</b>${esc(L.nodeInfo[shown])}` : esc(L.nodeHint);
+
+    // right: log
+    const log = $("log");
+    const open = new Set([...log.querySelectorAll("details[open]")].map((d) => d.dataset.seq));
+    log.innerHTML = evs.map((e) => {
+      const hay = JSON.stringify(e);
+      const dim = (focus && !hay.includes(focus)) || (pickNode && e.node !== pickNode);
+      const body = e.data === undefined
+        ? eventLine(e)
+        : `<details data-seq="${e.seq}"${open.has(String(e.seq)) ? " open" : ""}><summary>${eventLine(e)}</summary><pre>${esc(JSON.stringify(e.data, null, 2))}</pre></details>`;
+      return `<div class="ev ${e.kind}${dim ? " dim" : ""}"><span class="n">${e.seq}</span><span class="k">${e.kind}</span><span class="d">${body}</span></div>`;
+    }).join("") || `<p class="empty" style="padding-top:10px">${esc(L.noEvents)}</p>`;
+    if (!focus && !pickNode) log.scrollTop = log.scrollHeight;
+  }
+
+  // ---- evals ----
+  const cases = D.evals.cases;
+  const areas = {};
+  for (const c of cases) {
+    const a = (areas[c.area] ||= { pass: 0, total: 0 });
+    a.total += c.checks.length; a.pass += c.checks.filter((k) => k.pass).length;
+  }
+  const tot = Object.values(areas).reduce((s, a) => ({ pass: s.pass + a.pass, total: s.total + a.total }), { pass: 0, total: 0 });
+  $("areas").innerHTML = `<div class="area"><b>${tot.pass}/${tot.total}</b><span>${esc(L.allChecks(cases.length))}</span></div>` +
+    Object.entries(areas).map(([k, a]) => `<div class="area"><b>${a.pass}/${a.total}</b><span>${esc(L.area(k))}</span></div>`).join("");
+  $("evals").innerHTML = `<tr><th>${esc(L.thArea)}</th><th>${esc(L.thCase)}</th><th>${esc(L.thChecks)}</th></tr>` + cases.map((c) => {
+    const pass = c.checks.filter((k) => k.pass).length;
+    return `<tr><td><span class="tag plain">${esc(L.area(c.area))}</span></td>
+      <td><details><summary>${esc(L.caseTitle(c))}</summary><ul>${c.checks.map((k) => `<li>${k.pass ? "✓" : "✗"} ${esc(L.check(k.name))}${k.detail ? " — " + esc(k.detail) : ""}</li>`).join("")}</ul></details></td>
+      <td class="num"><span class="tag ${pass === c.checks.length ? "ok" : "bad"}">${pass}/${c.checks.length}</span></td></tr>`;
+  }).join("");
+
+  // ---- model quality ----
+  const MQ = window.MODEL_QUALITY;
+  if (MQ) {
+    $("mq").hidden = false;
+    const all = [...MQ.signals, ...MQ.drafts];
+    const pass = (xs) => xs.reduce((n, c) => n + c.passes, 0), runs = (xs) => xs.reduce((n, c) => n + c.runs, 0);
+    $("mq-lede").textContent = L.mqLede(MQ.model, MQ.runsPerCase, all.length);
+    const tok = MQ.usage.signals.inputTokens + MQ.usage.signals.outputTokens + MQ.usage.drafts.inputTokens + MQ.usage.drafts.outputTokens;
+    const calls = MQ.usage.signals.calls + MQ.usage.drafts.calls;
+    $("mq-areas").innerHTML = [
+      [`${pass(MQ.signals)}/${runs(MQ.signals)}`, L.mqSignals],
+      [`${pass(MQ.drafts)}/${runs(MQ.drafts)}`, L.mqDrafts],
+      [`${(MQ.latencyMs.signals / 1000).toFixed(1)}s`, L.mqLatSignals],
+      [`${(MQ.latencyMs.drafts / 1000).toFixed(1)}s`, L.mqLatDrafts],
+      [`${Math.round(tok / Math.max(calls, 1)).toLocaleString("en-US")}`, L.mqTokens],
+    ].map(([b, t]) => `<div class="area"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
+    const H = MQ.history || [];
+    $("mq-history").innerHTML = H.map((h, i) => {
+      const full = h.passes === h.runs;
+      const label = (lang === "ko" ? h.labelKo : h.label) || "";
+      const fails = h.failing.map((f) => `${lang === "ko" ? f.titleKo : f.title} ${f.passes}/${f.runs}`).join(", ");
+      const prev = H[i - 1];
+      const fixed = prev ? prev.failing.filter((f) => !h.failing.some((g) => g.id === f.id)).map((f) => (lang === "ko" ? f.titleKo : f.title)) : [];
+      return `<li><b>${esc(label)}</b><span class="score ${full ? "full" : "part"}">${h.passes}/${h.runs}</span>` +
+        (fixed.length ? `<span class="fix">${esc(L.mqFixed(fixed.join(", ")))}</span>` : "") +
+        (fails ? `<span class="fail">${esc(L.mqFailing(fails))}</span>` : "") + `</li>`;
+    }).join("");
+    const row = (c) => `<tr><td>${esc(lang === "ko" ? c.titleKo : c.title)}${c.failures.length ? `<ul>${c.failures.map((f) => `<li>✗ ${esc(f)}</li>`).join("")}</ul>` : ""}</td>
+      <td class="num"><span class="tag ${c.passes === c.runs ? "ok" : "bad"}">${c.passes}/${c.runs}</span></td></tr>`;
+    $("mq-table").innerHTML = `<tr><th>${esc(L.thCase)}</th><th>${esc(L.mqRuns)}</th></tr>` +
+      `<tr class="grp"><td colspan="2">${esc(L.mqSignals)}</td></tr>` + MQ.signals.map(row).join("") +
+      `<tr class="grp"><td colspan="2">${esc(L.mqDrafts)}</td></tr>` + MQ.drafts.map(row).join("");
+  }
+
+  // Deep link: ?lang=ko#<scenario>/<pause|end>, e.g. ?lang=ko#outage/end
+  const [hs, hp] = location.hash.slice(1).split("/");
+  select(D.scenarios.find((s) => s.id === hs) || sc);
+  if (hp === "pause") { cursor = sc.pauseSeq; render(); }
+  if (hp === "end") { released = true; cursor = sc.events.length; render(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account follow-up agent: the whole process</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #05090d; --panel: #0a1116; --ink: #e8efee; --dim: #a3b5b6; --faint: #647a7c;
+    --line: rgba(150, 210, 204, .16); --line-strong: rgba(150, 210, 204, .32); --wash: rgba(150, 210, 204, .07);
+    --ember: #ff9d5c; --ice: #7fd6cc; --mint: #b9ebd1; --gold: #ffe066; --peri: #c8d3ff; --rose: #ff9a9a;
+    --f-display: "Hahmlet", "IBM Plex Sans KR", serif;
+    --f-body: "IBM Plex Sans KR", system-ui, sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.6 var(--f-body); word-break: keep-all; overflow-wrap: break-word; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 20px 40px; }
+
+  /* header */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .eyebrow { font: 500 12px var(--f-mono); color: var(--ice); letter-spacing: .08em; text-transform: uppercase; }
+  :lang(ko) .eyebrow { font: 600 13px var(--f-body); letter-spacing: .02em; }
+  .links { display: flex; gap: 6px; align-items: center; font: 500 12px var(--f-mono); }
+  .links a { padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--dim); text-decoration: none; }
+  .links a[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .links a.demo { color: var(--ember); border-color: rgba(255, 157, 92, .45); }
+  :lang(ko) .links a.demo { font-family: var(--f-body); }
+
+  /* step rail */
+  .rail { display: flex; gap: 4px; margin-bottom: 12px; }
+  .rn { flex: 1; min-width: 0; padding: 6px 4px 5px; border-top: 2px solid var(--line); font: 11px var(--f-mono); color: var(--faint); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .4s, border-color .4s; }
+  .rn.done { color: var(--mint); border-color: rgba(185, 235, 209, .5); }
+  .rn.active { color: var(--ember); border-color: var(--ember); }
+  .rn.wait { color: var(--gold); border-color: var(--gold); }
+  .rn.crash { color: var(--rose); border-color: var(--rose); }
+  @media (max-width: 760px) { .rn { font-size: 0; padding: 4px 0; } }
+
+  /* stage */
+  .stage { position: relative; border: 1px solid var(--line); border-radius: 12px; background:
+      radial-gradient(1200px 420px at 50% -10%, rgba(127, 214, 204, .07), transparent 60%), var(--panel);
+    padding: 18px; min-height: 600px; overflow: hidden; }
+  .sources { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 22px; }
+  .src { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; text-align: center; transition: border-color .3s, background .3s, box-shadow .3s; }
+  .src b { display: block; font: 500 12px var(--f-mono); letter-spacing: .06em; color: var(--dim); }
+  .src span { font-size: 11.5px; color: var(--faint); }
+  .src.on { border-color: var(--ice); background: rgba(127, 214, 204, .08); box-shadow: 0 0 0 4px rgba(127, 214, 204, .06); }
+  .src.on b { color: var(--ice); }
+  .src[data-src="model"].on { border-color: var(--peri); background: rgba(200, 211, 255, .08); }
+  .src[data-src="model"].on b { color: var(--peri); }
+  .src[data-src="outbox"].on { border-color: var(--ember); background: rgba(255, 157, 92, .08); }
+  .src[data-src="outbox"].on b { color: var(--ember); }
+  @media (max-width: 760px) { .sources { grid-template-columns: repeat(3, 1fr); } }
+
+  .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+  @media (max-width: 980px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .acard { position: relative; border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px 34px; min-height: 150px; opacity: 0; transform: translateY(10px);
+    transition: opacity .5s var(--ease), transform .5s var(--ease), border-color .4s, background .4s, filter .4s; }
+  .acard.in { opacity: 1; transform: none; }
+  .acard.act { border-color: var(--ember); background: rgba(255, 157, 92, .05); }
+  .acard.skip { filter: saturate(.3); opacity: .62; }
+  .acard.glow { box-shadow: 0 0 0 3px rgba(255, 157, 92, .22); }
+  .aname { font: 700 15.5px/1.25 var(--f-display); letter-spacing: -.02em; margin-bottom: 4px; }
+  .afact { font: 12px var(--f-mono); color: var(--dim); }
+  .achips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .chip { font: 500 11px var(--f-mono); padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--dim); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+    animation: pop .45s var(--ease) both; }
+  :lang(ko) .chip { font-family: var(--f-body); }
+  .chip.mem { color: var(--mint); border-color: rgba(185, 235, 209, .35); }
+  .chip.mail { color: var(--ice); border-color: rgba(127, 214, 204, .35); }
+  .chip.cal { color: var(--gold); border-color: rgba(255, 224, 102, .4); }
+  .chip.sig { color: var(--peri); border-color: rgba(200, 211, 255, .45); }
+  .chip.ok { color: var(--mint); border-color: rgba(185, 235, 209, .45); }
+  .averdict { margin-top: 9px; font-size: 12.5px; line-height: 1.45; color: var(--dim); }
+  .averdict .v { display: inline-block; font: 600 11px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; animation: pop .45s var(--ease) both; }
+  :lang(ko) .averdict .v { font-family: var(--f-body); letter-spacing: .02em; }
+  .averdict .v.act { color: var(--ember); } .averdict .v.skip { color: var(--faint); }
+  .averdict p { margin: 0; animation: fade .6s var(--ease) both; }
+  .stamp { position: absolute; bottom: 9px; right: 9px; font: 600 10.5px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; border: 1px solid; animation: stamp .5s var(--ease) both; }
+  :lang(ko) .stamp { font-family: var(--f-body); letter-spacing: .02em; }
+  .stamp.wait { color: var(--gold); border-color: var(--gold); } .stamp.ok { color: var(--mint); border-color: var(--mint); }
+  .stamp.no { color: var(--rose); border-color: var(--rose); } .stamp.sent { color: var(--ember); border-color: var(--ember); }
+
+  .detail { border-top: 1px solid var(--line); padding-top: 16px; min-height: 216px; }
+  .detail > * { animation: fade .5s var(--ease) both; }
+  .dlabel { font: 500 11.5px var(--f-mono); color: var(--faint); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+  :lang(ko) .dlabel { font: 600 12.5px var(--f-body); letter-spacing: .02em; }
+  .code { font: 13px/1.6 var(--f-mono); color: var(--dim); white-space: pre-wrap; margin: 0; }
+  .code .k { color: var(--ice); } .code .s { color: var(--gold); }
+  .quote { border-left: 2px solid var(--line-strong); padding: 6px 0 6px 14px; font-size: 15px; max-width: 70ch; }
+  .quote mark { background: transparent; color: var(--ink); box-shadow: inset 0 -.55em 0 rgba(255, 224, 102, .0); transition: box-shadow .8s var(--ease); }
+  .quote mark.hl { box-shadow: inset 0 -.55em 0 rgba(255, 224, 102, .28); }
+  .gloss { color: var(--dim); font-size: 13.5px; margin-top: 4px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .msg { font-size: 15px; white-space: pre-wrap; background: var(--wash); border-left: 2px solid var(--peri); padding: 10px 14px; min-height: 3.4em; margin: 0; }
+  .msg .caret { display: inline-block; width: 7px; height: 1.05em; background: var(--peri); vertical-align: -2px; margin-left: 1px; animation: blink 1s steps(2) infinite; }
+  .checks { list-style: none; padding: 0; margin: 0; }
+  .checks li { padding: 5px 0; color: var(--faint); font-size: 14px; transition: color .3s; display: flex; gap: 10px; }
+  .checks li::before { content: "·"; width: 14px; font-family: var(--f-mono); }
+  .checks li.ok { color: var(--ink); } .checks li.ok::before { content: "✓"; color: var(--mint); }
+  .checks li.no { color: var(--rose); } .checks li.no::before { content: "✗"; color: var(--rose); }
+  .try { font-size: 14px; padding: 8px 12px; border-left: 2px solid var(--line-strong); margin-bottom: 8px; transition: opacity .4s; }
+  .try .bad { color: var(--rose); text-decoration: line-through; text-decoration-thickness: 0; transition: text-decoration-thickness .4s; }
+  .try.struck .bad { text-decoration-thickness: 2px; }
+  .try.struck { opacity: .55; }
+  .try .good { color: var(--mint); }
+  .viol { color: var(--rose); font-size: 13px; margin: -2px 0 10px 14px; }
+  .big { font: 800 clamp(40px, 6vw, 72px)/1 var(--f-display); letter-spacing: -.05em; }
+  .pause { display: flex; align-items: center; gap: 18px; }
+  .pause .bars { display: flex; gap: 8px; } .pause .bars i { width: 12px; height: 46px; background: var(--gold); border-radius: 3px; animation: breathe 1.6s ease-in-out infinite; }
+  .pause p { margin: 0; font-size: 16px; }
+  .rows { display: grid; gap: 6px; }
+  .row { display: flex; gap: 10px; align-items: baseline; font-size: 14px; animation: fade .5s var(--ease) both; }
+  .row b { font-weight: 600; } .row span { color: var(--dim); }
+  .tl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; }
+  .tl .n { font: 12px var(--f-mono); padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--faint); transition: all .35s; }
+  .tl .n.ok { color: var(--mint); border-color: rgba(185, 235, 209, .45); }
+  .tl .n.x { color: var(--rose); border-color: var(--rose); background: rgba(255, 154, 154, .08); }
+  .tl .arrow { color: var(--faint); font-family: var(--f-mono); }
+  .counters { display: flex; flex-wrap: wrap; gap: 12px 40px; }
+  .counter b { display: block; font: 800 34px/1.05 var(--f-display); letter-spacing: -.04em; }
+  .counter span { font-size: 12.5px; color: var(--dim); }
+  .hist { list-style: none; padding: 0; margin: 14px 0 0; }
+  .hist li { display: flex; gap: 14px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; animation: fade .5s var(--ease) both; }
+  .hist li b { font: 500 13px var(--f-mono); min-width: 52px; } .hist li b.full { color: var(--mint); } .hist li b.part { color: var(--gold); }
+  .hist li span { color: var(--dim); }
+
+  /* cover for intro and outro */
+  .cover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 48px; background: rgba(5, 9, 13, .94); z-index: 5; opacity: 0; pointer-events: none; transition: opacity .7s var(--ease); }
+  .cover.in { opacity: 1; pointer-events: auto; }
+  .cover h1 { font: 800 clamp(30px, 4.4vw, 58px)/1.12 var(--f-display); letter-spacing: -.045em; margin: 0 0 18px; max-width: 18ch; }
+  .cover h1 em { font-style: normal; color: var(--ember); }
+  .cover p { color: var(--dim); max-width: 60ch; font-size: 16px; margin: 0 0 10px; }
+  .cover .legend { display: flex; gap: 18px; margin-top: 18px; flex-wrap: wrap; font-size: 13.5px; }
+  .who { display: inline-flex; align-items: center; gap: 6px; }
+  .who::before { content: ""; width: 9px; height: 9px; border-radius: 99px; background: currentColor; }
+  .who.code { color: var(--ice); } .who.model { color: var(--peri); } .who.person { color: var(--gold); }
+  .cta { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .cta a { padding: 9px 18px; border-radius: 99px; border: 1px solid var(--line-strong); text-decoration: none; font-weight: 600; }
+  .cta a.primary { background: var(--ember); border-color: var(--ember); color: var(--bg); }
+
+  .flyer { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; font: 500 11.5px var(--f-mono); padding: 3px 9px; border-radius: 99px; background: var(--bg); border: 1px solid var(--ice); color: var(--ice); white-space: nowrap; box-shadow: 0 6px 20px rgba(0, 0, 0, .5); }
+  :lang(ko) .flyer { font-family: var(--f-body); }
+  .flyer.model { border-color: var(--peri); color: var(--peri); } .flyer.mem { border-color: var(--mint); color: var(--mint); }
+  .flyer.out { border-color: var(--ember); color: var(--ember); } .flyer.cal { border-color: var(--gold); color: var(--gold); }
+
+  /* caption and controls */
+  .caption { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: baseline; margin: 18px 0 14px; min-height: 92px; }
+  .caption .num { font: 800 46px/1 var(--f-display); color: var(--ember); letter-spacing: -.05em; grid-row: span 2; min-width: 1.3em; }
+  .caption h2 { font: 800 clamp(22px, 2.4vw, 30px)/1.2 var(--f-display); letter-spacing: -.04em; margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .caption h2 .who { font: 500 13px var(--f-body); letter-spacing: 0; }
+  .caption p { margin: 0; color: var(--dim); font-size: 16px; max-width: 80ch; }
+  .caption.swap > * { animation: fade .5s var(--ease) both; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cbtn { padding: 7px 16px; border: 1px solid var(--line-strong); border-radius: 99px; background: transparent; font-size: 14px; }
+  .cbtn.primary { background: var(--ember); border-color: var(--ember); color: var(--bg); font-weight: 600; min-width: 92px; }
+  .dots { display: flex; gap: 4px; flex: 1; min-width: 200px; }
+  .dot { flex: 1; height: 4px; border: 0; padding: 0; border-radius: 2px; background: var(--line); position: relative; overflow: hidden; }
+  .dot i { position: absolute; inset: 0; width: 0; background: var(--ember); }
+  .dot.done i { width: 100%; background: rgba(255, 157, 92, .55); }
+  .hint { font: 12px var(--f-mono); color: var(--faint); }
+  :lang(ko) .hint { font-family: var(--f-body); }
+
+  @keyframes pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes stamp { 0% { opacity: 0; transform: scale(1.8) rotate(-8deg); } 70% { opacity: 1; transform: scale(.94) rotate(0); } 100% { transform: none; } }
+  @keyframes blink { to { visibility: hidden; } }
+  @keyframes breathe { 50% { opacity: .35; } }
+  .embed .top { display: none; }
+  .embed .wrap { padding: 4px 2px 6px; }
+  .embed .caption { margin-top: 14px; }
+  .instant *, .instant { animation: none !important; transition: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="eyebrow" id="eyebrow"></span>
+    <nav class="links"><a class="demo" id="toDemo" href="index.html"></a><a href="?lang=en" data-lang="en">EN</a><a href="?lang=ko" data-lang="ko">한국어</a></nav>
+  </div>
+
+  <div class="rail" id="rail"></div>
+
+  <div class="stage" id="stage">
+    <div class="sources" id="sources"></div>
+    <div class="cards" id="cards"></div>
+    <div class="detail" id="detail"></div>
+    <div class="cover" id="cover"></div>
+  </div>
+
+  <div class="caption" id="caption"></div>
+  <div class="controls">
+    <button class="cbtn" id="prev">←</button>
+    <button class="cbtn primary" id="play"></button>
+    <button class="cbtn" id="next">→</button>
+    <div class="dots" id="dots"></div>
+    <span class="hint" id="hint"></span>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="model-quality.js" onerror="window.MODEL_QUALITY=null"></script>
+<script src="i18n.js"></script>
+<script>
+(() => {
+  // Every name, number and sentence on this page comes from recorded runs (data.js, model-quality.js).
+  const D = window.DEMO, MQ = window.MODEL_QUALITY;
+  const lang = new URLSearchParams(location.search).get("lang") === "ko" ? "ko" : "en";
+  const L = window.I18N[lang];
+  const ko = lang === "ko";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const money = (c) => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.lang = L.htmlLang;
+
+  // ---------------------------------------------------------------- data from the recordings
+  const N = D.scenarios.find((s) => s.id === "normal");
+  const BAD = D.scenarios.find((s) => s.id === "bad-draft");
+  const OUT = D.scenarios.find((s) => s.id === "outage");
+  const items = N.items;
+  const byName = Object.fromEntries(items.map((it) => [it.account.name, it]));
+
+  /** For each tool call in a recording, the result that followed it, keyed by account id. */
+  function results(sc, tool) {
+    const out = {};
+    sc.events.forEach((e, i) => {
+      if (e.kind !== "tool_call" || e.label !== tool) return;
+      const r = sc.events.slice(i + 1).find((x) => (x.kind === "tool_result" || x.kind === "tool_error") && x.label === tool);
+      if (r && r.kind === "tool_result") out[e.data.input.accountId] = r.data;
+    });
+    return out;
+  }
+  const memory = results(N, "memory_read");
+  const emails = results(N, "email_recent_thread");
+  const events = results(N, "calendar_upcoming");
+  const signals = Object.fromEntries(N.events.filter((e) => e.kind === "model_call" && e.label === "read_signals").map((e) => [e.data.account, e.data.output]));
+  const badDrafts = BAD.events.filter((e) => e.kind === "model_call" && e.label === "draft" && e.data.account === "Greenleaf Collective");
+  const badRule = BAD.events.find((e) => e.kind === "rule" && e.label === "draft_rejected");
+  const count = (sc, tool) => sc.events.filter((e) => e.kind === "tool_call" && e.label === tool).length;
+
+  const NOTE_KO = {
+    "Dana handles AP and prefers text messages over email.": "Dana가 대금 지급 담당. 이메일보다 문자를 선호.",
+    "Always pays about 10 days late but always pays. Do not chase before 14 days overdue.": "늘 10일쯤 늦지만 결국 냄. 연체 14일이 되기 전에는 독촉하지 말 것.",
+    "Sam orders by replying to email. Usual order is gummies, pre-rolls and vapes.": "Sam은 이메일 답장으로 주문. 평소 구미, 프리롤, 베이프.",
+  };
+  const note = (n) => (ko ? NOTE_KO[n] || L.memory(n) : n);
+  const VIOL_KO = [
+    [/^Message must state the outstanding balance exactly as (\S+)\.$/, (a) => `미수금을 정확히 ${a}로 적어야 함`],
+    [/^Message states an amount that is not the outstanding balance: (.+)\.$/, (a) => `미수금이 아닌 금액이 들어 있음: ${a}`],
+    [/^Message must name invoice (\S+)\.$/, (a) => `인보이스 번호 ${a}를 적어야 함`],
+  ];
+  const viol = (v) => { if (!ko) return v; for (const [re, f] of VIOL_KO) { const m = re.exec(v); if (m) return f(m[1]); } return v; };
+
+  // ---------------------------------------------------------------- text
+  const T = {
+    en: {
+      eyebrow: "Agent harness · the whole process",
+      toDemo: "Interactive demo →",
+      play: "Play", pause: "Pause", replay: "Replay",
+      hint: "Space to pause · ← → to step",
+      who: { code: "code", model: "model", person: "person" },
+      src: { erp: ["ERP", "GraphQL"], memory: ["MEMORY", "notes per account"], email: ["EMAIL", "threads"], calendar: ["CALENDAR", "next 3 days"], model: ["MODEL", "claude-sonnet-5-5"], outbox: ["OUTBOX", "after approval"] },
+      introTitle: "One run of the follow-up agent, <em>start to finish</em>",
+      introBody: "A recorded run on a fictional distributor, replayed step by step. Each step shows who makes the call.",
+      outroTitle: "Every step is <em>on the record</em>",
+      outroBody: "The interactive demo has the raw event log for each step, three scenarios and every eval check.",
+      openDemo: "Open the interactive demo", replayBtn: "Watch again",
+      overdue: (d) => `${d}d overdue`, every: (a, b) => `every ${a}d · ${b}d since`,
+      emails: (n) => `✉ ${n}`, query: "Query sent to the ERP", notesRead: "Notes remembered about these accounts",
+      inbound: "Harbor Street's reply, in the email thread", calendar: "On the calendar",
+      modelOut: "Model output for Harbor Street", sig: { promise: (d) => `promised ${d.slice(5)}`, hold: (n) => `hold <${n}d`, channel: (c) => `prefers ${c}` },
+      rules: "Rules applied, in order", contact: "contact", leave: "leave alone",
+      drafting: (ch, to) => `${ch} → ${to}`, alsoDrafted: "Also drafted: reorder email with a draft order",
+      checksTitle: "Code checks on the Greenleaf draft",
+      checks: (inv, amt) => [`names invoice ${inv}`, `states the balance exactly as ${amt}`, "mentions no other customer", "fits in one text message"],
+      badTitle: "Scenario 3 recording: the model got the amount wrong", attempt: (n) => `attempt ${n}`,
+      waiting: "The graph is paused. Nothing has been sent.", decided: "The operator decides",
+      approve: "approved", decline: "declined", pending: "awaiting",
+      sentTo: (ch, a) => `Sent ${ch} to ${a}`, noOrder: (a) => `${a}: declined, so no email and no order`,
+      remembered: "Written to memory for the next run",
+      outageTitle: "Scenario 2 recording", resumed: "resumed from checkpoint",
+      cErp: "ERP query, not repeated", cMem: "memory reads", cMail: (f) => `email calls (${f} failed, then the step re-ran)`,
+      killNote: "Also tested by killing the OS process mid-step: a new process finishes the same run (npm run durable).",
+      harness: "harness checks", mqSig: "model runs · reading signals", mqDraft: "model runs · first draft valid",
+      histTitle: "What the model evals caught",
+    },
+    ko: {
+      eyebrow: "에이전트 하네스 · 전체 과정",
+      toDemo: "인터랙티브 데모 →",
+      play: "재생", pause: "일시정지", replay: "다시 보기",
+      hint: "스페이스: 일시정지 · ← →: 이동",
+      who: { code: "코드", model: "모델", person: "사람" },
+      src: { erp: ["ERP", "GraphQL"], memory: ["메모리", "거래처별 메모"], email: ["이메일", "스레드"], calendar: ["캘린더", "앞으로 3일"], model: ["모델", "claude-sonnet-5-5"], outbox: ["발송함", "승인 후에만"] },
+      introTitle: "거래처 후속 조치 에이전트, <em>처음부터 끝까지</em>",
+      introBody: "가상의 도매상에서 실제로 실행한 기록을 단계별로 재생합니다. 단계마다 누가 판단하는지 함께 표시합니다.",
+      outroTitle: "모든 단계가 <em>기록으로 남습니다</em>",
+      outroBody: "인터랙티브 데모에서 단계별 원본 로그, 시나리오 3개, 모든 평가 항목을 볼 수 있습니다.",
+      openDemo: "인터랙티브 데모 열기", replayBtn: "다시 보기",
+      overdue: (d) => `연체 ${d}일`, every: (a, b) => `${a}일 주기 · ${b}일 경과`,
+      emails: (n) => `✉ ${n}`, query: "ERP에 보낸 질의", notesRead: "이 거래처들에 대해 기억해 둔 메모",
+      inbound: "이메일 스레드에 있던 Harbor Street의 답장", calendar: "캘린더 일정",
+      modelOut: "Harbor Street에 대한 모델 출력", sig: { promise: (d) => `약속 ${d.slice(5)}`, hold: (n) => `연체 ${n}일 미만 보류`, channel: (c) => `${c === "sms" ? "문자" : "이메일"} 선호` },
+      rules: "순서대로 적용된 규칙", contact: "연락", leave: "그대로 둠",
+      drafting: (ch, to) => `${ch} → ${to}`, alsoDrafted: "함께 작성: 주문 초안이 붙은 재주문 이메일",
+      checksTitle: "Greenleaf 초안에 대한 코드 검사",
+      checks: (inv, amt) => [`인보이스 ${inv} 명시`, `미수금을 정확히 ${amt}로 표기`, "다른 고객 이름 없음", "문자 한 통 길이 이내"],
+      badTitle: "시나리오 3 기록: 모델이 금액을 틀림", attempt: (n) => `${n}번째 시도`,
+      waiting: "그래프가 멈춰 있습니다. 아직 아무것도 발송되지 않았습니다.", decided: "운영자가 결정",
+      approve: "승인", decline: "거절", pending: "결정 대기",
+      sentTo: (ch, a) => `${a}에 ${ch === "sms" ? "문자" : "이메일"} 발송`, noOrder: (a) => `${a}: 거절되어 이메일도 주문도 만들지 않음`,
+      remembered: "다음 실행을 위해 메모리에 저장",
+      outageTitle: "시나리오 2 기록", resumed: "체크포인트에서 재개",
+      cErp: "ERP 조회 (반복 없음)", cMem: "메모리 읽기", cMail: (f) => `이메일 호출 (실패 ${f}회 후 단계 재실행)`,
+      killNote: "OS 프로세스를 단계 도중에 강제 종료하는 시험도 했습니다. 새 프로세스가 같은 실행을 끝냅니다(npm run durable).",
+      harness: "하네스 검사", mqSig: "모델 실행 · 신호 읽기", mqDraft: "모델 실행 · 첫 초안 통과",
+      histTitle: "모델 평가가 잡아낸 것",
+    },
+  }[lang];
+
+  const CAP = {
+    en: [
+      ["", "", ""],
+      ["Read the ERP", "code", "Over GraphQL: four overdue invoices, and one account that is late on its usual order."],
+      ["Recall memory", "code", "Notes left by operators and earlier runs, per account."],
+      ["Check email and calendar", "code", "Harbor Street has replied with a payment date. Sunrise already has a call booked for tomorrow."],
+      ["Read the signals", "model", "The model turns free text into typed fields: a promised payment date, a hold rule, a preferred channel."],
+      ["Decide who to contact", "code", "Code, not the model, picks two accounts to contact and leaves three alone, each for a stated reason."],
+      ["Draft the messages", "model", "The model writes each message. Greenleaf gets a text, because the note says so."],
+      ["Check the drafts", "code", "Code compares each draft with the invoice. In another recording the model got the amount wrong; the check caught it and the draft was redone."],
+      ["Wait for a person", "person", "Proposals are saved and the graph stops. Nothing goes out until someone decides."],
+      ["Carry out what was approved", "code", "Approved work only, each at most once."],
+      ["Remember", "code", "What happened, including the operator's reason for declining, is saved for the next run."],
+      ["When a system fails", "code", "The email provider timed out mid-run. The run continued from its checkpoint, without repeating the finished ERP step."],
+      ["How it is tested", "code", "Harness evals on every safety rule, and model evals run three times per case."],
+      ["", "", ""],
+    ],
+    ko: [
+      ["", "", ""],
+      ["ERP 조회", "code", "GraphQL로 연체 인보이스 4건과, 평소 주문 시점을 넘긴 거래처 1곳을 가져옵니다."],
+      ["기억 불러오기", "code", "운영자와 지난 실행이 남긴 거래처별 메모를 읽습니다."],
+      ["이메일과 캘린더 확인", "code", "Harbor Street는 결제 날짜를 적어 답장했고, Sunrise는 내일 통화가 이미 잡혀 있습니다."],
+      ["신호 읽기", "model", "모델이 자유로운 글을 정해진 형식으로 바꿉니다: 결제 약속일, 보류 규칙, 선호 연락 수단."],
+      ["연락할 곳 정하기", "code", "모델이 아니라 코드가 정합니다. 두 곳에 연락하고, 세 곳은 이유를 남기고 그대로 둡니다."],
+      ["메시지 초안", "model", "모델이 메시지를 씁니다. 메모대로 Greenleaf에 보낼 문자를 씁니다."],
+      ["초안 검사", "code", "코드가 초안을 인보이스와 대조합니다. 다른 기록에서는 모델이 금액을 틀렸고, 검사가 잡아내 다시 쓰게 했습니다."],
+      ["사람을 기다림", "person", "제안을 저장하고 그래프가 멈춥니다. 누군가 결정하기 전에는 아무것도 나가지 않습니다."],
+      ["승인된 것만 실행", "code", "승인된 작업만, 각각 한 번만 실행합니다."],
+      ["기억하기", "code", "일어난 일과 운영자의 거절 사유를 다음 실행을 위해 저장합니다."],
+      ["시스템이 실패하면", "code", "실행 도중 이메일 서비스가 응답하지 않았습니다. 체크포인트에서 이어서 실행했고, 이미 끝난 ERP 단계는 반복하지 않았습니다."],
+      ["어떻게 검증했나", "code", "모든 안전 규칙에 대한 하네스 평가와, 케이스마다 세 번씩 돌린 모델 평가."],
+      ["", "", ""],
+    ],
+  }[lang];
+
+  // ---------------------------------------------------------------- static scaffolding
+  $("eyebrow").textContent = T.eyebrow;
+  $("toDemo").textContent = T.toDemo;
+  $("toDemo").href = "index.html" + (ko ? "?lang=ko" : "");
+  $("hint").textContent = T.hint;
+  document.querySelectorAll("[data-lang]").forEach((a) => a.setAttribute("aria-current", a.dataset.lang === lang));
+  const NODES = D.nodes;
+  $("rail").innerHTML = NODES.map((n) => `<div class="rn" data-n="${n}">${n}</div>`).join("");
+  const SRC = ["erp", "memory", "email", "calendar", "model", "outbox"];
+  $("sources").innerHTML = SRC.map((k) => `<div class="src" data-src="${k}"><b>${esc(T.src[k][0])}</b><span>${esc(T.src[k][1])}</span></div>`).join("");
+  const srcEl = (k) => document.querySelector(`[data-src="${k}"]`);
+
+  // ---------------------------------------------------------------- engine
+  let INSTANT = false;
+  const stage = $("stage");
+  function fly(from, to, html, cls = "") {
+    if (INSTANT || reduced || !from || !to) return;
+    const s = stage.getBoundingClientRect(), a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    const d = document.createElement("div");
+    d.className = "flyer " + cls;
+    d.innerHTML = html;
+    stage.appendChild(d);
+    const p0 = `translate(${a.left - s.left + a.width / 2}px, ${a.top - s.top + a.height / 2}px) translate(-50%, -50%)`;
+    const p1 = `translate(${b.left - s.left + b.width / 2}px, ${b.top - s.top + b.height / 2}px) translate(-50%, -50%)`;
+    d.animate([
+      { transform: p0 + " scale(.8)", opacity: 0 },
+      { transform: p0 + " scale(1)", opacity: 1, offset: .12 },
+      { transform: p1 + " scale(1)", opacity: 1, offset: .82 },
+      { transform: p1 + " scale(.5)", opacity: 0 },
+    ], { duration: 950, easing: "cubic-bezier(.6,0,.25,1)" }).onfinish = () => d.remove();
+  }
+  function pulse(k, ms = 900) {
+    const el = srcEl(k);
+    el.classList.add("on");
+    if (!INSTANT) setTimeout(() => el.classList.remove("on"), ms); else el.classList.remove("on");
+  }
+  const card = (name) => document.querySelector(`.acard[data-name="${CSS.escape(name)}"]`);
+  const chip = (name, cls, text) => card(name).querySelector(".achips").insertAdjacentHTML("beforeend", `<span class="chip ${cls}" title="${esc(text)}">${esc(text)}</span>`);
+  const stamp = (name, cls, text) => { const c = card(name); c.querySelector(".stamp")?.remove(); c.insertAdjacentHTML("beforeend", `<span class="stamp ${cls}">${esc(text)}</span>`); };
+  const detail = (html) => { $("detail").innerHTML = html; };
+  function typeInto(at, start, el, text, msPerChunk = 28, chunk = 2) {
+    const caret = '<span class="caret"></span>';
+    for (let i = 0; i <= text.length; i += chunk) at(start + (i / chunk) * msPerChunk, () => { el().innerHTML = esc(text.slice(0, i)) + caret; });
+    at(start + Math.ceil(text.length / chunk + 1) * msPerChunk, () => { el().innerHTML = esc(text); });
+    return start + Math.ceil(text.length / chunk + 1) * msPerChunk;
+  }
+
+  function railTo(k) {
+    const order = SCENES.map((s) => s.node).filter(Boolean);
+    document.querySelectorAll(".rn").forEach((el) => {
+      const n = el.dataset.n;
+      el.className = "rn";
+      const idx = SCENES.findIndex((s) => s.node === n || (s.nodes || []).includes(n));
+      if (k >= SCENES.length - 3 || (idx >= 0 && idx < k)) el.classList.add("done");
+      if (idx === k) el.classList.add(SCENES[k].wait ? "wait" : "active");
+    });
+    void order;
+  }
+
+  // ---------------------------------------------------------------- scenes
+  const fact = (it) => (it.type === "payment_reminder" ? `${it.invoice.number} · ${money(it.invoice.outstandingCents)} · ${T.overdue(it.invoice.daysOverdue)}` : "");
+  const reorderFact = (it) => { const m = /every (\d+) days; last order was (\d+) days ago/.exec(it.reason); return m ? T.every(m[1], m[2]) : ""; };
+  const act = items.filter((i) => i.decision === "act");
+  const green = byName["Greenleaf Collective"];
+  const harbor = byName["Harbor Street Dispensary"];
+
+  const SCENES = [
+    { dur: 4200, run(at) {
+      at(0, () => {
+        const c = $("cover");
+        c.innerHTML = `<p class="eyebrow">${esc(T.eyebrow)}</p><h1>${T.introTitle}</h1><p>${esc(T.introBody)}</p>
+          <div class="legend"><span class="who code">${esc(T.who.code)}</span><span class="who model">${esc(T.who.model)}</span><span class="who person">${esc(T.who.person)}</span></div>`;
+        c.classList.add("in");
+      });
+      at(3700, () => $("cover").classList.remove("in"));
+    } },
+
+    { node: "gather_erp", dur: 5600, run(at) {
+      const q = `query {\n  overdueInvoices(asOf: "${N.asOf}") { number outstandingCents daysOverdue account { name } }\n  reorderCandidates(asOf: "${N.asOf}") { avgIntervalDays daysSinceLast usualLines { qty product { name qtyAvailable } } }\n}`;
+      at(0, () => { detail(`<div class="dlabel">${esc(T.query)}</div><pre class="code" id="q"></pre>`); pulse("erp", 2800); });
+      typeInto(at, 0, () => $("q"), q, 10, 4);
+      items.forEach((it, i) => {
+        const t = 900 + i * 520;
+        at(t, () => fly(srcEl("erp"), card(it.account.name), esc(it.account.name)));
+        at(t + 750, () => card(it.account.name).classList.add("in"));
+      });
+    } },
+
+    { node: "recall_memory", dur: 5000, run(at) {
+      const withNotes = items.filter((it) => (memory[it.account.id] || []).length);
+      at(0, () => { pulse("memory", 2400); detail(`<div class="dlabel">${esc(T.notesRead)}</div><div class="rows" id="notes"></div>`); });
+      withNotes.forEach((it, i) => {
+        const n = memory[it.account.id][0].note;
+        at(400 + i * 900, () => fly(srcEl("memory"), card(it.account.name), "✎ " + esc(note(n).slice(0, 26) + "…"), "mem"));
+        at(1150 + i * 900, () => {
+          chip(it.account.name, "mem", "✎ " + note(n));
+          $("notes").insertAdjacentHTML("beforeend", `<div class="row"><b>${esc(it.account.name)}</b><span>${esc(note(n))}</span></div>`);
+        });
+      });
+    } },
+
+    { node: "check_comms", dur: 6600, run(at) {
+      const reply = (emails[harbor.account.id] || []).find((e) => e.direction === "in");
+      const sunrise = items.find((it) => (events[it.account.id] || []).length);
+      const ev = sunrise && events[sunrise.account.id][0];
+      at(0, () => {
+        pulse("email", 2600); pulse("calendar", 2600);
+        const body = reply ? esc(reply.body).replace(/(pay on [^.]+)/, '<mark id="mk">$1</mark>') : "";
+        detail(`<div class="cols"><div><div class="dlabel">${esc(T.inbound)}</div><div class="quote">${body}</div>${ko ? `<div class="gloss">늦어서 죄송합니다. 담당자가 이번 주에 복귀해서, 12월 18일 금요일에 결제하겠습니다.</div>` : ""}</div>
+          ${ev ? `<div><div class="dlabel">${esc(T.calendar)}</div><div class="quote">${esc(ev.startsOn)} · ${esc(ev.title)}</div></div>` : ""}</div>`);
+      });
+      items.forEach((it, i) => {
+        const n = (emails[it.account.id] || []).length;
+        at(300 + i * 260, () => fly(srcEl("email"), card(it.account.name), T.emails(n)));
+        at(1050 + i * 260, () => chip(it.account.name, "mail", T.emails(n)));
+      });
+      if (ev) {
+        at(2300, () => fly(srcEl("calendar"), card(sunrise.account.name), "📅 " + esc(ev.startsOn.slice(5)), "cal"));
+        at(3050, () => chip(sunrise.account.name, "cal", "📅 " + ev.startsOn.slice(5)));
+      }
+      at(3400, () => $("mk")?.classList.add("hl"));
+    } },
+
+    { node: "read_signals", dur: 5800, run(at) {
+      const out = signals[harbor.account.name] || {};
+      const json = JSON.stringify({ promisedPaymentOn: out.promisedPaymentOn, holdUntilDaysOverdue: out.holdUntilDaysOverdue, preferredChannel: out.preferredChannel, evidence: out.evidence }, null, 2);
+      at(0, () => { pulse("model", 3600); detail(`<div class="dlabel">${esc(T.modelOut)}</div><pre class="code" id="sj"></pre>`); });
+      typeInto(at, 200, () => $("sj"), json, 18, 3);
+      let t = 600;
+      for (const it of items) {
+        const s = signals[it.account.name];
+        if (!s) continue;
+        const tags = [];
+        if (s.promisedPaymentOn) tags.push(T.sig.promise(s.promisedPaymentOn));
+        if (s.holdUntilDaysOverdue != null) tags.push(T.sig.hold(s.holdUntilDaysOverdue));
+        if (s.preferredChannel) tags.push(T.sig.channel(s.preferredChannel));
+        for (const tag of tags) {
+          at(t, () => fly(srcEl("model"), card(it.account.name), esc(tag), "model"));
+          at(t + 760, () => chip(it.account.name, "sig", tag));
+          t += 700;
+        }
+      }
+    } },
+
+    { node: "triage", dur: 6200, run(at) {
+      const rules = N.events.filter((e) => e.kind === "rule" && e.node === "triage" && e.label !== "stock_capped");
+      at(0, () => detail(`<div class="dlabel">${esc(T.rules)}</div><div class="rows" id="rules"></div>`));
+      rules.forEach((r, i) => at(300 + i * 380, () => $("rules").insertAdjacentHTML("beforeend", `<div class="row"><b style="font-family:var(--f-mono);font-weight:500;color:${r.data.outcome === "act" ? "var(--ember)" : "var(--faint)"}">${esc(r.label)}</b><span>${esc(r.data.account)}</span></div>`)));
+      items.forEach((it, i) => {
+        at(900 + i * 650, () => {
+          const c = card(it.account.name);
+          const isAct = it.decision === "act";
+          c.classList.add(isAct ? "act" : "skip");
+          const extra = it.type === "reorder_nudge" ? reorderFact(it) : "";
+          c.querySelector(".averdict").innerHTML = `<span class="v ${isAct ? "act" : "skip"}">${esc(isAct ? T.contact : T.leave)}</span>${isAct ? (extra ? `<p>${esc(extra)}</p>` : "") : `<p>${esc(L.reason(it.reason))}</p>`}`;
+        });
+      });
+    } },
+
+    { node: "draft", dur: 7200, run(at) {
+      const canyon = act.find((i) => i.type === "reorder_nudge");
+      at(0, () => {
+        pulse("model", 5200);
+        card(green.account.name).classList.add("glow");
+        detail(`<div class="dlabel">${esc(T.drafting(L.channel(green.channel), green.to))}</div><pre class="msg" id="m1"></pre><div class="dlabel" style="margin-top:14px" id="also"></div>`);
+      });
+      const end = typeInto(at, 400, () => $("m1"), green.message, 26, 2);
+      at(Math.min(end + 300, 6600), () => {
+        card(green.account.name).classList.remove("glow");
+        if (canyon) $("also").textContent = `${T.alsoDrafted} · ${canyon.account.name}`;
+      });
+    } },
+
+    { node: "validate", dur: 9000, run(at) {
+      const checks = T.checks(green.invoice.number, money(green.invoice.outstandingCents));
+      const others = items.map((i) => i.account.name).filter((n) => n !== green.account.name);
+      const pass = [green.message.includes(green.invoice.number), green.message.includes(money(green.invoice.outstandingCents)), !others.some((o) => green.message.includes(o)), green.message.length <= 320];
+      const a1 = badDrafts[0]?.data.output || "", a2 = badDrafts[1]?.data.output || "";
+      const wrong = (badRule?.data.violations || []).map(viol);
+      const amount = money(green.invoice.outstandingCents);
+      const mark = (txt, cls) => esc(txt).replace(/\$[\d,]+\.\d{2}/g, (m) => `<span class="${m === amount ? "good" : cls}">${m}</span>`);
+      at(0, () => detail(`<div class="cols"><div><div class="dlabel">${esc(T.checksTitle)}</div><ul class="checks" id="ck">${checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>
+        <div><div class="dlabel">${esc(T.badTitle)}</div><div id="bad"></div></div></div>`));
+      checks.forEach((_, i) => at(500 + i * 550, () => { $("ck").children[i].className = pass[i] ? "ok" : "no"; }));
+      at(2900, () => chip(green.account.name, "ok", "✓ " + (ko ? "검사 통과" : "checks pass")));
+      if (a1) {
+        at(3300, () => $("bad").insertAdjacentHTML("beforeend", `<div class="try" id="t1"><div class="dlabel" style="margin:0 0 2px">${esc(T.attempt(1))}</div>${mark(a1, "bad")}</div>`));
+        at(4600, () => $("bad").insertAdjacentHTML("beforeend", wrong.map((w) => `<div class="viol">✗ ${esc(w)}</div>`).join("")));
+        at(5600, () => $("t1").classList.add("struck"));
+        at(6400, () => $("bad").insertAdjacentHTML("beforeend", `<div class="try"><div class="dlabel" style="margin:0 0 2px">${esc(T.attempt(2))}</div>${mark(a2, "bad")}</div>`));
+      }
+    } },
+
+    { node: "approval", nodes: ["propose"], wait: true, dur: 7000, run(at) {
+      at(0, () => {
+        detail(`<div class="pause"><div class="bars"><i></i><i></i></div><div><p>${esc(T.waiting)}</p><p id="dec" style="color:var(--dim);margin-top:6px"></p></div></div>`);
+        act.forEach((it) => stamp(it.account.name, "wait", T.pending));
+      });
+      act.forEach((it, i) => {
+        const d = N.decisions[it.id] || { approved: false };
+        at(2600 + i * 1400, () => {
+          stamp(it.account.name, d.approved ? "ok" : "no", d.approved ? T.approve : T.decline);
+          $("dec").insertAdjacentHTML("beforeend", `<span style="display:block">${esc(T.decided)} · ${esc(it.account.name)}: <b style="color:${d.approved ? "var(--mint)" : "var(--rose)"}">${esc(d.approved ? T.approve : T.decline)}</b>${d.note ? " — " + esc(L.note(d.note)) : ""}</span>`);
+        });
+      });
+    } },
+
+    { node: "execute", dur: 5200, run(at) {
+      at(0, () => detail(`<div class="rows" id="ex"></div>`));
+      N.after.outbox.forEach((m, i) => {
+        at(400 + i * 900, () => { fly(card(m.account), srcEl("outbox"), "✉ " + esc(m.channel), "out"); });
+        at(1200 + i * 900, () => {
+          pulse("outbox", 1200);
+          stamp(m.account, "sent", ko ? "발송됨" : "sent");
+          $("ex").insertAdjacentHTML("beforeend", `<div class="row"><b>${esc(T.sentTo(m.channel, m.account))}</b><span>${esc(m.body)}</span></div>`);
+        });
+      });
+      act.filter((it) => !(N.decisions[it.id] || {}).approved).forEach((it) => at(2600, () => $("ex").insertAdjacentHTML("beforeend", `<div class="row"><b style="color:var(--faint)">${esc(T.noOrder(it.account.name))}</b></div>`)));
+    } },
+
+    { node: "learn", dur: 5400, run(at) {
+      at(0, () => detail(`<div class="dlabel">${esc(T.remembered)}</div><div class="rows" id="lr"></div>`));
+      N.after.memory.forEach((m, i) => {
+        at(300 + i * 900, () => fly(card(m.account), srcEl("memory"), "✎", "mem"));
+        at(1050 + i * 900, () => {
+          pulse("memory", 600);
+          chip(m.account, "mem", "✎ " + (ko ? "새 메모" : "new note"));
+          $("lr").insertAdjacentHTML("beforeend", `<div class="row"><b>${esc(m.account)}</b><span>${esc(L.memory(m.note))}</span></div>`);
+        });
+      });
+    } },
+
+    { dur: 8200, run(at) {
+      const crash = OUT.events.find((e) => e.kind === "crash");
+      const msg = crash ? (ko && crash.label === "Email provider timed out" ? "이메일 서비스가 응답하지 않음" : crash.label) : "";
+      const nodes = ["gather_erp", "recall_memory", "check_comms", "read_signals", "triage", "…"];
+      const erp = count(OUT, "erp_overdue_invoices"), mem = count(OUT, "memory_read"), mail = count(OUT, "email_recent_thread");
+      const failed = OUT.events.filter((e) => e.kind === "tool_error" && e.label === "email_recent_thread").length;
+      at(0, () => {
+        document.querySelectorAll(".rn").forEach((el) => (el.className = "rn"));
+        detail(`<div class="dlabel">${esc(T.outageTitle)}</div><div class="tl" id="tl">${nodes.map((n, i) => `${i ? '<span class="arrow">→</span>' : ""}<span class="n" data-t="${n}">${n}</span>`).join("")}</div>
+          <p id="crash" style="margin:0 0 14px;min-height:1.6em"></p><div class="counters" id="ctr"></div><p class="gloss" id="kill" style="margin-top:14px"></p>`);
+      });
+      const tl = (n, cls) => { const el = document.querySelector(`#tl [data-t="${n}"]`); if (el) el.className = "n " + cls; const r = document.querySelector(`.rn[data-n="${n}"]`); if (r) r.className = "rn " + (cls === "x" ? "crash" : "done"); };
+      at(500, () => tl("gather_erp", "ok"));
+      at(1100, () => tl("recall_memory", "ok"));
+      at(1800, () => { tl("check_comms", "x"); $("crash").innerHTML = `<b style="color:var(--rose)">✗ ${esc(msg)}</b>`; });
+      at(3200, () => { tl("check_comms", "ok"); $("crash").insertAdjacentHTML("beforeend", ` <span style="color:var(--mint)">→ ${esc(T.resumed)}</span>`); });
+      at(3800, () => tl("read_signals", "ok"));
+      at(4300, () => tl("triage", "ok"));
+      at(4900, () => { $("ctr").innerHTML = [[erp, T.cErp], [mem, T.cMem], [mail, T.cMail(failed)]].map(([b, s]) => `<div class="counter"><b>${b}</b><span>${esc(s)}</span></div>`).join(""); });
+      at(6300, () => { $("kill").textContent = T.killNote; });
+    } },
+
+    { dur: 8200, run(at) {
+      const checks = D.evals.cases.flatMap((c) => c.checks);
+      const hp = checks.filter((k) => k.pass).length;
+      const sum = (xs) => [xs.reduce((n, c) => n + c.passes, 0), xs.reduce((n, c) => n + c.runs, 0)];
+      const nums = [[hp, checks.length, T.harness]];
+      if (MQ) nums.push([...sum(MQ.signals), T.mqSig], [...sum(MQ.drafts), T.mqDraft]);
+      at(0, () => {
+        document.querySelectorAll(".rn").forEach((el) => (el.className = "rn done"));
+        detail(`<div class="counters" id="ev">${nums.map((n, i) => `<div class="counter"><b class="big" id="ev${i}">0/${n[1]}</b><span>${esc(n[2])}</span></div>`).join("")}</div>
+          ${MQ && MQ.history ? `<div class="dlabel" style="margin-top:18px">${esc(T.histTitle)}</div><ul class="hist" id="hist"></ul>` : ""}`);
+      });
+      nums.forEach(([p, t], i) => { for (let s = 0; s <= 12; s++) at(200 + i * 300 + s * 70, () => { const el = $("ev" + i); if (el) el.textContent = `${Math.round((p * s) / 12)}/${t}`; }); });
+      (MQ?.history || []).forEach((h, i) => at(2600 + i * 1500, () => {
+        const fails = h.failing.map((f) => `${ko ? f.titleKo : f.title} ${f.passes}/${f.runs}`).join(", ");
+        $("hist").insertAdjacentHTML("beforeend", `<li><b class="${h.passes === h.runs ? "full" : "part"}">${h.passes}/${h.runs}</b><span><span style="color:var(--ink)">${esc((ko ? h.labelKo : h.label) || "")}</span>${fails ? ` — ${esc((ko ? "실패: " : "failing: ") + fails)}` : ""}</span></li>`);
+      }));
+    } },
+
+    { dur: 0, run(at) {
+      at(0, () => {
+        const c = $("cover");
+        c.innerHTML = `<p class="eyebrow">${esc(T.eyebrow)}</p><h1>${T.outroTitle}</h1><p>${esc(T.outroBody)}</p>
+          <div class="cta"><a class="primary" href="index.html${ko ? "?lang=ko" : ""}">${esc(T.openDemo)}</a><a href="#" id="again">${esc(T.replayBtn)}</a></div>`;
+        c.classList.add("in");
+        $("again").onclick = (e) => { e.preventDefault(); go(0, true); };
+      });
+    } },
+  ];
+
+  // ---------------------------------------------------------------- playback
+  let cur = 0, t = 0, last = null, playing = true, queue = [], qi = 0;
+  $("dots").innerHTML = SCENES.map((_, i) => `<button class="dot" data-i="${i}" aria-label="${i}"><i></i></button>`).join("");
+  document.querySelectorAll(".dot").forEach((d) => (d.onclick = () => go(+d.dataset.i, true)));
+
+  function reset() {
+    stage.querySelectorAll(".flyer").forEach((f) => f.remove());
+    $("cover").classList.remove("in");
+    $("cover").innerHTML = "";
+    $("detail").innerHTML = "";
+    document.querySelectorAll(".src").forEach((s) => s.classList.remove("on"));
+    $("cards").innerHTML = items.map((it) => `<div class="acard" data-name="${esc(it.account.name)}"><div class="aname">${esc(it.account.name)}</div>
+      <div class="afact">${esc(fact(it) || (ko ? L.type[it.type] : "Reorder"))}</div><div class="achips"></div><div class="averdict"></div></div>`).join("");
+  }
+
+  // Elements built instantly keep their final state instead of replaying entry animations.
+  function settle() {
+    stage.querySelectorAll("*").forEach((e) => (e.style.animation = "none"));
+    stage.querySelectorAll(".pause .bars i, .caret").forEach((e) => (e.style.animation = ""));
+    void stage.offsetWidth;
+    stage.classList.remove("instant");
+  }
+  function go(k, play) {
+    cur = Math.max(0, Math.min(SCENES.length - 1, k));
+    reset();
+    // Bring the stage to the start of scene k by replaying earlier scenes instantly.
+    INSTANT = true;
+    stage.classList.add("instant");
+    for (let i = 0; i < cur; i++) {
+      const acts = [];
+      SCENES[i].run((ms, fn) => acts.push([ms, fn]));
+      acts.sort((a, b) => a[0] - b[0]).forEach(([, fn]) => fn());
+    }
+    $("cover").classList.remove("in");
+    settle();
+    INSTANT = false;
+    queue = [];
+    SCENES[cur].run((ms, fn) => queue.push([ms, fn]));
+    queue.sort((a, b) => a[0] - b[0]);
+    qi = 0; t = 0; last = null;
+    if (play !== undefined) playing = play;
+    railTo(cur);
+    caption();
+    dots();
+    $("play").textContent = cur === SCENES.length - 1 ? T.replay : playing ? T.pause : T.play;
+  }
+
+  function caption() {
+    const [title, who, body] = CAP[cur];
+    const el = $("caption");
+    el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
+    const numbered = cur >= 1 && cur <= 10;
+    el.innerHTML = title
+      ? `<div class="num">${numbered ? cur : "·"}</div><h2>${esc(title)} <span class="who ${who}">${esc(T.who[who])}</span></h2><p>${esc(body)}</p>`
+      : "";
+  }
+  function dots() {
+    document.querySelectorAll(".dot").forEach((d, i) => { d.className = "dot" + (i < cur ? " done" : ""); d.firstChild.style.width = i < cur ? "100%" : "0"; });
+  }
+
+  function tick(now) {
+    if (playing && last !== null) t += now - last;
+    last = now;
+    while (qi < queue.length && queue[qi][0] <= t) queue[qi++][1]();
+    const dur = SCENES[cur].dur;
+    const bar = document.querySelector(`.dot[data-i="${cur}"] i`);
+    if (bar) bar.style.width = dur ? Math.min(100, (100 * t) / dur) + "%" : "100%";
+    if (playing && dur && t >= dur && cur < SCENES.length - 1) go(cur + 1);
+    requestAnimationFrame(tick);
+  }
+
+  $("play").onclick = () => {
+    if (cur === SCENES.length - 1) return go(0, true);
+    playing = !playing;
+    $("play").textContent = playing ? T.pause : T.play;
+  };
+  $("prev").onclick = () => go(cur - 1, playing);
+  $("next").onclick = () => go(cur + 1, playing);
+  addEventListener("keydown", (e) => {
+    if (e.target.closest("a, input")) return;
+    if (e.key === " ") { e.preventDefault(); $("play").click(); }
+    if (e.key === "ArrowRight") $("next").click();
+    if (e.key === "ArrowLeft") $("prev").click();
+  });
+
+  // ?scene=N opens a scene paused (used for screenshots and links)
+  // ?scene=N&end=1 opens it already played through
+  const qs = new URLSearchParams(location.search);
+  const start = qs.has("scene") ? Number(qs.get("scene")) : 0;
+  go(Number.isFinite(start) ? start : 0, !qs.has("scene"));
+  if (qs.has("end")) {
+    INSTANT = true; stage.classList.add("instant");
+    while (qi < queue.length) queue[qi++][1]();
+    t = SCENES[cur].dur;
+    INSTANT = false; settle();
+  }
+  // ?embed=1: inside another page. Play only while visible, and report the height to the parent.
+  if (qs.has("embed")) {
+    document.body.classList.add("embed");
+    let userPaused = false;
+    $("play").addEventListener("click", () => { userPaused = !playing; });
+    playing = false; $("play").textContent = T.play;
+    new IntersectionObserver(([e]) => {
+      if (userPaused || cur === SCENES.length - 1) return;
+      playing = e.isIntersecting;
+      $("play").textContent = playing ? T.pause : T.play;
+    }, { threshold: 0.45 }).observe(stage);
+    const post = () => parent.postMessage({ storyHeight: document.documentElement.scrollHeight }, "*");
+    new ResizeObserver(post).observe(document.body); post();
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
