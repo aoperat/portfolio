@@ -731,7 +731,7 @@ function syncFlagships(){
     var sm = $('.sum', cb); if (sm) sm.textContent = x.sum;
     $$('.cols .points li', cb).forEach(function(li, i){ if (x.points && x.points[i]) li.textContent = x.points[i]; });
     var fl = $('.cols .facts', cb); if (fl && x.facts){ fl.innerHTML = ''; x.facts.forEach(function(f){ add(fl, el('dt', '', {text:f[0]}), el('dd', '', {text:f[1]})); }); }
-    $$('.cb-clips figcaption', cb).forEach(function(fc, i){ if (x.clips && x.clips[i]) fc.textContent = x.clips[i]; });
+    $$('.cb-clip figcaption', cb).forEach(function(fc, i){ if (x.clips && x.clips[i]) fc.textContent = x.clips[i]; });
   }
   var tg = $('#tagc');
   if (tg){
