@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="alternate" hreflang="ko" href="./">
-<link rel="alternate" hreflang="en" href="en/">
-<link rel="alternate" hreflang="x-default" href="./">
+<link rel="canonical" href="https://aoperat.github.io/portfolio/">
+<link rel="alternate" hreflang="ko" href="https://aoperat.github.io/portfolio/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://aoperat.github.io/portfolio/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://aoperat.github.io/portfolio/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2305090d%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23ff9d5c%27/%3E%3C/svg%3E">
 <title>이종환 — 모든 일은 패턴이 있습니다</title>
 <meta name="description" content="모든 일은 패턴이 있고, 패턴이 있으면 시스템화할 수 있습니다. 풀스택 개발자 이종환의 포트폴리오: 흩어진 입자에서 패턴이 나타나 사례 23건의 시스템이 되고 기술 별자리로 모입니다.">
@@ -19,6 +20,35 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+/* Language, decided before anything is drawn: ?lang=ko|en in the address, else the visitor's saved choice (KO/EN buttons),
+   else the browser's language list (first Korean or English entry wins; neither → English).
+   The page source is Korean; English text sits next to it in [data-l="en"] elements and assets/c/lang.js removes the unused language. */
+(function(){
+  var EN = {"title":"Jonghwan Lee — Everything has a pattern","desc":"Everything has a pattern, and what has a pattern can be made into a system. Portfolio of Jonghwan Lee, full-stack developer in Busan: scattered particles form a pattern, the pattern becomes 23 cases of systems, and the systems gather into a constellation of skills.","ogTitle":"Jonghwan Lee — Full-stack developer · AI educator","ogDesc":"Everything has a pattern, and what has a pattern can be made into a system. Portfolio of Jonghwan Lee, full-stack developer in Busan: scattered particles form a pattern, the pattern becomes 23 cases of systems, and the systems gather into a constellation of skills.","ogImage":"https://aoperat.github.io/portfolio/assets/og-en.jpg","ogLocale":"en_US"};
+  var d = document, root = d.documentElement, L = null, src = 'auto', m = /[?&]lang=(ko|en)(?:&|$)/i.exec(location.search);
+  if (m){ L = m[1].toLowerCase(); src = 'url'; }
+  if (!L) try { var s = localStorage.getItem('pf-lang'); if (s === 'ko' || s === 'en'){ L = s; src = 'saved'; } } catch(e){}
+  if (!L){
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length && !L; i++){ var p = String(list[i]).toLowerCase().split('-')[0]; if (p === 'ko' || p === 'en') L = p; }
+    if (!L) L = 'en';
+  }
+  window.PF_LANG = L; root.lang = L; root.setAttribute('data-lang-src', src);
+  if (L !== 'en') return;
+  var set = function(sel, v){ var e = d.querySelector(sel); if (e) e.setAttribute('content', v); };
+  d.title = EN.title; set('meta[name="description"]', EN.desc);
+  set('meta[property="og:title"]', EN.ogTitle); set('meta[property="og:description"]', EN.ogDesc);
+  set('meta[property="og:image"]', EN.ogImage); set('meta[property="og:locale"]', EN.ogLocale);
+})();
+</script>
+<style>
+html[lang="ko"] [data-l="en"],html[lang="en"] [data-l="ko"]{display:none!important}
+nav .lang{display:inline-flex;align-items:center;white-space:nowrap}
+nav .lang a{color:var(--dim)}
+nav .lang a+a::before{content:"/";margin:0 .45em;color:var(--dim);opacity:.55}
+nav .lang a[aria-current]{color:var(--ice)}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -928,19 +958,25 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 html.still *{animation:none!important;transition:none!important}
 </style>
 <link rel="stylesheet" href="./assets/c/cases.css?v=63b30cf5">
+<link rel="stylesheet" href="./assets/c/en.css">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <header class="top">
   <div class="wrap">
-    <a class="name" href="#top">이종환<i>.</i></a>
-    <nav aria-label="바로가기">
-      <a href="#career" class="nav-career">경력</a>
-      <a href="#work" id="navWork">프로젝트</a>
-      <a href="#about">소개</a>
-      <a href="#contact" class="nav-cta">연락</a>
-      <a class="lang" href="en/" lang="en" hreflang="en">English</a>
+    <a data-l="ko" class="name" href="#top">이종환<i>.</i></a>
+    <a data-l="en" class="name" href="#top">Jonghwan Lee<i>.</i></a>
+    <nav aria-label="바로가기" data-la data-en-aria-label="Site navigation">
+      <a data-l="ko" href="#career" class="nav-career">경력</a>
+      <a data-l="en" href="#career" class="nav-career">Career</a>
+      <a data-l="ko" href="#work" id="navWork">프로젝트</a>
+      <a data-l="en" href="#work" id="navWork">Projects</a>
+      <a data-l="ko" href="#about">소개</a>
+      <a data-l="en" href="#about">About</a>
+      <a data-l="ko" href="#contact" class="nav-cta">연락</a>
+      <a data-l="en" href="#contact" class="nav-cta">Contact</a>
+      <span class="lang" role="group" aria-label="Language"><a href="?lang=ko" data-lang-set="ko" lang="ko" hreflang="ko" title="한국어">KO</a><a href="?lang=en" data-lang-set="en" lang="en" hreflang="en" title="English">EN</a></span>
     </nav>
   </div>
 </header>
@@ -953,70 +989,82 @@ html.still *{animation:none!important;transition:none!important}
       <div class="hero-grid">
         <div class="hero-copy" id="heroCopy">
           <p class="kicker"><b>●</b> Full-stack developer / Busan</p>
-          <h1><span class="l">모든 일은 <em>패턴</em>이 있고,</span> <span class="l">패턴이 있으면 <em>시스템화</em>할 수 있습니다.</span></h1>
-          <p class="en">Every task has a pattern. A pattern can become a system.</p>
-          <p class="lede">아무리 복잡한 일도 되풀이되는 모양이 늘 존재했습니다. 패턴을 찾으면 규칙으로 적고, 규칙이 되면 시스템에 맡깁니다.</p>
-          <p class="who"><strong>이종환</strong>, 풀스택 개발자. 대학 행정·학사 시스템을 6년 9개월 만들었고 부산에 삽니다.</p>
-          <p class="hint">마우스를 올리면 입자가 흩어집니다 · 아래로 스크롤하면 흩어진 입자에서 패턴이 나타나 시스템이 됩니다</p>
+          <h1><span data-l="ko" class="l">모든 일은 <em>패턴</em>이 있고,</span><span data-l="en" class="l">Everything has a <em>pattern</em>,</span> <span data-l="ko" class="l">패턴이 있으면 <em>시스템화</em>할 수 있습니다.</span><span data-l="en" class="l">and what has a pattern can be made into a <em>system</em>.</span></h1>
+          <p data-l="ko" class="en">Every task has a pattern. A pattern can become a system.</p>
+          <p data-l="ko" class="lede">아무리 복잡한 일도 되풀이되는 모양이 늘 존재했습니다. 패턴을 찾으면 규칙으로 적고, 규칙이 되면 시스템에 맡깁니다.</p>
+          <p data-l="en" class="lede">However complex the work, there was always a shape that kept repeating. When I find the pattern, I write it down as rules. Once it is rules, I hand it to a system.</p>
+          <p data-l="ko" class="who"><strong>이종환</strong>, 풀스택 개발자. 대학 행정·학사 시스템을 6년 9개월 만들었고 부산에 삽니다.</p>
+          <p data-l="en" class="who"><strong>Jonghwan Lee</strong>, full-stack developer. I spent 6 years and 9 months building university administration and academic systems, and I live in Busan, South Korea.</p>
+          <p data-l="ko" class="hint">마우스를 올리면 입자가 흩어집니다 · 아래로 스크롤하면 흩어진 입자에서 패턴이 나타나 시스템이 됩니다</p>
+          <p data-l="en" class="hint">Move the pointer to scatter the particles · Scroll down: a pattern emerges from the scattered particles and becomes a system</p>
         </div>
-        <img class="portrait-static" src="./assets/img/profile-id.jpg" alt="이종환 증명사진" width="1046" height="1424">
+        <img class="portrait-static" src="./assets/img/profile-id.jpg" alt="이종환 증명사진" width="1046" height="1424" data-la data-en-alt="Portrait of Jonghwan Lee">
         <div class="pile-wrap">
-          <ul class="pile" aria-label="반복되던 일과 만든 시스템"></ul>
+          <ul class="pile" aria-label="반복되던 일과 만든 시스템" data-la data-en-aria-label="What kept repeating, and the systems built"></ul>
         </div>
       </div>
     </div>
     <div class="cue" aria-hidden="true">SCROLL</div>
     <div class="hero-outro" id="heroOutro" aria-hidden="true">
-      <p>흩어진 일에서 패턴을 찾아,<br>시스템으로 만들었습니다.</p>
+      <p data-l="ko">흩어진 일에서 패턴을 찾아,<br>시스템으로 만들었습니다.</p>
+      <p data-l="en">Finding the pattern in scattered work,<br>and turning it into a system.</p>
       <small>▼ CAREER</small>
     </div>
   </div>
 </section>
 
 <!-- ===== CAREER ===== -->
-<section class="chapter career" id="career" aria-label="경력">
+<section class="chapter career" id="career" aria-label="경력" data-la data-en-aria-label="Career">
   <div class="wrap">
     <div class="ch-head" data-r>
-      <h2><small>CAREER / 2020.03 ~ 재직 중</small>대학 시스템<br>6년 9개월</h2>
-      <p>부산의 대학 정보시스템 전문 기업에서 2020년 인턴으로 시작해 지금은 플랫폼사업팀 책임입니다. 대학 행정·학사 시스템을 설계부터 운영까지 맡았고, 2022년부터는 팀을 이끌며 설계와 PM까지 해 왔습니다.</p>
+      <h2 data-l="ko"><small>CAREER / 2020.03 ~ 재직 중</small>대학 시스템<br>6년 9개월</h2>
+      <h2 data-l="en"><small>CAREER / 2020.03 – PRESENT</small>University systems,<br>since 2020</h2>
+      <p data-l="ko">부산의 대학 정보시스템 전문 기업에서 2020년 인턴으로 시작해 지금은 플랫폼사업팀 책임입니다. 대학 행정·학사 시스템을 설계부터 운영까지 맡았고, 2022년부터는 팀을 이끌며 설계와 PM까지 해 왔습니다.</p>
+      <p data-l="en">I joined a Busan company that builds information systems for universities as an intern in 2020, and I am now a Senior Engineer on its platform business team. I have owned university administration and academic systems from design to operation, and since 2022 I have led the team, the design and project management.</p>
     </div>
     <ul class="cr-stats" data-r>
-      <li><b>10<em>여 곳</em></b><span>시스템을 만들고 고친 대학</span></li>
-      <li><b>1,188<em>건</em></b><span>버전관리 본인 체크인<small>2021.09 ~ 2026.12</small></span></li>
-      <li><b>2.5~7<em>배</em></b><span>느린 화면의 응답 단축<small>교체 전후 실측</small></span></li>
-      <li><b>2<em>개</em></b><span>AI로 새 구조로 옮긴 기존 시스템<small>2026</small></span></li>
+      <li><b data-l="ko">10<em>여 곳</em></b><b data-l="en">10<em>+</em></b><span data-l="ko">시스템을 만들고 고친 대학</span><span data-l="en">Universities whose systems I built and fixed</span></li>
+      <li><b data-l="ko">1,188<em>건</em></b><b data-l="en">1,188</b><span data-l="ko">버전관리 본인 체크인<small>2021.09 ~ 2026.12</small></span><span data-l="en">Version-control check-ins of my own<small>2021.09 – 2026.12</small></span></li>
+      <li><b data-l="ko">2.5~7<em>배</em></b><b data-l="en">2.5–7<em>×</em></b><span data-l="ko">느린 화면의 응답 단축<small>교체 전후 실측</small></span><span data-l="en">Faster response on slow screens<small>Measured before and after</small></span></li>
+      <li><b data-l="ko">2<em>개</em></b><b data-l="en">2</b><span data-l="ko">AI로 새 구조로 옮긴 기존 시스템<small>2026</small></span><span data-l="en">Legacy systems moved to a new stack with AI<small>2026</small></span></li>
     </ul>
     <div class="cr-cols">
       <div class="cr-path" data-r>
-        <h3>직급과 역할</h3>
+        <h3 data-l="ko">직급과 역할</h3>
+        <h3 data-l="en">TITLES AND ROLES</h3>
         <ol>
-          <li><time>2020.03</time><span>인턴 입사, 5월 사원</span></li>
-          <li><time>2020.10</time><span>고객사 파견, 신입 2명 사수</span></li>
-          <li class="up"><time>2021.03</time><span>대리 승진 (입사 1년)</span></li>
-          <li><time>2022.05</time><span>팀원 3명 업무 배정, 프로젝트 리드(PL)</span></li>
-          <li><time>2023.09</time><span>상담 시스템 설계 주도</span></li>
-          <li class="up"><time>2024.03</time><span>과장 승진, 대학 통합 시스템 구축 PL</span></li>
-          <li class="up"><time>2026.03</time><span>책임 (직제 개편), 플랫폼사업팀</span></li>
-          <li><time>2026.10</time><span>사내 팀장·임원 대상 AI 교육, 신규 사업 PM 대행</span></li>
+          <li><time>2020.03</time><span data-l="ko">인턴 입사, 5월 사원</span><span data-l="en">Joined as intern; full-time staff from May</span></li>
+          <li><time>2020.10</time><span data-l="ko">고객사 파견, 신입 2명 사수</span><span data-l="en">Placed on a client site; mentored two new hires</span></li>
+          <li class="up"><time>2021.03</time><span data-l="ko">대리 승진 (입사 1년)</span><span data-l="en">Promoted to Assistant Manager (after 1 year)</span></li>
+          <li><time>2022.05</time><span data-l="ko">팀원 3명 업무 배정, 프로젝트 리드(PL)</span><span data-l="en">Assigning work to three teammates; project lead</span></li>
+          <li><time>2023.09</time><span data-l="ko">상담 시스템 설계 주도</span><span data-l="en">Led the design of a counseling system</span></li>
+          <li class="up"><time>2024.03</time><span data-l="ko">과장 승진, 대학 통합 시스템 구축 PL</span><span data-l="en">Promoted to Manager; led a university system build</span></li>
+          <li class="up"><time>2026.03</time><span data-l="ko">책임 (직제 개편), 플랫폼사업팀</span><span data-l="en">Senior Engineer (title restructuring), platform business team</span></li>
+          <li><time>2026.10</time><span data-l="ko">사내 팀장·임원 대상 AI 교육, 신규 사업 PM 대행</span><span data-l="en">Internal AI training for team leads and executives; acting PM for a new business</span></li>
         </ol>
       </div>
       <div class="cr-work" data-r>
-        <h3>주요 업무</h3>
+        <h3 data-l="ko">주요 업무</h3>
+        <h3 data-l="en">KEY WORK</h3>
         <ul>
-          <li><time>2020.11 ~ 2026</time><div><b>대학 성과·학생역량 관리 시스템 운영과 고도화</b><em>개발 → PL</em><p>전자결재, 상담, 로드맵, 마일리지 장학을 만들었습니다. 보안 진단에서 나온 웹쉘 업로드·경로 조작·SQL Injection을 막고 콘텐츠 보안 정책(CSP)으로 전환했으며, 데이터 접근 계층을 바꿔 화면 응답을 2.5~7배 줄였습니다.</p></div></li>
-          <li><time>2024.03 ~ 2026</time><div><b>대학 통합인재양성 시스템 구축</b><em>PL · 개발</em><p>비교과, 마일리지, 상담, 역량진단을 한 시스템으로 묶었습니다. 소스 1.9만 개를 정리하고 공통 컨트롤, 데이터 이관, 역량장학금 모듈을 맡았습니다.</p></div></li>
-          <li><time>2025.11 ~ 2026.01</time><div><b>강의 영상 다국어 자막 자동 생성</b><em>PL · 개발</em><p>음성 인식과 번역으로 한국어·영어·베트남어 자막을 만드는 엔진을 만들어 학습관리시스템의 강의 등록 화면에 붙였습니다.</p></div></li>
-          <li><time>2026</time><div><b>의과대학 수업 지원 시스템</b><em>개발 책임</em><p>QR 출석, 성적, 강의계획, 시간표를 다룹니다. 화면 32개, API 124개, 저장 프로시저 126개를 계층으로 나눠 설계했습니다.</p></div></li>
-          <li><time>2026.02 ~</time><div><b>AI로 레거시 시스템 이관</b><em>파이프라인 설계 · 리드</em><p>LangGraph 오케스트레이터와 생성·검증 에이전트로 오래된 WebForms 시스템 2개를 .NET + React 구조로 옮겼습니다. 사내 보고 기준 수작업보다 5~10배 빨랐습니다.</p></div></li>
+          <li><time>2020.11 ~ 2026</time><div><b data-l="ko">대학 성과·학생역량 관리 시스템 운영과 고도화</b><b data-l="en">Running and extending a university performance and student-competency system</b><em data-l="ko">개발 → PL</em><em data-l="en">Developer → project lead</em><p data-l="ko">전자결재, 상담, 로드맵, 마일리지 장학을 만들었습니다. 보안 진단에서 나온 웹쉘 업로드·경로 조작·SQL Injection을 막고 콘텐츠 보안 정책(CSP)으로 전환했으며, 데이터 접근 계층을 바꿔 화면 응답을 2.5~7배 줄였습니다.</p><p data-l="en">Built electronic approval, counseling, roadmaps and mileage scholarships. Fixed the web-shell upload, path traversal and SQL injection issues a security audit found, moved the site to a Content Security Policy, and replaced the data access layer to make screens respond 2.5–7× faster.</p></div></li>
+          <li><time>2024.03 ~ 2026</time><div><b data-l="ko">대학 통합인재양성 시스템 구축</b><b data-l="en">Building an integrated student-development system for a university</b><em data-l="ko">PL · 개발</em><em data-l="en">Project lead · developer</em><p data-l="ko">비교과, 마일리지, 상담, 역량진단을 한 시스템으로 묶었습니다. 소스 1.9만 개를 정리하고 공통 컨트롤, 데이터 이관, 역량장학금 모듈을 맡았습니다.</p><p data-l="en">Brought extracurriculars, mileage, counseling and competency assessment into one system. Cleaned up 19,000 source files and owned the shared controls, data migration and the competency-scholarship module.</p></div></li>
+          <li><time>2025.11 ~ 2026.01</time><div><b data-l="ko">강의 영상 다국어 자막 자동 생성</b><b data-l="en">Automatic multilingual subtitles for lecture videos</b><em data-l="ko">PL · 개발</em><em data-l="en">Project lead · developer</em><p data-l="ko">음성 인식과 번역으로 한국어·영어·베트남어 자막을 만드는 엔진을 만들어 학습관리시스템의 강의 등록 화면에 붙였습니다.</p><p data-l="en">Built an engine that uses speech recognition and translation to make Korean, English and Vietnamese subtitles, and added it to the lecture upload screen of the learning management system.</p></div></li>
+          <li><time>2026</time><div><b data-l="ko">의과대학 수업 지원 시스템</b><b data-l="en">Teaching support system for a medical school</b><em data-l="ko">개발 책임</em><em data-l="en">Development lead</em><p data-l="ko">QR 출석, 성적, 강의계획, 시간표를 다룹니다. 화면 32개, API 124개, 저장 프로시저 126개를 계층으로 나눠 설계했습니다.</p><p data-l="en">Covers QR attendance, grading, syllabi and timetables. Designed 32 screens, 124 APIs and 126 stored procedures in separate layers.</p></div></li>
+          <li><time>2026.02 ~</time><div><b data-l="ko">AI로 레거시 시스템 이관</b><b data-l="en">Migrating legacy systems with AI</b><em data-l="ko">파이프라인 설계 · 리드</em><em data-l="en">Pipeline design · lead</em><p data-l="ko">LangGraph 오케스트레이터와 생성·검증 에이전트로 오래된 WebForms 시스템 2개를 .NET + React 구조로 옮겼습니다. 사내 보고 기준 수작업보다 5~10배 빨랐습니다.</p><p data-l="en">Used a LangGraph orchestrator with generation and verification agents to move two old WebForms systems to .NET + React, 5–10× faster than manual work, per internal report.</p></div></li>
         </ul>
-        <p class="cr-note">회사에서 만든 ProjectHub는 <a href="#projecthub">아래 대표 사례</a>에서 자세히 보여 드립니다.</p>
+        <p data-l="ko" class="cr-note">회사에서 만든 ProjectHub는 <a href="#projecthub">아래 대표 사례</a>에서 자세히 보여 드립니다.</p>
+        <p data-l="en" class="cr-note">ProjectHub, built at the company, is shown in detail in <a href="#projecthub">the flagship cases below</a>.</p>
       </div>
     </div>
     <div class="cr-cta" data-r>
-      <p>경력은 여기까지입니다. 아래로는 직접 만든 프로젝트가 이어집니다.</p>
+      <p data-l="ko">경력은 여기까지입니다. 아래로는 직접 만든 프로젝트가 이어집니다.</p>
+      <p data-l="en">That is the career. The projects I built come next.</p>
       <div class="cr-cta-btns">
-        <a class="go" href="#contact">연락처 바로 보기 →</a>
-        <a href="#work">프로젝트 계속 보기 ↓</a>
+        <a data-l="ko" class="go" href="#contact">연락처 바로 보기 →</a>
+        <a data-l="en" class="go" href="#contact">Jump to contact →</a>
+        <a data-l="ko" href="#work">프로젝트 계속 보기 ↓</a>
+        <a data-l="en" href="#work">Keep reading: projects ↓</a>
       </div>
     </div>
   </div>
@@ -1026,7 +1074,8 @@ html.still *{animation:none!important;transition:none!important}
 <section class="chapter" id="work">
   <div class="wrap">
     <div class="ch-head" data-r>
-      <h2><small>WORK</small>되풀이되는 일이<br>시스템이 되기까지</h2>
+      <h2 data-l="ko"><small>WORK</small>되풀이되는 일이<br>시스템이 되기까지</h2>
+      <h2 data-l="en"><small>WORK</small>How repeated work<br>became systems</h2>
       <p></p>
     </div>
 
@@ -1041,93 +1090,123 @@ html.still *{animation:none!important;transition:none!important}
 
         <div class="ph-panel">
           <ol class="ph-rail" id="phRail" aria-hidden="true">
-            <li class="on">OPENING</li><li>01 녹음</li><li>02 허브봇</li><li>03 브리핑</li><li>04 업무일지</li><li>원칙</li>
+            <li class="on">OPENING</li><li data-l="ko">01 녹음</li><li data-l="en">01 RECORDING</li><li data-l="ko">02 허브봇</li><li data-l="en">02 HUBBOT</li><li data-l="ko">03 브리핑</li><li data-l="en">03 BRIEFING</li><li data-l="ko">04 업무일지</li><li data-l="en">04 WORK LOG</li><li data-l="ko">원칙</li><li data-l="en">RULES</li>
           </ol>
           <div class="ph-steps" id="phSteps">
 
             <div class="ph-step" data-beat="0">
-              <p class="sk">PROJECTHUB · 2025-09 ~ , 회사에서 운영 중</p>
-              <h3>일이 흘러가는 곳에<br>AI를 심다</h3>
-              <p class="lead">회의 · 일정 · 메일 · 업무일지 — 사내 업무 흐름을 자동화한 프로젝트 관리 플랫폼입니다. 메일과 메신저의 업무를 한곳에 모으고, 회의 녹음에서 결정과 할 일을 뽑아 줍니다. 혼자 기획하고 만들어 운영합니다.</p>
-              <blockquote class="gripe-q"><i>반복되던 일</i>할 일이 메일과 메신저에 묻힌다<small>회의가 끝나면 회의록은 또 누가 쓰나</small></blockquote>
-              <p class="fact">커밋 1,224개, 2025-09-09 ~ 2026-12-07. 회사 도구라 저장소는 비공개이고, 화면은 시연 영상으로만 보여 드립니다.</p>
-              <p class="scroll-hint" aria-hidden="true">스크롤 ↓ 장면이 이어집니다</p>
-              <figure class="ph-static" data-ex="4.0:5" data-poster="p-ex-0.jpg" data-seg="0.3,5"></figure>
+              <p data-l="ko" class="sk">PROJECTHUB · 2025-09 ~ , 회사에서 운영 중</p>
+              <p data-l="en" class="sk">PROJECTHUB · 2025-09 to now, in use at work</p>
+              <h3 data-l="ko">일이 흘러가는 곳에<br>AI를 심다</h3>
+              <h3 data-l="en">AI built into<br>where work flows</h3>
+              <p data-l="ko" class="lead">회의 · 일정 · 메일 · 업무일지 — 사내 업무 흐름을 자동화한 프로젝트 관리 플랫폼입니다. 메일과 메신저의 업무를 한곳에 모으고, 회의 녹음에서 결정과 할 일을 뽑아 줍니다. 혼자 기획하고 만들어 운영합니다.</p>
+              <p data-l="en" class="lead">Meetings · scheduling · mail · work logs — a project platform that automates the company workflow. It gathers tasks from mail and chat in one place and pulls decisions and action items out of meeting recordings. I planned it, built it and run it on my own.</p>
+              <blockquote data-l="ko" class="gripe-q"><i>반복되던 일</i>할 일이 메일과 메신저에 묻힌다<small>회의가 끝나면 회의록은 또 누가 쓰나</small></blockquote>
+              <blockquote data-l="en" class="gripe-q"><i>What kept repeating</i>Tasks get buried in mail and chat<small>And someone still has to write the meeting minutes</small></blockquote>
+              <p data-l="ko" class="fact">커밋 1,224개, 2025-09-09 ~ 2026-12-07. 회사 도구라 저장소는 비공개이고, 화면은 시연 영상으로만 보여 드립니다.</p>
+              <p data-l="en" class="fact">1,224 commits, 2025-09-09 to 2026-12-07. A company tool, so the repository is private; the screens appear only in demo videos.</p>
+              <p data-l="ko" class="scroll-hint" aria-hidden="true">스크롤 ↓ 장면이 이어집니다</p>
+              <p data-l="en" class="scroll-hint" aria-hidden="true">Scroll ↓ to continue</p>
+              <figure class="ph-static" data-ex="4.0:5" data-poster="p-ex-0.jpg" data-seg="0.3,5" data-la data-en-data-poster="p-ex-0.en.jpg"></figure>
             </div>
 
             <div class="ph-step" data-beat="1">
-              <p class="sk">01 · 회의 녹음 파이프라인</p>
-              <h3>녹음 한 번이 회의록과 할 일이 됩니다</h3>
-              <p class="lead">올린 녹음을 압축하고, 글로 옮기고, 화자를 추정합니다. 화자를 사람이 확정한 뒤에야 요약과 할 일 제안이 만들어집니다.</p>
-              <ol class="flow" aria-label="회의 녹음에서 회의록까지">
-                <li data-kind="in"><b>입력 · 녹음</b><span>예: 회의 녹음 42분 10초</span></li>
-                <li data-kind="code"><b>코드 · 압축</b><span>ffmpeg · mono 16k</span></li>
-                <li data-kind="ai"><b>AI · 전사</b><span>화자 분리 · 자료 용어 힌트</span></li>
-                <li data-kind="human"><b>사람 · 화자 확정</b><span>AI가 추정한 화자를 사람이 확정</span></li>
-                <li data-kind="ai"><b>AI · 요약·제안</b><span>20분 구간 추출 → 통합</span></li>
-                <li data-kind="human"><b>사람 · 검토하고 반영</b><span>결정·의견·할 일을 적용하거나 버림</span></li>
+              <p data-l="ko" class="sk">01 · 회의 녹음 파이프라인</p>
+              <p data-l="en" class="sk">01 · MEETING RECORDING PIPELINE</p>
+              <h3 data-l="ko">녹음 한 번이 회의록과 할 일이 됩니다</h3>
+              <h3 data-l="en">One recording becomes minutes and action items</h3>
+              <p data-l="ko" class="lead">올린 녹음을 압축하고, 글로 옮기고, 화자를 추정합니다. 화자를 사람이 확정한 뒤에야 요약과 할 일 제안이 만들어집니다.</p>
+              <p data-l="en" class="lead">An uploaded recording is compressed and transcribed, and the speakers are guessed. Only after a person confirms the speakers are the summary and suggested tasks made.</p>
+              <ol class="flow" aria-label="회의 녹음에서 회의록까지" data-la data-en-aria-label="From meeting recording to minutes">
+                <li data-kind="in"><b data-l="ko">입력 · 녹음</b><b data-l="en">Input · Recording</b><span data-l="ko">예: 회의 녹음 42분 10초</span><span data-l="en">e.g. meeting audio, 42 min 10 s</span></li>
+                <li data-kind="code"><b data-l="ko">코드 · 압축</b><b data-l="en">Code · Compress</b><span>ffmpeg · mono 16k</span></li>
+                <li data-kind="ai"><b data-l="ko">AI · 전사</b><b data-l="en">AI · Transcribe</b><span data-l="ko">화자 분리 · 자료 용어 힌트</span><span data-l="en">diarization · glossary hints</span></li>
+                <li data-kind="human"><b data-l="ko">사람 · 화자 확정</b><b data-l="en">Person · Confirm speakers</b><span data-l="ko">AI가 추정한 화자를 사람이 확정</span><span data-l="en">A person confirms the speakers the AI guessed</span></li>
+                <li data-kind="ai"><b data-l="ko">AI · 요약·제안</b><b data-l="en">AI · Summarize, propose</b><span data-l="ko">20분 구간 추출 → 통합</span><span data-l="en">20-min windows → merge</span></li>
+                <li data-kind="human"><b data-l="ko">사람 · 검토하고 반영</b><b data-l="en">Person · Review and apply</b><span data-l="ko">결정·의견·할 일을 적용하거나 버림</span><span data-l="en">Apply or discard decisions, opinions and tasks</span></li>
               </ol>
-              <div class="hitl" aria-label="AI는 제안하고 사람이 적용합니다">
-                <span class="n ai"><b>AI가 제안</b><small>결정 · 의견 · 할 일 + 인용</small></span>
+              <div class="hitl" aria-label="AI는 제안하고 사람이 적용합니다" data-la data-en-aria-label="AI suggests, a person applies">
+                <span class="n ai"><b data-l="ko">AI가 제안</b><b data-l="en">AI suggests</b><small data-l="ko">결정 · 의견 · 할 일 + 인용</small><small data-l="en">decisions · opinions · tasks + quotes</small></span>
                 <span class="gate" aria-hidden="true"><i></i></span>
-                <span class="n human"><b>사람이 적용</b><small>적용 / 버리기</small></span>
+                <span class="n human"><b data-l="ko">사람이 적용</b><b data-l="en">A person applies</b><small data-l="ko">적용 / 버리기</small><small data-l="en">apply / discard</small></span>
               </div>
-              <p class="note">AI는 근거를 줄 번호로만 답하고, 시각·화자·인용은 코드가 전사본에서 꺼냅니다. 사람이 쓴 회의록과 비교해 AI 초안이 얼마나 찾아내는지 재는 평가 스크립트도 있습니다.</p>
-              <figure class="ph-static" data-poster="p-ex-1.jpg" data-seg="6.4,20.6" data-dposter="p-demo-1.jpg" data-dseg="47.5,60.3"></figure>
+              <p data-l="ko" class="note">AI는 근거를 줄 번호로만 답하고, 시각·화자·인용은 코드가 전사본에서 꺼냅니다. 사람이 쓴 회의록과 비교해 AI 초안이 얼마나 찾아내는지 재는 평가 스크립트도 있습니다.</p>
+              <p data-l="en" class="note">The model cites evidence only by line number — timestamps, speakers and quotes are pulled from the transcript by code. An evaluation script measures how much of a human-written set of minutes the AI draft finds.</p>
+              <figure class="ph-static" data-poster="p-ex-1.jpg" data-seg="6.4,20.6" data-dposter="p-demo-1.jpg" data-dseg="47.5,60.3" data-la data-en-data-poster="p-ex-1.en.jpg" data-en-data-dposter="p-demo-1.en.jpg" data-en-data-dseg="47.4,64.0"></figure>
             </div>
 
             <div class="ph-step" data-beat="2">
-              <p class="sk">02 · 허브봇</p>
-              <h3>말 한마디로 회의실 예약까지</h3>
-              <p class="lead">어느 화면에서나 열리는 챗봇에 말로 요청하면 빠진 것만 되묻습니다. 참석자는 버튼으로 고르고, 다 정해지면 바로 예약하며 되돌리기 버튼이 함께 뜹니다.</p>
+              <p data-l="ko" class="sk">02 · 허브봇</p>
+              <p data-l="en" class="sk">02 · HUBBOT</p>
+              <h3 data-l="ko">말 한마디로 회의실 예약까지</h3>
+              <h3 data-l="en">From one sentence to a booked room</h3>
+              <p data-l="ko" class="lead">어느 화면에서나 열리는 챗봇에 말로 요청하면 빠진 것만 되묻습니다. 참석자는 버튼으로 고르고, 다 정해지면 바로 예약하며 되돌리기 버튼이 함께 뜹니다.</p>
+              <p data-l="en" class="lead">HubBot opens on any screen. Ask in plain words and it asks only for what is missing. Attendees are picked with buttons, and once everything is set it books right away, with an undo button.</p>
               <ul class="points">
-                <li>모자란 칸만 묻고, 겹치면 다른 방·다음 빈 시간을 제안</li>
-                <li>이미 있는 일정은 변경 전·후를 보여 주고 사람이 눌러야 바뀜</li>
-                <li>같은 요청이 겹쳐도 한 번만 기록되도록 대화별 잠금 적용</li>
+                <li data-l="ko">모자란 칸만 묻고, 겹치면 다른 방·다음 빈 시간을 제안</li>
+                <li data-l="en">It asks only for what is missing and offers another room or the next free slot on conflict</li>
+                <li data-l="ko">이미 있는 일정은 변경 전·후를 보여 주고 사람이 눌러야 바뀜</li>
+                <li data-l="en">Existing bookings change only after it shows before / after and a person confirms</li>
+                <li data-l="ko">같은 요청이 겹쳐도 한 번만 기록되도록 대화별 잠금 적용</li>
+                <li data-l="en">Each conversation is locked, so a repeated request is recorded once</li>
               </ul>
-              <figure class="ph-static" data-poster="p-ex-2.jpg" data-seg="21.8,34.8" data-dposter="p-demo-2.jpg" data-dseg="12,47.3"></figure>
+              <figure class="ph-static" data-poster="p-ex-2.jpg" data-seg="21.8,34.8" data-dposter="p-demo-2.jpg" data-dseg="12,47.3" data-la data-en-data-poster="p-ex-2.en.jpg" data-en-data-dposter="p-demo-2.en.jpg" data-en-data-dseg="12.5,47.2"></figure>
             </div>
 
             <div class="ph-step" data-beat="3">
-              <p class="sk">03 · 하루 브리핑</p>
-              <h3>사실은 규칙이,<br>글은 AI가</h3>
-              <p class="lead">작업, 메일·Teams, 사내 일정, 회의 액션, 업무일지에서 규칙이 신호를 모으고 AI는 그 근거로만 문장을 씁니다. 문장마다 근거 칩이 붙습니다.</p>
+              <p data-l="ko" class="sk">03 · 하루 브리핑</p>
+              <p data-l="en" class="sk">03 · DAILY BRIEFING</p>
+              <h3 data-l="ko">사실은 규칙이,<br>글은 AI가</h3>
+              <h3 data-l="en">Rules gather the facts,<br>AI writes the words</h3>
+              <p data-l="ko" class="lead">작업, 메일·Teams, 사내 일정, 회의 액션, 업무일지에서 규칙이 신호를 모으고 AI는 그 근거로만 문장을 씁니다. 문장마다 근거 칩이 붙습니다.</p>
+              <p data-l="en" class="lead">Rules gather signals from tasks, mail and Teams, the company calendar, meeting actions and work logs, and the AI writes sentences from that evidence only. Each sentence carries evidence chips.</p>
               <ul class="points">
-                <li>고객 메일이 사흘째 대기 중이면 클릭 한 번으로 답장 초안. 초안은 보내지도 저장되지도 않고, 모르는 값은 빈칸으로 남김</li>
-                <li>메일·메신저 분류는 AI가 아니라 규칙으로 처리. AI는 사람이 누를 때만</li>
-                <li>원천을 못 읽으면 "0건"이 아니라 "못 읽음"으로 말함</li>
+                <li data-l="ko">고객 메일이 사흘째 대기 중이면 클릭 한 번으로 답장 초안. 초안은 보내지도 저장되지도 않고, 모르는 값은 빈칸으로 남김</li>
+                <li data-l="en">A customer email waiting three days gets a reply draft in one click. The draft is never sent or stored, and unknown values stay as placeholders</li>
+                <li data-l="ko">메일·메신저 분류는 AI가 아니라 규칙으로 처리. AI는 사람이 누를 때만</li>
+                <li data-l="en">Mail and chat are sorted by rules, not AI. AI runs only when a person asks for it</li>
+                <li data-l="ko">원천을 못 읽으면 "0건"이 아니라 "못 읽음"으로 말함</li>
+                <li data-l="en">If a source can't be read, it says "unreadable", never "0 items"</li>
               </ul>
-              <figure class="ph-static" data-poster="p-ex-3.jpg" data-seg="36,47.8" data-dposter="p-demo-3.jpg" data-dseg="0.3,11.8"></figure>
+              <figure class="ph-static" data-poster="p-ex-3.jpg" data-seg="36,47.8" data-dposter="p-demo-3.jpg" data-dseg="0.3,11.8" data-la data-en-data-poster="p-ex-3.en.jpg" data-en-data-dposter="p-demo-3.en.jpg" data-en-data-dseg="0.3,12.3"></figure>
             </div>
 
             <div class="ph-step" data-beat="4">
-              <p class="sk">04 · 업무일지 MCP</p>
-              <h3>커밋 기록이<br>업무일지가 됩니다</h3>
-              <p class="lead">명령 하나로 이번 주 커밋, 연결된 계약, 일정을 모아 업무일지 초안을 만듭니다. 미리보기를 승인하기 전에는 쓰지 않습니다.</p>
+              <p data-l="ko" class="sk">04 · 업무일지 MCP</p>
+              <p data-l="en" class="sk">04 · WORK LOG MCP</p>
+              <h3 data-l="ko">커밋 기록이<br>업무일지가 됩니다</h3>
+              <h3 data-l="en">Commit history becomes<br>the work log</h3>
+              <p data-l="ko" class="lead">명령 하나로 이번 주 커밋, 연결된 계약, 일정을 모아 업무일지 초안을 만듭니다. 미리보기를 승인하기 전에는 쓰지 않습니다.</p>
+              <p data-l="en" class="lead">One command gathers this week's commits, linked contracts and meetings into a work log draft. Nothing is written before the preview is approved.</p>
               <ul class="points">
-                <li>중복 방지 세 겹 — 같은 본문 건너뜀 · 미리보기 토큰 대조 · 쓰기 직전 재조회</li>
-                <li>처리 여부를 모르면 재시도하지 않고 잠금</li>
+                <li data-l="ko">중복 방지 세 겹 — 같은 본문 건너뜀 · 미리보기 토큰 대조 · 쓰기 직전 재조회</li>
+                <li data-l="en">Three layers against duplicates — skip identical text · match the preview token · re-read just before writing</li>
+                <li data-l="ko">처리 여부를 모르면 재시도하지 않고 잠금</li>
+                <li data-l="en">If the outcome is unknown, it locks instead of retrying</li>
               </ul>
-              <figure class="ph-static" data-poster="p-ex-4.jpg" data-seg="48.6,59.6"></figure>
+              <figure class="ph-static" data-poster="p-ex-4.jpg" data-seg="48.6,59.6" data-la data-en-data-poster="p-ex-4.en.jpg"></figure>
             </div>
 
             <div class="ph-step" data-beat="5">
-              <p class="sk">설계 원칙</p>
-              <h3>AI를 믿을 수 있게 만드는 장치</h3>
-              <div class="hitl" aria-label="AI는 제안하고 사람이 적용합니다">
-                <span class="n ai"><b>AI는 제안만</b><small>근거와 함께</small></span>
+              <p data-l="ko" class="sk">설계 원칙</p>
+              <p data-l="en" class="sk">DESIGN PRINCIPLES</p>
+              <h3 data-l="ko">AI를 믿을 수 있게 만드는 장치</h3>
+              <h3 data-l="en">What makes the AI trustworthy</h3>
+              <div class="hitl" aria-label="AI는 제안하고 사람이 적용합니다" data-la data-en-aria-label="AI suggests, a person applies">
+                <span class="n ai"><b data-l="ko">AI는 제안만</b><b data-l="en">AI only suggests</b><small data-l="ko">근거와 함께</small><small data-l="en">with evidence</small></span>
                 <span class="gate" aria-hidden="true"><i></i></span>
-                <span class="n human"><b>사람이 적용</b><small>미리보기 → 승인</small></span>
+                <span class="n human"><b data-l="ko">사람이 적용</b><b data-l="en">A person applies</b><small data-l="ko">미리보기 → 승인</small><small data-l="en">preview → approve</small></span>
               </div>
               <ul class="cards five">
-                <li><b>근거 없이는 말하지 않는다</b><span>모델은 줄 번호·사실 id만 답하고, 인용·시각·숫자는 코드가 원문에서 꺼내 검증합니다.</span></li>
-                <li><b>쓰기 전에 사람이 본다</b><span>미리보기 → 토큰 → 승인. 남의 일정, 되돌릴 수 없는 변경은 반드시 확인을 거칩니다.</span></li>
-                <li><b>못 읽음 ≠ 없음</b><span>원천 장애를 "0건"으로 접지 않습니다. 실패는 실패로 말하고, 모르면 잠급니다.</span></li>
-                <li><b>하나의 LLM 창구</b><span>공용 클라이언트 · 기능별 사용량 제한 · 가짜 모드로 비용 없이 전 구간 QA.</span></li>
-                <li><b>사람이 정한 것은 고정</b><span>사람이 고친 상태·분류는 규칙과 AI가 덮지 않습니다. AI는 제안만 합니다.</span></li>
+                <li><b data-l="ko">근거 없이는 말하지 않는다</b><b data-l="en">No claim without evidence</b><span data-l="ko">모델은 줄 번호·사실 id만 답하고, 인용·시각·숫자는 코드가 원문에서 꺼내 검증합니다.</span><span data-l="en">The model returns only line numbers and fact ids; code pulls quotes, times and numbers from the source and validates them.</span></li>
+                <li><b data-l="ko">쓰기 전에 사람이 본다</b><b data-l="en">A person sees it before it is written</b><span data-l="ko">미리보기 → 토큰 → 승인. 남의 일정, 되돌릴 수 없는 변경은 반드시 확인을 거칩니다.</span><span data-l="en">Preview → token → approve. Other people's bookings and irreversible changes always need confirmation.</span></li>
+                <li><b data-l="ko">못 읽음 ≠ 없음</b><b data-l="en">Unreadable ≠ empty</b><span data-l="ko">원천 장애를 "0건"으로 접지 않습니다. 실패는 실패로 말하고, 모르면 잠급니다.</span><span data-l="en">A source outage is never folded into "0 items". Failures are reported as failures; unknowns are locked.</span></li>
+                <li><b data-l="ko">하나의 LLM 창구</b><b data-l="en">One LLM gateway</b><span data-l="ko">공용 클라이언트 · 기능별 사용량 제한 · 가짜 모드로 비용 없이 전 구간 QA.</span><span data-l="en">Shared client · per-feature rate limits · fake mode for end-to-end QA at zero cost.</span></li>
+                <li><b data-l="ko">사람이 정한 것은 고정</b><b data-l="en">Human decisions stick</b><span data-l="ko">사람이 고친 상태·분류는 규칙과 AI가 덮지 않습니다. AI는 제안만 합니다.</span><span data-l="en">Rules and AI never overwrite a status or category a person set. The AI only suggests.</span></li>
               </ul>
-              <p class="fact">기술: Next.js 15, React 19, Prisma, PostgreSQL, Azure OpenAI, Azure Speech, LangGraph.js, MCP, Microsoft Graph</p>
-              <figure class="ph-static" data-poster="p-ex-5.jpg" data-seg="60.2,69.8"></figure>
+              <p data-l="ko" class="fact">기술: Next.js 15, React 19, Prisma, PostgreSQL, Azure OpenAI, Azure Speech, LangGraph.js, MCP, Microsoft Graph</p>
+              <p data-l="en" class="fact">Stack: Next.js 15, React 19, Prisma, PostgreSQL, Azure OpenAI, Azure Speech, LangGraph.js, MCP, Microsoft Graph</p>
+              <figure class="ph-static" data-poster="p-ex-5.jpg" data-seg="60.2,69.8" data-la data-en-data-poster="p-ex-5.en.jpg"></figure>
             </div>
 
           </div>
@@ -1136,19 +1215,23 @@ html.still *{animation:none!important;transition:none!important}
         <div class="phx-screens" id="phScreens" data-demo="0">
           <div class="phx-rig" id="phRig">
             <div class="scr scr-main" id="scrMain">
-              <div class="scr-bar"><i></i><i></i><i></i><span>해설 영상 · PROJECTHUB</span><em id="phTime">00:00</em></div>
-              <video id="vEx" muted playsinline preload="none" disablepictureinpicture poster="./assets/projecthub/p-ex-0.jpg" aria-label="ProjectHub 해설 영상"></video>
+              <div class="scr-bar"><i></i><i></i><i></i><span data-l="ko">해설 영상 · PROJECTHUB</span><span data-l="en">EXPLAINER · PROJECTHUB</span><em id="phTime">00:00</em></div>
+              <video data-l="ko" id="vEx" muted playsinline preload="none" disablepictureinpicture poster="./assets/projecthub/p-ex-0.jpg" aria-label="ProjectHub 해설 영상"></video>
+              <video data-l="en" id="vEx" muted playsinline preload="none" disablepictureinpicture poster="./assets/projecthub/p-ex-0.en.jpg" aria-label="ProjectHub explainer film"></video>
               <div class="scr-glow"></div>
             </div>
             <div class="scr scr-demo" id="scrDemo">
-              <div class="scr-bar"><i></i><i></i><i></i><span>실제 화면 · 시연</span></div>
-              <video id="vDemo" muted playsinline preload="none" disablepictureinpicture poster="./assets/projecthub/p-demo-3.jpg" aria-label="ProjectHub 앱 시연 화면"></video>
+              <div class="scr-bar"><i></i><i></i><i></i><span data-l="ko">실제 화면 · 시연</span><span data-l="en">Real screens · demo</span></div>
+              <video data-l="ko" id="vDemo" muted playsinline preload="none" disablepictureinpicture poster="./assets/projecthub/p-demo-3.jpg" aria-label="ProjectHub 앱 시연 화면"></video>
+              <video data-l="en" id="vDemo" muted playsinline preload="none" disablepictureinpicture poster="./assets/projecthub/p-demo-3.en.jpg" aria-label="ProjectHub app demo"></video>
             </div>
           </div>
-          <p class="cap" id="phCap" aria-live="off"><b>실제 화면</b><span id="phCapText"></span></p>
+          <p class="cap" id="phCap" aria-live="off"><b data-l="ko">실제 화면</b><b data-l="en">Real screens</b><span id="phCapText"></span></p>
           <div class="fullbtns">
-            <button type="button" data-full="ex">전체 영상 보기 · 해설 78초</button>
-            <button type="button" data-full="demo">시연 화면 전체 · 60초</button>
+            <button data-l="ko" type="button" data-full="ex">전체 영상 보기 · 해설 78초</button>
+            <button data-l="en" type="button" data-full="ex">Full explainer · 78 s</button>
+            <button data-l="ko" type="button" data-full="demo">시연 화면 전체 · 60초</button>
+            <button data-l="en" type="button" data-full="demo">Full demo · 64 s</button>
           </div>
         </div>
 
@@ -1156,8 +1239,9 @@ html.still *{animation:none!important;transition:none!important}
     </div>
   </div>
 </section>
-<dialog id="phDialog" aria-label="ProjectHub 전체 영상">
-  <button type="button" class="close" id="phClose" aria-label="닫기">닫기 ✕</button>
+<dialog id="phDialog" aria-label="ProjectHub 전체 영상" data-la data-en-aria-label="ProjectHub full video">
+  <button data-l="ko" type="button" class="close" id="phClose" aria-label="닫기">닫기 ✕</button>
+  <button data-l="en" type="button" class="close" id="phClose" aria-label="Close">Close ✕</button>
   <video id="vFull" controls playsinline preload="none"></video>
 </dialog>
 
@@ -1167,21 +1251,25 @@ html.still *{animation:none!important;transition:none!important}
     <article class="proj" id="centumbob">
       <header class="proj-head" data-r>
         <span class="idx" aria-hidden="true">02</span>
-        <div><p class="tag">자동화 · 2026-01 ~ 02</p><h3>센텀밥집</h3></div>
+        <div><p data-l="ko" class="tag">자동화 · 2026-01 ~ 02</p><p data-l="en" class="tag">Automation · 2026-01 to 02</p><h3 data-l="ko">센텀밥집</h3><h3 data-l="en">Centum Bob</h3></div>
       </header>
-      <blockquote class="gripe-q" data-r><i>반복되던 일</i>식당마다 식단표 올리는 곳이 다르다<small>블로그, 카카오톡 채널, 게시판을 월요일마다 하나씩</small></blockquote>
-      <p class="sum" data-r>센텀시티 식당 일곱 곳이 블로그와 카카오톡 채널에 올리는 주간 식단표를 n8n 워크플로우가 대신 확인합니다. 새 글이 올라오면 메뉴를 뽑아 한 사이트에 모으고 텔레그램으로 알립니다. 비교 사이트는 지금 점검 중입니다.</p>
-      <figure class="cbflow" id="cbflow" aria-label="센텀밥집 자동화 흐름: 식당 글에서 메뉴 게시와 텔레그램 알림까지">
+      <blockquote data-l="ko" class="gripe-q" data-r><i>반복되던 일</i>식당마다 식단표 올리는 곳이 다르다<small>블로그, 카카오톡 채널, 게시판을 월요일마다 하나씩</small></blockquote>
+      <blockquote data-l="en" class="gripe-q" data-r><i>What kept repeating</i>Every restaurant posts its menu somewhere else<small>Blogs, KakaoTalk channels and a notice board, every Monday</small></blockquote>
+      <p data-l="ko" class="sum" data-r>센텀시티 식당 일곱 곳이 블로그와 카카오톡 채널에 올리는 주간 식단표를 n8n 워크플로우가 대신 확인합니다. 새 글이 올라오면 메뉴를 뽑아 한 사이트에 모으고 텔레그램으로 알립니다. 비교 사이트는 지금 점검 중입니다.</p>
+      <p data-l="en" class="sum" data-r>Seven restaurants in Centum City, Busan post their weekly menus on blogs and KakaoTalk channels. An n8n workflow checks them for me. When a new post appears, it extracts the menu, gathers it on one site and sends a Telegram alert. The comparison site is under maintenance right now.</p>
+      <figure class="cbflow" id="cbflow" aria-label="센텀밥집 자동화 흐름: 식당 글에서 메뉴 게시와 텔레그램 알림까지" data-la data-en-aria-label="Centum Bob automation flow: from a restaurant's post to a published menu and a Telegram alert">
         <div class="cb-ctl" hidden>
-          <ol class="cb-tabs" aria-label="단계 이동">
-            <li><button type="button" data-go="0">1 출처</button></li>
-            <li><button type="button" data-go="1">2 워크플로우</button></li>
-            <li><button type="button" data-go="2">3 읽기</button></li>
-            <li><button type="button" data-go="3">4 결과</button></li>
+          <ol class="cb-tabs" aria-label="단계 이동" data-la data-en-aria-label="Go to stage">
+            <li><button data-l="ko" type="button" data-go="0">1 출처</button><button data-l="en" type="button" data-go="0">1 Sources</button></li>
+            <li><button data-l="ko" type="button" data-go="1">2 워크플로우</button><button data-l="en" type="button" data-go="1">2 Workflow</button></li>
+            <li><button data-l="ko" type="button" data-go="2">3 읽기</button><button data-l="en" type="button" data-go="2">3 Reading</button></li>
+            <li><button data-l="ko" type="button" data-go="3">4 결과</button><button data-l="en" type="button" data-go="3">4 Output</button></li>
           </ol>
           <div class="cb-btns">
-            <button type="button" id="cbPlay" aria-pressed="false">일시정지</button>
-            <button type="button" id="cbReplay">처음부터</button>
+            <button data-l="ko" type="button" id="cbPlay" aria-pressed="false">일시정지</button>
+            <button data-l="en" type="button" id="cbPlay" aria-pressed="false">Pause</button>
+            <button data-l="ko" type="button" id="cbReplay">처음부터</button>
+            <button data-l="en" type="button" id="cbReplay">From the start</button>
           </div>
           <div class="cb-prog" aria-hidden="true"><i></i></div>
         </div>
@@ -1189,43 +1277,56 @@ html.still *{animation:none!important;transition:none!important}
         <div class="cb-grid">
           <!-- 1. SOURCES -->
           <section class="cbs" data-cbstage="0" aria-labelledby="cbh1">
-            <header class="cbh"><span class="n">01</span><h4 id="cbh1">출처</h4><b class="kd" data-kind="in">입력</b></header>
-            <p class="cb-note">식당마다 글을 올리는 곳도, 시간도 다릅니다. 각자의 시간대에만 확인합니다.</p>
+            <header class="cbh"><span class="n">01</span><h4 data-l="ko" id="cbh1">출처</h4><h4 data-l="en" id="cbh1">Sources</h4><b data-l="ko" class="kd" data-kind="in">입력</b><b data-l="en" class="kd" data-kind="in">Input</b></header>
+            <p data-l="ko" class="cb-note">식당마다 글을 올리는 곳도, 시간도 다릅니다. 각자의 시간대에만 확인합니다.</p>
+            <p data-l="en" class="cb-note">Each restaurant posts in a different place at a different time. Each is checked only in its own time window.</p>
             <article class="cbsrc" data-at="0.2">
-              <h5>네이버 블로그</h5>
-              <ul class="cb-chips"><li>에이스하이테크21 <small>(다와푸드)</small></li><li>큐비E센텀 <small>(다와)</small></li></ul>
+              <h5 data-l="ko">네이버 블로그</h5>
+              <h5 data-l="en">Naver blog</h5>
+              <ul class="cb-chips"><li data-l="ko">에이스하이테크21 <small>(다와푸드)</small></li><li data-l="en">Ace Hightech 21 <small>(Dawa Food)</small></li><li data-l="ko">큐비E센텀 <small>(다와)</small></li><li data-l="en">Cubi E-Centum <small>(Dawa)</small></li></ul>
               <div class="strip" style="--tick:25%;--pn:62%" data-clock="0.2,1.6"><i class="head"></i><i class="mark" data-at="1.6"></i></div>
-              <div class="strip-l"><span>10시</span><span>12시</span></div>
-              <p class="cron">월 10~11시, 30분마다 <small>워크플로우 JSON의 cron <code>0 0/30 10-11 * * 1</code></small></p>
-              <span class="cb-new" data-at="1.6">새 글</span>
+              <div class="strip-l"><span data-l="ko">10시</span><span data-l="en">10:00</span><span data-l="ko">12시</span><span data-l="en">12:00</span></div>
+              <p data-l="ko" class="cron">월 10~11시, 30분마다 <small>워크플로우 JSON의 cron <code>0 0/30 10-11 * * 1</code></small></p>
+              <p data-l="en" class="cron">Mon 10–11 am, every 30 min <small>cron in the workflow JSON <code>0 0/30 10-11 * * 1</code></small></p>
+              <span data-l="ko" class="cb-new" data-at="1.6">새 글</span>
+              <span data-l="en" class="cb-new" data-at="1.6">New post</span>
             </article>
             <article class="cbsrc" data-at="0.6">
-              <h5>카카오톡 채널</h5>
-              <ul class="cb-chips"><li>파티박스 <small>(동서대)</small></li><li>삼촌밥차 <small>(스카이비즈)</small></li></ul>
+              <h5 data-l="ko">카카오톡 채널</h5>
+              <h5 data-l="en">KakaoTalk channel</h5>
+              <ul class="cb-chips"><li data-l="ko">파티박스 <small>(동서대)</small></li><li data-l="en">Party Box <small>(Dongseo Univ.)</small></li><li data-l="ko">삼촌밥차 <small>(스카이비즈)</small></li><li data-l="en">Samchon Bapcha <small>(Sky Biz)</small></li></ul>
               <div class="strip" style="--tick:1.7%;--pn:41%" data-clock="0.6,1.9"><i class="head"></i><i class="mark" data-at="1.9"></i></div>
-              <div class="strip-l"><span>10시</span><span>12시</span></div>
-              <p class="cron">월~금 10~11시, 1분마다 <small>삼촌밥차 연동 예시 <code>0 0/1 10-11 * * 1-5</code></small></p>
-              <span class="cb-new" data-at="1.9">새 글</span>
+              <div class="strip-l"><span data-l="ko">10시</span><span data-l="en">10:00</span><span data-l="ko">12시</span><span data-l="en">12:00</span></div>
+              <p data-l="ko" class="cron">월~금 10~11시, 1분마다 <small>삼촌밥차 연동 예시 <code>0 0/1 10-11 * * 1-5</code></small></p>
+              <p data-l="en" class="cron">Mon–Fri 10–11 am, every minute <small>from the Samchon Bapcha setup <code>0 0/1 10-11 * * 1-5</code></small></p>
+              <span data-l="ko" class="cb-new" data-at="1.9">새 글</span>
+              <span data-l="en" class="cb-new" data-at="1.9">New post</span>
             </article>
             <article class="cbsrc" data-at="1.0">
-              <h5>기관 게시판 외</h5>
-              <ul class="cb-chips"><li>벽산E센텀 <small>(만나)</small></li><li>부산영상산업센터 <small>(STX f&amp;c)</small></li><li>그 밖의 식당 1곳</li></ul>
+              <h5 data-l="ko">기관 게시판 외</h5>
+              <h5 data-l="en">Institution boards and other</h5>
+              <ul class="cb-chips"><li data-l="ko">벽산E센텀 <small>(만나)</small></li><li data-l="en">Byucksan E-Centum <small>(Manna)</small></li><li data-l="ko">부산영상산업센터 <small>(STX f&amp;c)</small></li><li data-l="en">Busan Film &amp; Video Industry Center <small>(STX f&amp;c)</small></li><li data-l="ko">그 밖의 식당 1곳</li><li data-l="en">1 more restaurant</li></ul>
               <div class="strip dash" style="--tick:7%;--pn:77%" data-clock="1.0,2.2"><i class="head"></i><i class="mark" data-at="2.2"></i></div>
-              <div class="strip-l"><span>식당별 시간대에만 확인</span></div>
-              <span class="cb-new" data-at="2.2">새 글</span>
+              <div class="strip-l"><span data-l="ko">식당별 시간대에만 확인</span><span data-l="en">checked only in each restaurant's window</span></div>
+              <span data-l="ko" class="cb-new" data-at="2.2">새 글</span>
+              <span data-l="en" class="cb-new" data-at="2.2">New post</span>
             </article>
-            <p class="cb-fine">일곱 곳 가운데 이름이 확인되는 여섯 곳과 나머지 1곳입니다. 저장소에는 식당별 출처 종류가 표시되어 있지 않아 게시판 쪽은 묶어서 적었습니다.</p>
+            <p data-l="ko" class="cb-fine">일곱 곳 가운데 이름이 확인되는 여섯 곳과 나머지 1곳입니다. 저장소에는 식당별 출처 종류가 표시되어 있지 않아 게시판 쪽은 묶어서 적었습니다.</p>
+            <p data-l="en" class="cb-fine">Six of the seven restaurants can be named; the seventh is listed as one more. The repository does not record each restaurant's source type, so the board sources are grouped together.</p>
           </section>
 
           <div class="cb-link" aria-hidden="true" data-link="1.9,2.6" data-at="2.6"><i class="dot"></i></div>
 
           <!-- 2. N8N GRAPH -->
           <section class="cbs" data-cbstage="1" aria-labelledby="cbh2">
-            <header class="cbh"><span class="n">02</span><h4 id="cbh2">n8n 워크플로우</h4><b class="kd" data-kind="code">코드</b></header>
-            <p class="cb-note">저장소 워크플로우 JSON을 9칸으로 묶은 그래프입니다. 새 글이 아니면 여기서 멈춥니다. 아래에 n8n 원본 화면이 있습니다.</p>
+            <header class="cbh"><span class="n">02</span><h4 data-l="ko" id="cbh2">n8n 워크플로우</h4><h4 data-l="en" id="cbh2">n8n workflow</h4><b data-l="ko" class="kd" data-kind="code">코드</b><b data-l="en" class="kd" data-kind="code">Code</b></header>
+            <p data-l="ko" class="cb-note">저장소 워크플로우 JSON을 9칸으로 묶은 그래프입니다. 새 글이 아니면 여기서 멈춥니다. 아래에 n8n 원본 화면이 있습니다.</p>
+            <p data-l="en" class="cb-note">The repository's workflow JSON, grouped into nine boxes. Anything that is not a new post stops here. The original n8n canvas is below.</p>
             <svg class="cb-svg" viewBox="0 0 400 652" role="img" aria-labelledby="cbsvgT cbsvgD" focusable="false">
-              <title id="cbsvgT">n8n 워크플로우 노드 그래프</title>
-              <desc id="cbsvgD">스케줄 트리거에서 시작해 이전 제목 조회와 글 가져오기가 갈라졌다가 제목 비교에서 만납니다. If 노드가 같은 제목은 버리고 새 제목만 통과시키면 메뉴 데이터 파싱, 백엔드에 업로드, 제목 업데이트, 텔레그램 알림 순서로 이어집니다.</desc>
+              <title data-l="ko" id="cbsvgT">n8n 워크플로우 노드 그래프</title>
+              <title data-l="en" id="cbsvgT">n8n workflow node graph</title>
+              <desc data-l="ko" id="cbsvgD">스케줄 트리거에서 시작해 이전 제목 조회와 글 가져오기가 갈라졌다가 제목 비교에서 만납니다. If 노드가 같은 제목은 버리고 새 제목만 통과시키면 메뉴 데이터 파싱, 백엔드에 업로드, 제목 업데이트, 텔레그램 알림 순서로 이어집니다.</desc>
+              <desc data-l="en" id="cbsvgD">It starts at the schedule trigger and splits into looking up the previous title and fetching the post, which meet again at the title comparison. The If node drops a repeated title and lets only a new one through, followed by parsing the menu data, uploading to the backend, updating the title and the Telegram alert.</desc>
               <defs>
                 <filter id="cbGlow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
               </defs>
@@ -1258,46 +1359,52 @@ html.still *{animation:none!important;transition:none!important}
                 <path d="M301,560 V578 H200 V596" data-draw="14.1,14.6"/>
                 <path d="M340,620 H398" data-draw="14.6,15.2"/>
               </g>
-              <text class="stubt" x="366" y="444" text-anchor="middle">3단계로</text>
-              <text class="stubt" x="366" y="612" text-anchor="middle">4단계로</text>
+              <text data-l="ko" class="stubt" x="366" y="444" text-anchor="middle">3단계로</text>
+              <text data-l="en" class="stubt" x="366" y="444" text-anchor="middle">to stage 3</text>
+              <text data-l="ko" class="stubt" x="366" y="612" text-anchor="middle">4단계로</text>
+              <text data-l="en" class="stubt" x="366" y="612" text-anchor="middle">to stage 4</text>
 
               <!-- nodes -->
-              <g class="cbn" data-at="2.5" transform="translate(70 4)"><rect width="260" height="48" rx="8"/><text x="130" y="20" class="nm">스케줄 트리거</text><text x="130" y="38" class="sb">월 10~11시, 30분마다</text></g>
+              <g class="cbn" data-at="2.5" transform="translate(70 4)"><rect width="260" height="48" rx="8"/><text data-l="ko" x="130" y="20" class="nm">스케줄 트리거</text><text data-l="en" x="130" y="20" class="nm">Schedule trigger</text><text data-l="ko" x="130" y="38" class="sb">월 10~11시, 30분마다</text><text data-l="en" x="130" y="38" class="sb">Mon 10–11 am, every 30 min</text></g>
 
-              <g class="cbn" data-at="3.2" transform="translate(6 92)"><rect width="128" height="48" rx="8"/><text x="64" y="20" class="nm">이전 제목 조회</text><text x="64" y="38" class="sb">Data Table</text></g>
+              <g class="cbn" data-at="3.2" transform="translate(6 92)"><rect width="128" height="48" rx="8"/><text data-l="ko" x="64" y="20" class="nm">이전 제목 조회</text><text data-l="en" x="64" y="20" class="nm">Get last title</text><text x="64" y="38" class="sb">Data Table</text></g>
 
               <g class="cbn grp" data-at="3.2" transform="translate(146 92)">
                 <rect width="248" height="124" rx="8"/>
-                <text x="12" y="19" class="nm l">글 가져오기</text><text x="236" y="19" class="sb r">노드 4개</text>
-                <g class="gr" data-at="3.4" transform="translate(0 30)"><circle cx="16" cy="11" r="4"/><text x="28" y="15">블로그 페이지 가져오기</text><text x="236" y="15" class="r t">HTTP</text></g>
-                <g class="gr" data-at="3.7" transform="translate(0 52)"><circle cx="16" cy="11" r="4"/><text x="28" y="15">본문 URL 추출</text><text x="236" y="15" class="r t">Code</text></g>
-                <g class="gr" data-at="4.0" transform="translate(0 74)"><circle cx="16" cy="11" r="4"/><text x="28" y="15">본문 HTML 가져오기</text><text x="236" y="15" class="r t">HTTP</text></g>
-                <g class="gr" data-at="4.3" transform="translate(0 96)"><circle cx="16" cy="11" r="4"/><text x="28" y="15">게시글 제목 추출</text><text x="236" y="15" class="r t">Code</text></g>
+                <text data-l="ko" x="12" y="19" class="nm l">글 가져오기</text><text data-l="en" x="12" y="19" class="nm l">Fetch the post</text><text data-l="ko" x="236" y="19" class="sb r">노드 4개</text><text data-l="en" x="236" y="19" class="sb r">4 nodes</text>
+                <g class="gr" data-at="3.4" transform="translate(0 30)"><circle cx="16" cy="11" r="4"/><text data-l="ko" x="28" y="15">블로그 페이지 가져오기</text><text data-l="en" x="28" y="15">Fetch blog page</text><text x="236" y="15" class="r t">HTTP</text></g>
+                <g class="gr" data-at="3.7" transform="translate(0 52)"><circle cx="16" cy="11" r="4"/><text data-l="ko" x="28" y="15">본문 URL 추출</text><text data-l="en" x="28" y="15">Extract post URL</text><text x="236" y="15" class="r t">Code</text></g>
+                <g class="gr" data-at="4.0" transform="translate(0 74)"><circle cx="16" cy="11" r="4"/><text data-l="ko" x="28" y="15">본문 HTML 가져오기</text><text data-l="en" x="28" y="15">Fetch post HTML</text><text x="236" y="15" class="r t">HTTP</text></g>
+                <g class="gr" data-at="4.3" transform="translate(0 96)"><circle cx="16" cy="11" r="4"/><text data-l="ko" x="28" y="15">게시글 제목 추출</text><text data-l="en" x="28" y="15">Extract post title</text><text x="236" y="15" class="r t">Code</text></g>
               </g>
 
-              <g class="cbn" data-at="5.1" transform="translate(60 252)"><rect width="280" height="48" rx="8"/><text x="140" y="20" class="nm">Merge + 제목 비교</text><text x="140" y="38" class="sb">새 제목과 이전 제목을 나란히</text></g>
+              <g class="cbn" data-at="5.1" transform="translate(60 252)"><rect width="280" height="48" rx="8"/><text data-l="ko" x="140" y="20" class="nm">Merge + 제목 비교</text><text data-l="en" x="140" y="20" class="nm">Merge + compare titles</text><text data-l="ko" x="140" y="38" class="sb">새 제목과 이전 제목을 나란히</text><text data-l="en" x="140" y="38" class="sb">new and previous title side by side</text></g>
 
               <g class="cbn gate" data-at="5.4" transform="translate(60 336)">
                 <rect width="280" height="56" rx="8"/>
-                <text x="140" y="22" class="nm">If (새 게시글이면)</text>
-                <text x="140" y="42" class="sb gs0">같은 제목은 버리고 새 제목만 통과</text>
-                <text x="140" y="42" class="sb gs1" data-at="5.7" data-until="6.6">같은 제목 → 버림</text>
-                <text x="140" y="42" class="sb gs2" data-at="6.9" data-until="99">새 제목 → 통과</text>
+                <text data-l="ko" x="140" y="22" class="nm">If (새 게시글이면)</text>
+                <text data-l="en" x="140" y="22" class="nm">If (new post)</text>
+                <text data-l="ko" x="140" y="42" class="sb gs0">같은 제목은 버리고 새 제목만 통과</text>
+                <text data-l="en" x="140" y="42" class="sb gs0">drop a same title, pass a new one</text>
+                <text data-l="ko" x="140" y="42" class="sb gs1" data-at="5.7" data-until="6.6">같은 제목 → 버림</text>
+                <text data-l="en" x="140" y="42" class="sb gs1" data-at="5.7" data-until="6.6">same title → dropped</text>
+                <text data-l="ko" x="140" y="42" class="sb gs2" data-at="6.9" data-until="99">새 제목 → 통과</text>
+                <text data-l="en" x="140" y="42" class="sb gs2" data-at="6.9" data-until="99">new title → passes</text>
               </g>
 
-              <g class="cbn drop" data-at="6.3" transform="translate(0 420)"><rect width="52" height="26" rx="6"/><text x="26" y="17" class="sb">버림</text></g>
+              <g class="cbn drop" data-at="6.3" transform="translate(0 420)"><rect width="52" height="26" rx="6"/><text data-l="ko" x="26" y="17" class="sb">버림</text><text data-l="en" x="26" y="17" class="sb">drop</text></g>
 
-              <g class="cbn" data-at="7.4" transform="translate(65 428)"><rect width="270" height="48" rx="8"/><text x="135" y="20" class="nm">메뉴 데이터 파싱</text><text x="135" y="38" class="sb">Code · 글에서 메뉴 뽑기</text></g>
+              <g class="cbn" data-at="7.4" transform="translate(65 428)"><rect width="270" height="48" rx="8"/><text data-l="ko" x="135" y="20" class="nm">메뉴 데이터 파싱</text><text data-l="en" x="135" y="20" class="nm">Parse menu data</text><text data-l="ko" x="135" y="38" class="sb">Code · 글에서 메뉴 뽑기</text><text data-l="en" x="135" y="38" class="sb">Code · pull the menu from the post</text></g>
 
-              <g class="cbn" data-at="13.2" transform="translate(6 512)"><rect width="186" height="48" rx="8"/><text x="93" y="20" class="nm">백엔드에 업로드</text><text x="93" y="38" class="sb">HTTP POST</text></g>
-              <g class="cbn" data-at="13.8" transform="translate(208 512)"><rect width="186" height="48" rx="8"/><text x="93" y="20" class="nm">제목 업데이트</text><text x="93" y="38" class="sb">Data Table 저장</text></g>
-              <g class="cbn" data-at="14.1" transform="translate(60 596)"><rect width="280" height="48" rx="8"/><text x="140" y="20" class="nm">메시지 설정 + 텔레그램 알림</text><text x="140" y="38" class="sb">Send Telegram Msg</text></g>
+              <g class="cbn" data-at="13.2" transform="translate(6 512)"><rect width="186" height="48" rx="8"/><text data-l="ko" x="93" y="20" class="nm">백엔드에 업로드</text><text data-l="en" x="93" y="20" class="nm">Upload to backend</text><text x="93" y="38" class="sb">HTTP POST</text></g>
+              <g class="cbn" data-at="13.8" transform="translate(208 512)"><rect width="186" height="48" rx="8"/><text data-l="ko" x="93" y="20" class="nm">제목 업데이트</text><text data-l="en" x="93" y="20" class="nm">Update title</text><text data-l="ko" x="93" y="38" class="sb">Data Table 저장</text><text data-l="en" x="93" y="38" class="sb">save to Data Table</text></g>
+              <g class="cbn" data-at="14.1" transform="translate(60 596)"><rect width="280" height="48" rx="8"/><text data-l="ko" x="140" y="20" class="nm">메시지 설정 + 텔레그램 알림</text><text data-l="en" x="140" y="20" class="nm">Set message + Telegram alert</text><text x="140" y="38" class="sb">Send Telegram Msg</text></g>
 
               <!-- packets -->
               <path id="pk_dup" d="M200,300 V364 H30 V420" fill="none" stroke="none"/>
               <path id="pk_new" d="M200,300 V428" fill="none" stroke="none"/>
-              <g class="cbk dup" data-run="5.4,6.6" data-on="pk_dup"><rect x="-35" y="-10" width="70" height="20" rx="10"/><text y="4" text-anchor="middle">같은 제목</text></g>
-              <g class="cbk new" data-run="6.6,7.5" data-on="pk_new"><rect x="-30" y="-10" width="60" height="20" rx="10"/><text y="4" text-anchor="middle">새 제목</text></g>
+              <g class="cbk dup" data-run="5.4,6.6" data-on="pk_dup"><rect x="-35" y="-10" width="70" height="20" rx="10" data-la data-en-x="-38" data-en-width="76"/><text data-l="ko" y="4" text-anchor="middle">같은 제목</text><text data-l="en" y="4" text-anchor="middle">same title</text></g>
+              <g class="cbk new" data-run="6.6,7.5" data-on="pk_new"><rect x="-30" y="-10" width="60" height="20" rx="10" data-la data-en-x="-34" data-en-width="68"/><text data-l="ko" y="4" text-anchor="middle">새 제목</text><text data-l="en" y="4" text-anchor="middle">new title</text></g>
               <circle class="cbp" r="5" data-run="2.7,3.2" data-on="e_t1"/>
               <circle class="cbp" r="5" data-run="2.7,3.2" data-on="e_t2"/>
               <circle class="cbp" r="5" data-run="3.5,4.4" data-on="e_1m"/>
@@ -1311,10 +1418,10 @@ html.still *{animation:none!important;transition:none!important}
           </section>
 
           <div class="cb-canvas" data-at="2.4">
-            <div class="cb-canvas-h"><b class="kd" data-kind="code">코드</b><h4>실제 n8n 캔버스</h4><small>매주 월요일 글 확인 → 파싱 → 텔레그램. 저장소 JSON을 n8n 미리보기로 그린 화면이고 노드 설정값은 지웠습니다.</small></div>
+            <div class="cb-canvas-h"><b data-l="ko" class="kd" data-kind="code">코드</b><b data-l="en" class="kd" data-kind="code">Code</b><h4 data-l="ko">실제 n8n 캔버스</h4><h4 data-l="en">The real n8n canvas</h4><small data-l="ko">매주 월요일 글 확인 → 파싱 → 텔레그램. 저장소 JSON을 n8n 미리보기로 그린 화면이고 노드 설정값은 지웠습니다.</small><small data-l="en">Check posts every Monday → parse → Telegram. The repository JSON drawn in the n8n preview, with node settings removed. Node names are in Korean.</small></div>
             <div class="cam">
               <div class="cvs">
-                <img src="./assets/captures/centumbob/02-n8n-workflow.png" alt="n8n 캔버스에 그려진 워크플로우. 시계 모양 스케줄 트리거에서 블로그 페이지 가져오기, 본문 URL 추출, 본문 HTML 가져오기, 게시글 제목 추출, Merge, 제목 비교, If, 메뉴 데이터 파싱, 백엔드에 업로드, 제목 업데이트, 메시지 설정, 텔레그램 알림 순서로 한 줄로 이어진다" loading="lazy" decoding="async" width="2880" height="1620">
+                <img src="./assets/captures/centumbob/02-n8n-workflow.png" alt="n8n 캔버스에 그려진 워크플로우. 시계 모양 스케줄 트리거에서 블로그 페이지 가져오기, 본문 URL 추출, 본문 HTML 가져오기, 게시글 제목 추출, Merge, 제목 비교, If, 메뉴 데이터 파싱, 백엔드에 업로드, 제목 업데이트, 메시지 설정, 텔레그램 알림 순서로 한 줄로 이어진다" loading="lazy" decoding="async" width="2880" height="1620" data-la data-en-alt="The workflow drawn on the n8n canvas, node names in Korean. From a clock-shaped schedule trigger it runs in one line: fetch blog page, extract post URL, fetch post HTML, extract post title, Merge, compare titles, If, parse menu data, upload to backend, update title, set message, Telegram alert">
                 <i class="lens" aria-hidden="true"></i>
               </div>
             </div>
@@ -1324,40 +1431,55 @@ html.still *{animation:none!important;transition:none!important}
 
           <!-- 3. READ -->
           <section class="cbs" data-cbstage="2" aria-labelledby="cbh3">
-            <header class="cbh"><span class="n">03</span><h4 id="cbh3">읽기</h4><b class="kd" data-kind="code">코드</b><b class="kd" data-kind="ai">AI</b></header>
-            <p class="cb-note">‘메뉴 데이터 파싱’ 안쪽입니다. 글이 어떤 모양이냐에 따라 읽는 쪽이 갈립니다.</p>
+            <header class="cbh"><span class="n">03</span><h4 data-l="ko" id="cbh3">읽기</h4><h4 data-l="en" id="cbh3">Reading</h4><b data-l="ko" class="kd" data-kind="code">코드</b><b data-l="en" class="kd" data-kind="code">Code</b><b class="kd" data-kind="ai">AI</b></header>
+            <p data-l="ko" class="cb-note">‘메뉴 데이터 파싱’ 안쪽입니다. 글이 어떤 모양이냐에 따라 읽는 쪽이 갈립니다.</p>
+            <p data-l="en" class="cb-note">Inside ‘Parse menu data’. What reads the post depends on its shape.</p>
 
             <article class="cb-lane code" data-at="8.3" style="--c:var(--mint)">
-              <h5><b class="kd" data-kind="code">코드</b> 표로 올린 글</h5>
+              <h5 data-l="ko"><b class="kd" data-kind="code">코드</b> 표로 올린 글</h5>
+              <h5 data-l="en"><b class="kd" data-kind="code">Code</b> Posted as a table</h5>
               <code class="cb-rx" data-sweep="8.4,9.4"><span class="rx-hl"></span><span class="rx-t">/&lt;tr class="se-tr"&gt;([\s\S]*?)&lt;\/tr&gt;/g</span></code>
-              <p>글 HTML의 표 행을 정규식으로 바로 읽습니다. AI를 부르지 않습니다.<small>n8n ‘메뉴 데이터 파싱’ 노드의 실제 코드</small></p>
+              <p data-l="ko">글 HTML의 표 행을 정규식으로 바로 읽습니다. AI를 부르지 않습니다.<small>n8n ‘메뉴 데이터 파싱’ 노드의 실제 코드</small></p>
+              <p data-l="en">A regular expression reads the table rows straight from the post HTML. No AI is called.<small>The actual code of the n8n ‘Parse menu data’ node</small></p>
             </article>
 
             <article class="cb-lane ai" data-at="9.0" style="--c:var(--peri)">
-              <h5><b class="kd" data-kind="ai">AI</b> 사진으로 올린 글</h5>
+              <h5 data-l="ko"><b class="kd" data-kind="ai">AI</b> 사진으로 올린 글</h5>
+              <h5 data-l="en"><b class="kd" data-kind="ai">AI</b> Posted as a photo</h5>
               <ol class="cb-chain">
-                <li data-at="9.0">Tesseract OCR로 1차 추출</li>
-                <li data-at="10.0">GPT-4o Vision으로 구조화</li>
+                <li data-l="ko" data-at="9.0">Tesseract OCR로 1차 추출</li>
+                <li data-l="en" data-at="9.0">First pass with Tesseract OCR</li>
+                <li data-l="ko" data-at="10.0">GPT-4o Vision으로 구조화</li>
+                <li data-l="en" data-at="10.0">Structured by GPT-4o Vision</li>
               </ol>
               <div class="cb-photo">
                 <div class="sheet">
-                  <img src="./assets/captures/centumbob/01-menu-photo.png" alt="영상산업센터 주간메뉴표 사진, 1월 5일부터 9일. 월요일 점심 칸이 표시되어 있다" loading="lazy" decoding="async" width="1122" height="793">
+                  <img src="./assets/captures/centumbob/01-menu-photo.png" alt="영상산업센터 주간메뉴표 사진, 1월 5일부터 9일. 월요일 점심 칸이 표시되어 있다" loading="lazy" decoding="async" width="1122" height="793" data-la data-en-alt="Photo of a weekly menu sheet in Korean, January 5 to 9, from the Film &amp; Video Industry Center. The Monday lunch column is marked">
                   <i class="band"></i><i class="scan" data-scan="9.0,10.1"></i>
                 </div>
                 <div class="cb-rows">
-                  <p class="rh"><b>월 · 점심</b> 영상산업센터(STX f&amp;c) · 1월 5일 · 6,500원</p>
+                  <p data-l="ko" class="rh"><b>월 · 점심</b> 영상산업센터(STX f&amp;c) · 1월 5일 · 6,500원</p>
+                  <p data-l="en" class="rh"><b>Mon · lunch</b> Film &amp; Video Industry Center (STX f&amp;c) · Jan 5 · ₩6,500</p>
                   <ol>
-                    <li data-at="10.2"><i>0</i>백미밥/잡곡밥</li>
-                    <li data-at="10.5"><i>1</i>홍합탕국</li>
-                    <li data-at="10.8"><i>2</i>콩나물제육볶음</li>
-                    <li data-at="11.1"><i>3</i>버터감자</li>
-                    <li data-at="11.4"><i>4</i>물파래무침</li>
-                    <li data-at="11.7"><i>5</i>배추김치/깍두기</li>
-                    <li data-at="12.0"><i>6</i>그린샐러드&amp;자몽D</li>
+                    <li data-l="ko" data-at="10.2"><i>0</i>백미밥/잡곡밥</li>
+                    <li data-l="en" data-at="10.2"><i>0</i>White rice / multigrain rice</li>
+                    <li data-l="ko" data-at="10.5"><i>1</i>홍합탕국</li>
+                    <li data-l="en" data-at="10.5"><i>1</i>Mussel soup</li>
+                    <li data-l="ko" data-at="10.8"><i>2</i>콩나물제육볶음</li>
+                    <li data-l="en" data-at="10.8"><i>2</i>Spicy pork with bean sprouts</li>
+                    <li data-l="ko" data-at="11.1"><i>3</i>버터감자</li>
+                    <li data-l="en" data-at="11.1"><i>3</i>Butter potatoes</li>
+                    <li data-l="ko" data-at="11.4"><i>4</i>물파래무침</li>
+                    <li data-l="en" data-at="11.4"><i>4</i>Seasoned green laver</li>
+                    <li data-l="ko" data-at="11.7"><i>5</i>배추김치/깍두기</li>
+                    <li data-l="en" data-at="11.7"><i>5</i>Napa kimchi / radish kimchi</li>
+                    <li data-l="ko" data-at="12.0"><i>6</i>그린샐러드&amp;자몽D</li>
+                    <li data-l="en" data-at="12.0"><i>6</i>Green salad, grapefruit dressing</li>
                   </ol>
                 </div>
               </div>
-              <p class="cb-fine">식당이 올린 사진 식단표(입력)입니다. 행 목록은 사진의 월요일 점심 칸에 적힌 글자를 그대로 옮긴 모습이고, GPT-4o가 실제로 돌려준 값은 아닙니다. 사진 속 이름 한 곳은 흐리게 처리했습니다.</p>
+              <p data-l="ko" class="cb-fine">식당이 올린 사진 식단표(입력)입니다. 행 목록은 사진의 월요일 점심 칸에 적힌 글자를 그대로 옮긴 모습이고, GPT-4o가 실제로 돌려준 값은 아닙니다. 사진 속 이름 한 곳은 흐리게 처리했습니다.</p>
+              <p data-l="en" class="cb-fine">The photo menu a restaurant posted (the input). The rows are the Monday lunch column of the photo, translated here from Korean; they are not the values GPT-4o actually returned. One name in the photo is blurred.</p>
             </article>
           </section>
 
@@ -1365,56 +1487,73 @@ html.still *{animation:none!important;transition:none!important}
 
           <!-- 4. OUTPUT -->
           <section class="cbs" data-cbstage="3" aria-labelledby="cbh4">
-            <header class="cbh"><span class="n">04</span><h4 id="cbh4">게시와 알림</h4></header>
+            <header class="cbh"><span class="n">04</span><h4 data-l="ko" id="cbh4">게시와 알림</h4><h4 data-l="en" id="cbh4">Publish and alert</h4></header>
             <article class="cb-out" data-at="15.2" style="--c:var(--mint)">
-              <h5><b class="kd" data-kind="code">코드</b> 한 표로 모으기</h5>
-              <div class="crop desk" style="--ar:1.913"><img src="./assets/captures/centumbob/03-post-desktop.png" alt="식당 6곳의 점심과 저녁이 한 표에 모인 식단표 글, 데스크톱 화면" loading="lazy" decoding="async" width="2880" height="1800" data-zoom="15.2,16.4" data-focus="0.22,0.25,0.55,0.46"></div>
-              <p class="cap2">식당 6곳 점심·저녁을 한 표로</p>
-              <div class="crop mob" style="--ar:1.777"><img src="./assets/captures/centumbob/04-post-mobile.png" alt="같은 식단표를 휴대폰 화면에서 본 모습" loading="lazy" decoding="async" width="1170" height="2532" data-zoom="15.8,17.0" data-focus="0,0.32,1,0.26"></div>
-              <p class="cap2">휴대폰에서도 같은 식단표</p>
-              <p>메뉴를 저장하고 한 곳에 게시합니다. 비교 사이트는 지금 점검 중입니다.</p>
+              <h5 data-l="ko"><b class="kd" data-kind="code">코드</b> 한 표로 모으기</h5>
+              <h5 data-l="en"><b class="kd" data-kind="code">Code</b> One table</h5>
+              <div class="crop desk" style="--ar:1.913"><img src="./assets/captures/centumbob/03-post-desktop.png" alt="식당 6곳의 점심과 저녁이 한 표에 모인 식단표 글, 데스크톱 화면" loading="lazy" decoding="async" width="2880" height="1800" data-zoom="15.2,16.4" data-focus="0.22,0.25,0.55,0.46" data-la data-en-alt="A menu post in Korean with lunch and dinner from six restaurants in one table, on desktop"></div>
+              <p data-l="ko" class="cap2">식당 6곳 점심·저녁을 한 표로</p>
+              <p data-l="en" class="cap2">Lunch and dinner from six restaurants in one table</p>
+              <div class="crop mob" style="--ar:1.777"><img src="./assets/captures/centumbob/04-post-mobile.png" alt="같은 식단표를 휴대폰 화면에서 본 모습" loading="lazy" decoding="async" width="1170" height="2532" data-zoom="15.8,17.0" data-focus="0,0.32,1,0.26" data-la data-en-alt="The same menu post on a phone"></div>
+              <p data-l="ko" class="cap2">휴대폰에서도 같은 식단표</p>
+              <p data-l="en" class="cap2">The same menu on a phone</p>
+              <p data-l="ko">메뉴를 저장하고 한 곳에 게시합니다. 비교 사이트는 지금 점검 중입니다.</p>
+              <p data-l="en">The menus are saved and published in one place. The comparison site is under maintenance right now.</p>
             </article>
             <article class="cb-out tg" data-at="16.2" style="--c:var(--mint)">
-              <h5><b class="kd" data-kind="code">코드</b> 텔레그램 알림</h5>
+              <h5 data-l="ko"><b class="kd" data-kind="code">코드</b> 텔레그램 알림</h5>
+              <h5 data-l="en"><b class="kd" data-kind="code">Code</b> Telegram alert</h5>
               <div class="bubble">
                 <i class="av" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M21 3 3 10.5l5.5 2L17 6.5l-6.5 7.2.3 5.3 3-3.2 4.2 3.2z" fill="currentColor"/></svg></i>
-                <div><small>Send Telegram Msg</small><p>에이스하이테크(다와) 주간 식단 자동 업데이트 완료<br>제목: <code>{current_title}</code></p></div>
+                <div><small>Send Telegram Msg</small><p data-l="ko">에이스하이테크(다와) 주간 식단 자동 업데이트 완료<br>제목: <code>{current_title}</code></p><p data-l="en">Ace Hightech (Dawa): weekly menu updated automatically<br>Title: <code>{current_title}</code></p></div>
               </div>
             </article>
             <article class="cb-out human" data-at="17.2" style="--c:var(--ember)">
-              <h5><b class="kd" data-kind="human">사람</b> 확인</h5>
-              <p>알림을 받은 사람이 열어서 올라간 메뉴가 맞는지 봅니다. 자동화의 마지막 한 단계는 사람이 맡습니다.</p>
+              <h5 data-l="ko"><b class="kd" data-kind="human">사람</b> 확인</h5>
+              <h5 data-l="en"><b class="kd" data-kind="human">Person</b> Check</h5>
+              <p data-l="ko">알림을 받은 사람이 열어서 올라간 메뉴가 맞는지 봅니다. 자동화의 마지막 한 단계는 사람이 맡습니다.</p>
+              <p data-l="en">The person who gets the alert opens the post and checks that the menu is right. The last step of the automation belongs to a person.</p>
             </article>
           </section>
         </div>
 
-        <ul class="cb-legend" aria-label="색 범례">
-          <li data-kind="in">입력</li><li data-kind="code">코드</li><li data-kind="ai">AI</li><li data-kind="human">사람</li>
+        <ul class="cb-legend" aria-label="색 범례" data-la data-en-aria-label="Color legend">
+          <li data-l="ko" data-kind="in">입력</li><li data-l="en" data-kind="in">Input</li><li data-l="ko" data-kind="code">코드</li><li data-l="en" data-kind="code">Code</li><li data-kind="ai">AI</li><li data-l="ko" data-kind="human">사람</li><li data-l="en" data-kind="human">Person</li>
         </ul>
-        <figcaption class="cb-cap">
+        <figcaption data-l="ko" class="cb-cap">
           이 그래프는 저장소 <a href="https://github.com/aoperat/centumbob/tree/HEAD/n8n-workflows">n8n-workflows</a>의 JSON 2개(에이스하이테크, 큐비e센텀, 각 14노드)를 9칸으로 묶어 그린 것입니다. 글 가져오기 4노드(블로그 페이지, 본문 URL, 본문 HTML, 제목 추출), 제목 비교 2노드(Merge, Set), 텔레그램 2노드(메시지 설정, Send Telegram Msg)를 묶었습니다. 사진 식단표는 이 두 JSON에는 없고, 백엔드가 이미지를 받아 Tesseract OCR과 GPT-4o Vision으로 읽는 경로(<code>N8N_INTEGRATION.md</code>)를 3단계에 그렸습니다.
+        </figcaption>
+        <figcaption data-l="en" class="cb-cap">
+          This graph draws two JSON files from the repository folder <a href="https://github.com/aoperat/centumbob/tree/HEAD/n8n-workflows">n8n-workflows</a> (Ace Hightech and Cubi E-Centum, 14 nodes each) as nine boxes. Grouped together are the 4 fetch nodes (blog page, post URL, post HTML, title extraction), the 2 title comparison nodes (Merge, Set) and the 2 Telegram nodes (set message, Send Telegram Msg). Photo menus are not in these two JSON files; stage 3 shows the path where the backend takes an image and reads it with Tesseract OCR and GPT-4o Vision (<code>N8N_INTEGRATION.md</code>).
         </figcaption>
       </figure>
       <div class="cb-clips" data-r>
-        <figure><video class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-intro-ko.jpg" aria-label="센텀밥집 소개 영상"><source src="./assets/video/centumbob-intro-ko.mp4" type="video/mp4"></video><figcaption>소개 영상 26초</figcaption></figure>
-        <figure><video class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-process-ko.jpg" aria-label="센텀밥집 동작 설명 영상"><source src="./assets/video/centumbob-process-ko.mp4" type="video/mp4"></video><figcaption>동작 설명 영상 30초</figcaption></figure>
+        <figure><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-intro-ko.jpg" aria-label="센텀밥집 소개 영상"><source src="./assets/video/centumbob-intro-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-intro-en.jpg" aria-label="Centum Bob intro video"><source src="./assets/video/centumbob-intro-en.mp4" type="video/mp4"></video><figcaption data-l="ko">소개 영상 26초</figcaption><figcaption data-l="en">Intro, 26 s</figcaption></figure>
+        <figure><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-process-ko.jpg" aria-label="센텀밥집 동작 설명 영상"><source src="./assets/video/centumbob-process-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-process-en.jpg" aria-label="Centum Bob how-it-works video"><source src="./assets/video/centumbob-process-en.mp4" type="video/mp4"></video><figcaption data-l="ko">동작 설명 영상 30초</figcaption><figcaption data-l="en">How it works, 30 s</figcaption></figure>
       </div>
       <div class="cols">
         <ul class="points" data-r>
-          <li>식당이 글을 올리는 요일과 시간대에만 1~3분 간격으로 확인하는 스케줄 6개</li>
-          <li>표로 올린 식단은 코드가 글에서 바로 읽고, 사진으로 올린 식단만 AI가 읽음</li>
-          <li>출처는 네이버 블로그, 카카오톡 채널, 기관 게시판 세 종류</li>
-          <li>같은 글을 두 번 처리하지 않도록 마지막 글 제목을 저장해 비교</li>
+          <li data-l="ko">식당이 글을 올리는 요일과 시간대에만 1~3분 간격으로 확인하는 스케줄 6개</li>
+          <li data-l="en">Six schedules poll every 1 to 3 minutes, only on the days and hours each restaurant usually posts</li>
+          <li data-l="ko">표로 올린 식단은 코드가 글에서 바로 읽고, 사진으로 올린 식단만 AI가 읽음</li>
+          <li data-l="en">Menus posted as tables are read straight from the page by code. Only menus posted as photos go to AI</li>
+          <li data-l="ko">출처는 네이버 블로그, 카카오톡 채널, 기관 게시판 세 종류</li>
+          <li data-l="en">Three kinds of sources: Naver blogs, KakaoTalk channels and an institution's notice board</li>
+          <li data-l="ko">같은 글을 두 번 처리하지 않도록 마지막 글 제목을 저장해 비교</li>
+          <li data-l="en">The last post title is stored and compared, so the same post is never processed twice</li>
         </ul>
         <div>
           <dl class="facts" data-r>
-            <dt>기술</dt><dd>n8n, GPT-4o Vision, Tesseract, Express, React, Supabase, Telegram</dd>
-            <dt>기록</dt><dd>워크플로우 노드 87개, 커밋 99개, 2026-01-06 ~ 02-09</dd>
+            <dt data-l="ko">기술</dt><dt data-l="en">Stack</dt><dd>n8n, GPT-4o Vision, Tesseract, Express, React, Supabase, Telegram</dd>
+            <dt data-l="ko">기록</dt><dt data-l="en">Record</dt><dd data-l="ko">워크플로우 노드 87개, 커밋 99개, 2026-01-06 ~ 02-09</dd><dd data-l="en">87 workflow nodes, 99 commits, 2026-01-06 to 02-09</dd>
           </dl>
           <div class="links" data-r>
-            <a href="https://github.com/aoperat/centumbob">코드 보기</a>
-            <a href="https://github.com/aoperat/centumbob/tree/HEAD/n8n-workflows">n8n 워크플로우 JSON</a>
-            <a href="https://aoperat.github.io/posts/centum-menu-2026-01-12/">식단표 글 보기</a>
+            <a data-l="ko" href="https://github.com/aoperat/centumbob">코드 보기</a>
+            <a data-l="en" href="https://github.com/aoperat/centumbob">View code</a>
+            <a data-l="ko" href="https://github.com/aoperat/centumbob/tree/HEAD/n8n-workflows">n8n 워크플로우 JSON</a>
+            <a data-l="en" href="https://github.com/aoperat/centumbob/tree/HEAD/n8n-workflows">n8n workflow JSON</a>
+            <a data-l="ko" href="https://aoperat.github.io/posts/centum-menu-2026-01-12/">식단표 글 보기</a>
+            <a data-l="en" href="https://aoperat.github.io/posts/centum-menu-2026-01-12/">Read a menu post</a>
           </div>
         </div>
       </div>
@@ -1422,104 +1561,131 @@ html.still *{animation:none!important;transition:none!important}
 
     <!-- ===== FLAGSHIP: 택씨 tag-c — pinned chapter. The footage is two HTML/CSS motion pieces (./assets/tagc/) in a sandboxed iframe.
          Case copy (gripe, sum, points, facts, links, shot alts) is re-synced from c/cases-data.js by c/cases.js; beat copy is plain DOM text. ===== -->
-    <section class="phx tcx" id="tagc" aria-label="택씨 tag-c">
+    <section class="phx tcx" id="tagc" aria-label="택씨 tag-c" data-la data-en-aria-label="tag-c">
       <div class="phx-track" id="tcTrack">
         <div class="phx-stick">
           <div class="phx-ui">
 
             <div class="ph-panel">
               <ol class="ph-rail" id="tcRail" aria-hidden="true">
-                <li class="on">반복되던 일</li><li>01 표지</li><li>02 네 화면</li><li>03 원칙</li><li>04 상태</li><li>실제 서비스</li>
+                <li data-l="ko" class="on">반복되던 일</li><li data-l="en" class="on">REPEATING</li><li data-l="ko">01 표지</li><li data-l="en">01 SIGN</li><li data-l="ko">02 네 화면</li><li data-l="en">02 SCREENS</li><li data-l="ko">03 원칙</li><li data-l="en">03 RULES</li><li data-l="ko">04 상태</li><li data-l="en">04 STATES</li><li data-l="ko">실제 서비스</li><li data-l="en">LIVE</li>
               </ol>
               <div class="ph-steps" id="tcSteps">
 
                 <div class="ph-step" data-beat="0">
-                  <p class="sk tc-kick">택씨 TAG-C · 2026-10 ~ 11</p>
-                  <h3>찍으면,<br>택시가 옵니다</h3>
-                  <blockquote class="gripe-q"><i>반복되던 일</i>부모님께 택시 앱은 너무 어렵다<small>설치, 가입, 주소 입력</small></blockquote>
-                  <p class="lead">병원·복지관 앞에서 택시를 기다리는 분들을 위한 택시 호출 표지입니다. 택시 부르기가 앱 때문에 어려웠다면, 앱 없이 부르게 하면 됩니다.</p>
-                  <p class="scroll-hint" aria-hidden="true">스크롤 ↓ 장면이 이어집니다</p>
+                  <p data-l="ko" class="sk tc-kick">택씨 TAG-C · 2026-10 ~ 11</p>
+                  <p data-l="en" class="sk tc-kick">TAG-C · 2026-10 to 11</p>
+                  <h3 data-l="ko">찍으면,<br>택시가 옵니다</h3>
+                  <h3 data-l="en">Tap, and<br>a taxi comes</h3>
+                  <blockquote data-l="ko" class="gripe-q"><i>반복되던 일</i>부모님께 택시 앱은 너무 어렵다<small>설치, 가입, 주소 입력</small></blockquote>
+                  <blockquote data-l="en" class="gripe-q"><i>What kept repeating</i>Taxi apps are too hard for my parents<small>Install, sign up, type an address</small></blockquote>
+                  <p data-l="ko" class="lead">병원·복지관 앞에서 택시를 기다리는 분들을 위한 택시 호출 표지입니다. 택시 부르기가 앱 때문에 어려웠다면, 앱 없이 부르게 하면 됩니다.</p>
+                  <p data-l="en" class="lead">A taxi call sign for people waiting for a taxi outside hospitals and welfare centers. If the app is what makes calling a taxi hard, let people call without one.</p>
+                  <p data-l="ko" class="scroll-hint" aria-hidden="true">스크롤 ↓ 장면이 이어집니다</p>
+                  <p data-l="en" class="scroll-hint" aria-hidden="true">Scroll ↓ to continue</p>
                   <figure class="tc-static" data-beat="0"></figure>
                 </div>
 
                 <div class="ph-step" data-beat="1">
-                  <p class="sk">01 · 아이디어</p>
-                  <h3>표지에 휴대폰을<br>대기만 하면</h3>
-                  <p class="lead tc-sum">승차 지점의 표지에 휴대폰을 대면 로그인 없이 택시가 호출됩니다. 승객 화면, 배차사 관제, 기사 앱, 관리자까지 한 흐름으로 만들었습니다.</p>
-                  <ol class="tc-seq" aria-label="표지 태그에서 택시 도착까지">
-                    <li data-at="4.1"><b>표지 태그</b><span>앱 설치 없이 휴대폰 웹이 바로 열림</span></li>
-                    <li data-at="8.2"><b>지금 계신 곳 확인</b><span>주소 입력 대신 표지의 지점이 뜸</span></li>
-                    <li data-at="9.9"><b>택시 부르기 한 번</b><span>일반 택시 · 대형 택시</span></li>
-                    <li data-at="11.8"><b>차량 번호까지 바로 안내</b><span>배차 대기 → 배차 완료, 호출 번호와 차량 번호</span></li>
-                    <li data-at="14.6"><b>승차대에서 기다리면 택시가 와요</b><span>배차 대기 · 배차 완료 · 도착 · 탑승 완료</span></li>
+                  <p data-l="ko" class="sk">01 · 아이디어</p>
+                  <p data-l="en" class="sk">01 · THE IDEA</p>
+                  <h3 data-l="ko">표지에 휴대폰을<br>대기만 하면</h3>
+                  <h3 data-l="en">Just hold a phone<br>to the sign</h3>
+                  <p data-l="ko" class="lead tc-sum">승차 지점의 표지에 휴대폰을 대면 로그인 없이 택시가 호출됩니다. 승객 화면, 배차사 관제, 기사 앱, 관리자까지 한 흐름으로 만들었습니다.</p>
+                  <p data-l="en" class="lead tc-sum">Hold a phone to the sign at a pickup point and a taxi is called, with no login. I built the whole flow: rider screen, dispatcher console, driver app and admin.</p>
+                  <ol class="tc-seq" aria-label="표지 태그에서 택시 도착까지" data-la data-en-aria-label="From tapping the sign to the taxi arriving">
+                    <li data-at="4.1"><b data-l="ko">표지 태그</b><b data-l="en">Tap the sign</b><span data-l="ko">앱 설치 없이 휴대폰 웹이 바로 열림</span><span data-l="en">No app needed. Opens in the browser.</span></li>
+                    <li data-at="8.2"><b data-l="ko">지금 계신 곳 확인</b><b data-l="en">Confirm where you are</b><span data-l="ko">주소 입력 대신 표지의 지점이 뜸</span><span data-l="en">The sign's spot shows up, no address to type</span></li>
+                    <li data-at="9.9"><b data-l="ko">택시 부르기 한 번</b><b data-l="en">One tap to call</b><span data-l="ko">일반 택시 · 대형 택시</span><span data-l="en">Standard · Large</span></li>
+                    <li data-at="11.8"><b data-l="ko">차량 번호까지 바로 안내</b><b data-l="en">Get your taxi's plate</b><span data-l="ko">배차 대기 → 배차 완료, 호출 번호와 차량 번호</span><span data-l="en">Waiting → assigned, with call number and plate number</span></li>
+                    <li data-at="14.6"><b data-l="ko">승차대에서 기다리면 택시가 와요</b><b data-l="en">Wait at the stand, the taxi comes to you</b><span data-l="ko">배차 대기 · 배차 완료 · 도착 · 탑승 완료</span><span data-l="en">Waiting · Assigned · Arrived · On board</span></li>
                   </ol>
                   <figure class="tc-static" data-beat="1"></figure>
                 </div>
 
                 <div class="ph-step" data-beat="2">
-                  <p class="sk">02 · 호출 흐름</p>
-                  <h3>호출 하나를<br>네 화면이 이어받습니다</h3>
-                  <ol class="tc-quad" aria-label="호출을 이어받는 네 화면">
-                    <li data-at="19.4"><b>Spot</b><em>승객 휴대폰 웹</em><span>표지를 찍고 택시를 불러요</span></li>
-                    <li data-at="19.7"><b>Dispatch</b><em>배차사 관제</em><span>실시간 호출을 보고 차량을 배정해요</span></li>
-                    <li data-at="20.0"><b>Driver</b><em>기사 휴대폰 웹</em><span>배정 링크로 승차 위치를 안내받아요</span></li>
-                    <li data-at="20.3"><b>Admin</b><em>내부 관리</em><span>지점과 표지, 배차사를 관리해요</span></li>
+                  <p data-l="ko" class="sk">02 · 호출 흐름</p>
+                  <p data-l="en" class="sk">02 · CALL FLOW</p>
+                  <h3 data-l="ko">호출 하나를<br>네 화면이 이어받습니다</h3>
+                  <h3 data-l="en">One call, handed across<br>four screens</h3>
+                  <ol class="tc-quad" aria-label="호출을 이어받는 네 화면" data-la data-en-aria-label="The four screens that pass the call along">
+                    <li data-at="19.4"><b>Spot</b><em data-l="ko">승객 휴대폰 웹</em><em data-l="en">Rider mobile web</em><span data-l="ko">표지를 찍고 택시를 불러요</span><span data-l="en">Tap the sign and call a taxi</span></li>
+                    <li data-at="19.7"><b>Dispatch</b><em data-l="ko">배차사 관제</em><em data-l="en">Dispatcher console</em><span data-l="ko">실시간 호출을 보고 차량을 배정해요</span><span data-l="en">See live calls and assign a car</span></li>
+                    <li data-at="20.0"><b>Driver</b><em data-l="ko">기사 휴대폰 웹</em><em data-l="en">Driver mobile web</em><span data-l="ko">배정 링크로 승차 위치를 안내받아요</span><span data-l="en">Get the pickup point from an assignment link</span></li>
+                    <li data-at="20.3"><b>Admin</b><em data-l="ko">내부 관리</em><em data-l="en">Internal admin</em><span data-l="ko">지점과 표지, 배차사를 관리해요</span><span data-l="en">Manage spots, signs and dispatch companies</span></li>
                   </ol>
-                  <p class="note">이 네 화면을 포함해 앱은 모두 6종입니다. 기사 위치와 도착 예정 시간은 실시간으로 표시합니다.</p>
+                  <p data-l="ko" class="note">이 네 화면을 포함해 앱은 모두 6종입니다. 기사 위치와 도착 예정 시간은 실시간으로 표시합니다.</p>
+                  <p data-l="en" class="note">Counting these four, there are six apps in all. Driver location and arrival time are shown live.</p>
                   <figure class="tc-static" data-beat="2"></figure>
                 </div>
 
                 <div class="ph-step" data-beat="3">
-                  <p class="sk">03 · 설계 원칙</p>
-                  <h3>앱이 어려운 승객에게<br>맞춘 세 가지 결정</h3>
+                  <p data-l="ko" class="sk">03 · 설계 원칙</p>
+                  <p data-l="en" class="sk">03 · DESIGN PRINCIPLES</p>
+                  <h3 data-l="ko">앱이 어려운 승객에게<br>맞춘 세 가지 결정</h3>
+                  <h3 data-l="en">Three decisions for riders<br>who struggle with apps</h3>
                   <ul class="tc-three">
-                    <li data-at="4.9"><b>앱 설치 없음</b><span>표지를 찍으면 휴대폰 웹이 바로 열려요</span></li>
-                    <li data-at="5.8"><b>GPS 대신 표지 좌표</b><span>승객 위치를 받지 않고 표지의 고정 좌표만 써요</span></li>
-                    <li data-at="6.7"><b>전화번호는 선택</b><span>비워 둬도 호출되고, 입력하면 별도 동의를 받아요</span></li>
+                    <li data-at="4.9"><b data-l="ko">앱 설치 없음</b><b data-l="en">No app install</b><span data-l="ko">표지를 찍으면 휴대폰 웹이 바로 열려요</span><span data-l="en">Tap the sign and the mobile web opens right away</span></li>
+                    <li data-at="5.8"><b data-l="ko">GPS 대신 표지 좌표</b><b data-l="en">Sign, not GPS</b><span data-l="ko">승객 위치를 받지 않고 표지의 고정 좌표만 써요</span><span data-l="en">Rider location is never collected, only the sign's fixed coordinates</span></li>
+                    <li data-at="6.7"><b data-l="ko">전화번호는 선택</b><b data-l="en">Phone is optional</b><span data-l="ko">비워 둬도 호출되고, 입력하면 별도 동의를 받아요</span><span data-l="en">Calls work without it. If entered, separate consent is asked</span></li>
                   </ul>
-                  <p class="tc-relay" data-at="10.2" aria-label="승객, 서버, 배차사가 한 호출을 이어받습니다"><span>승객 <small>Spot</small></span><i aria-hidden="true"></i><span>서버 <small>상태 관리</small></span><i aria-hidden="true"></i><span>배차사 <small>Dispatch</small></span></p>
-                  <p class="note" data-at="14.6">모든 상태 변화는 누가 했는지와 함께 기록해 지표, 분쟁, 정산의 근거로 씁니다.</p>
+                  <p class="tc-relay" data-at="10.2" aria-label="승객, 서버, 배차사가 한 호출을 이어받습니다" data-la data-en-aria-label="Rider, server and dispatcher pass one call along"><span data-l="ko">승객 <small>Spot</small></span><span data-l="en">Rider <small>Spot</small></span><i aria-hidden="true"></i><span data-l="ko">서버 <small>상태 관리</small></span><span data-l="en">Server <small>State control</small></span><i aria-hidden="true"></i><span data-l="ko">배차사 <small>Dispatch</small></span><span data-l="en">Dispatcher <small>Dispatch</small></span></p>
+                  <p data-l="ko" class="note" data-at="14.6">모든 상태 변화는 누가 했는지와 함께 기록해 지표, 분쟁, 정산의 근거로 씁니다.</p>
+                  <p data-l="en" class="note" data-at="14.6">Every state change is logged with its actor, as evidence for metrics, disputes and settlement.</p>
                   <figure class="tc-static" data-beat="3"></figure>
                 </div>
 
                 <div class="ph-step" data-beat="4">
-                  <p class="sk">04 · 상태와 대기 시간</p>
-                  <h3>기다리는 5분도<br>단계별로 설계했습니다</h3>
-                  <ol class="tc-states" aria-label="서버가 허용하는 상태 변화">
+                  <p data-l="ko" class="sk">04 · 상태와 대기 시간</p>
+                  <p data-l="en" class="sk">04 · STATES AND WAITING</p>
+                  <h3 data-l="ko">기다리는 5분도<br>단계별로 설계했습니다</h3>
+                  <h3 data-l="en">Even the 5-minute wait<br>is designed in stages</h3>
+                  <ol class="tc-states" aria-label="서버가 허용하는 상태 변화" data-la data-en-aria-label="The state changes the server allows">
                     <li data-at="17.1">OPEN</li><li data-at="17.9">ASSIGNED</li><li data-at="18.7">ARRIVING</li><li data-at="19.5">PICKED_UP</li><li data-at="20.3">COMPLETED</li>
                   </ol>
-                  <p class="tc-ends" data-at="21.1"><span>EXPIRED</span><span>CANCELLED</span><span>FAILED</span> 서버는 정해진 상태 변화만 허용하고, 먼저 확정한 한 곳만 배정에 성공합니다.</p>
-                  <ol class="tc-wait" aria-label="호출 뒤 기다리는 5분">
-                    <li data-at="24.9"><b>0초</b><span>동시 공개</span></li>
-                    <li data-at="25.3"><b>30초</b><span>범위 넓힘</span></li>
-                    <li data-at="26.3"><b>2분</b><span>전화 안내</span></li>
-                    <li data-at="28.4"><b>5분</b><span>만료</span></li>
+                  <p data-l="ko" class="tc-ends" data-at="21.1"><span>EXPIRED</span><span>CANCELLED</span><span>FAILED</span> 서버는 정해진 상태 변화만 허용하고, 먼저 확정한 한 곳만 배정에 성공합니다.</p>
+                  <p data-l="en" class="tc-ends" data-at="21.1"><span>EXPIRED</span><span>CANCELLED</span><span>FAILED</span> The server allows only defined state changes, and only the first to confirm wins the assignment.</p>
+                  <ol class="tc-wait" aria-label="호출 뒤 기다리는 5분" data-la data-en-aria-label="The five minutes after a call">
+                    <li data-at="24.9"><b data-l="ko">0초</b><b data-l="en">0 s</b><span data-l="ko">동시 공개</span><span data-l="en">Open to all</span></li>
+                    <li data-at="25.3"><b data-l="ko">30초</b><b data-l="en">30 s</b><span data-l="ko">범위 넓힘</span><span data-l="en">Wider range</span></li>
+                    <li data-at="26.3"><b data-l="ko">2분</b><b data-l="en">2 min</b><span data-l="ko">전화 안내</span><span data-l="en">Phone button</span></li>
+                    <li data-at="28.4"><b data-l="ko">5분</b><b data-l="en">5 min</b><span data-l="ko">만료</span><span data-l="en">Expires</span></li>
                   </ol>
-                  <p class="note" data-at="30.5">상태마다 화면 하나, 모두 69개. 정상 흐름뿐 아니라 취소, 실패, 연결 끊김, 다크 모드까지 그렸습니다.</p>
+                  <p data-l="ko" class="note" data-at="30.5">상태마다 화면 하나, 모두 69개. 정상 흐름뿐 아니라 취소, 실패, 연결 끊김, 다크 모드까지 그렸습니다.</p>
+                  <p data-l="en" class="note" data-at="30.5">One screen per state, 69 in all. Beyond the happy path, I drew cancellations, failures, lost connections and dark mode.</p>
                   <figure class="tc-static" data-beat="4"></figure>
                 </div>
 
                 <div class="ph-step" data-beat="5">
-                  <p class="sk">실제 서비스</p>
-                  <h3>tag-c.kr에서<br>운영 중입니다</h3>
+                  <p data-l="ko" class="sk">실제 서비스</p>
+                  <p data-l="en" class="sk">LIVE SERVICE</p>
+                  <h3 data-l="ko">tag-c.kr에서<br>운영 중입니다</h3>
+                  <h3 data-l="en">Running live<br>at tag-c.kr</h3>
                   <ul class="points tc-points">
-                    <li data-pt="0">호출 뒤 30초, 2분, 5분 단계로 범위 확대, 전화 안내, 만료</li>
-                    <li data-pt="1">여러 기사가 동시에 수락해도 한 명에게만 배정</li>
-                    <li data-pt="2">기사 위치와 도착 예정 시간 실시간 표시</li>
-                    <li data-pt="3">위치정보 제공 기록을 남기고 1년 뒤 삭제</li>
+                    <li data-l="ko" data-pt="0">호출 뒤 30초, 2분, 5분 단계로 범위 확대, 전화 안내, 만료</li>
+                    <li data-l="en" data-pt="0">After a call, the search widens at 30 seconds, offers a phone call at 2 minutes and expires at 5</li>
+                    <li data-l="ko" data-pt="1">여러 기사가 동시에 수락해도 한 명에게만 배정</li>
+                    <li data-l="en" data-pt="1">When several drivers accept at once, only one gets the ride</li>
+                    <li data-l="ko" data-pt="2">기사 위치와 도착 예정 시간 실시간 표시</li>
+                    <li data-l="en" data-pt="2">Driver location and arrival time shown live</li>
+                    <li data-l="ko" data-pt="3">위치정보 제공 기록을 남기고 1년 뒤 삭제</li>
+                    <li data-l="en" data-pt="3">Location disclosure records are kept and deleted after one year</li>
                   </ul>
                   <dl class="facts tc-facts">
-                    <dt>기술</dt><dd>NestJS, PostgreSQL + PostGIS, React 19, SSE, Docker Compose, AWS</dd>
-                    <dt>기록</dt><dd>커밋 13개, 앱 6종, DB 마이그레이션 13개, 테스트 파일 약 40개</dd>
+                    <dt data-l="ko">기술</dt><dt data-l="en">Stack</dt><dd>NestJS, PostgreSQL + PostGIS, React 19, SSE, Docker Compose, AWS</dd>
+                    <dt data-l="ko">기록</dt><dt data-l="en">Record</dt><dd data-l="ko">커밋 13개, 앱 6종, DB 마이그레이션 13개, 테스트 파일 약 40개</dd><dd data-l="en">13 commits, 6 apps, 13 database migrations, about 40 test files</dd>
                   </dl>
                   <div class="links tc-links">
-                    <a href="https://tag-c.kr" rel="noopener">tag-c.kr 열기</a>
-                    <span class="locked">저장소는 비공개</span>
+                    <a data-l="ko" href="https://tag-c.kr" rel="noopener">tag-c.kr 열기</a>
+                    <a data-l="en" href="https://tag-c.kr" rel="noopener">Open tag-c.kr</a>
+                    <span data-l="ko" class="locked">저장소는 비공개</span>
+                    <span data-l="en" class="locked">Private repository</span>
                   </div>
                   <figure class="tc-shots-static">
-                    <img data-shot="0" src="./assets/shots/tagc.jpg" alt="택씨 소개 페이지 첫 화면. 태그하면 택시가 와요" loading="lazy" decoding="async" width="1440" height="900">
-                    <img data-shot="1" src="./assets/shots/tagc-m.jpg" alt="택씨 소개 페이지 모바일 화면" loading="lazy" decoding="async" width="780" height="1688">
-                    <figcaption>운영 중인 tag-c 첫 화면 / 모바일 화면</figcaption>
+                    <img data-shot="0" src="./assets/shots/tagc.jpg" alt="택씨 소개 페이지 첫 화면. 태그하면 택시가 와요" loading="lazy" decoding="async" width="1440" height="900" data-la data-en-alt="tag-c landing page, in Korean: tag it and a taxi comes">
+                    <img data-shot="1" src="./assets/shots/tagc-m.jpg" alt="택씨 소개 페이지 모바일 화면" loading="lazy" decoding="async" width="780" height="1688" data-la data-en-alt="tag-c landing page on mobile">
+                    <figcaption data-l="ko">운영 중인 tag-c 첫 화면 / 모바일 화면</figcaption>
+                    <figcaption data-l="en">Live tag-c home page / on mobile</figcaption>
                   </figure>
                 </div>
 
@@ -1529,33 +1695,38 @@ html.still *{animation:none!important;transition:none!important}
             <div class="phx-screens tc-screens" id="tcScreens" data-demo="0" data-mode="anim">
               <div class="phx-rig" id="tcRig">
                 <div class="scr scr-main tc-main" id="tcMain">
-                  <div class="scr-bar"><i></i><i></i><i></i><span id="tcBarT">소개 영상 · 택씨</span><em id="tcTime">00:00</em></div>
+                  <div class="scr-bar"><i></i><i></i><i></i><span data-l="ko" id="tcBarT">소개 영상 · 택씨</span><span data-l="en" id="tcBarT">Intro video · tag-c</span><em id="tcTime">00:00</em></div>
                   <div class="tc-view" id="tcView">
-                    <img class="tc-poster" id="tcPoster" src="./assets/tagc/tc-b0-ko.jpg" alt="" width="1280" height="720" decoding="async">
-                    <div class="tc-web"><img data-shot="0" src="./assets/shots/tagc.jpg" alt="택씨 소개 페이지 첫 화면. 태그하면 택시가 와요" loading="lazy" decoding="async" width="1440" height="900"></div>
+                    <img class="tc-poster" id="tcPoster" src="./assets/tagc/tc-b0-ko.jpg" alt="" width="1280" height="720" decoding="async" data-la data-en-src="./assets/tagc/tc-b0-en.jpg">
+                    <div class="tc-web"><img data-shot="0" src="./assets/shots/tagc.jpg" alt="택씨 소개 페이지 첫 화면. 태그하면 택시가 와요" loading="lazy" decoding="async" width="1440" height="900" data-la data-en-alt="tag-c landing page, in Korean: tag it and a taxi comes"></div>
                     <div class="tc-shield" aria-hidden="true"></div>
                   </div>
                   <div class="tc-prog" aria-hidden="true"><i id="tcProg"></i></div>
                   <div class="scr-glow"></div>
                 </div>
                 <div class="scr scr-demo tc-phone">
-                  <img data-shot="1" src="./assets/shots/tagc-m.jpg" alt="택씨 소개 페이지 모바일 화면" loading="lazy" decoding="async" width="780" height="1688">
+                  <img data-shot="1" src="./assets/shots/tagc-m.jpg" alt="택씨 소개 페이지 모바일 화면" loading="lazy" decoding="async" width="780" height="1688" data-la data-en-alt="tag-c landing page on mobile">
                 </div>
               </div>
-              <p class="cap" aria-live="off"><b>실제 화면</b><span id="tcCap">운영 중인 tag-c 첫 화면 / 모바일 화면</span></p>
+              <p class="cap" aria-live="off"><b data-l="ko">실제 화면</b><b data-l="en">Real screens</b><span data-l="ko" id="tcCap">운영 중인 tag-c 첫 화면 / 모바일 화면</span><span data-l="en" id="tcCap">Live tag-c home page / on mobile</span></p>
               <div class="fullbtns tc-btns">
-                <button type="button" id="tcPlay" aria-pressed="false">일시정지</button>
-                <button type="button" id="tcReplay">처음부터</button>
-                <button type="button" data-tcfull="intro">전체 보기 · 소개 26초</button>
-                <button type="button" data-tcfull="design">전체 보기 · 설계 48초</button>
+                <button data-l="ko" type="button" id="tcPlay" aria-pressed="false">일시정지</button>
+                <button data-l="en" type="button" id="tcPlay" aria-pressed="false">Pause</button>
+                <button data-l="ko" type="button" id="tcReplay">처음부터</button>
+                <button data-l="en" type="button" id="tcReplay">From the start</button>
+                <button data-l="ko" type="button" data-tcfull="intro">전체 보기 · 소개 26초</button>
+                <button data-l="en" type="button" data-tcfull="intro">Full view · intro 26 s</button>
+                <button data-l="ko" type="button" data-tcfull="design">전체 보기 · 설계 48초</button>
+                <button data-l="en" type="button" data-tcfull="design">Full view · design 48 s</button>
               </div>
             </div>
 
           </div>
         </div>
       </div>
-      <dialog id="tcDialog" aria-label="택씨 영상 전체 보기">
-        <button type="button" class="close" id="tcClose">닫기 ✕</button>
+      <dialog id="tcDialog" aria-label="택씨 영상 전체 보기" data-la data-en-aria-label="tag-c video, full view">
+        <button data-l="ko" type="button" class="close" id="tcClose">닫기 ✕</button>
+        <button data-l="en" type="button" class="close" id="tcClose">Close ✕</button>
         <div class="tc-dlg" id="tcDlgBox"></div>
       </dialog>
     </section>
@@ -1565,7 +1736,7 @@ html.still *{animation:none!important;transition:none!important}
 </section>
 
 <!-- ===== ABOUT: the person ===== -->
-<section class="about" id="about" aria-label="소개">
+<section class="about" id="about" aria-label="소개" data-la data-en-aria-label="About">
   <div class="about-track" id="aboutTrack">
     <div class="about-stick">
       <div class="about-ui">
@@ -1577,42 +1748,51 @@ html.still *{animation:none!important;transition:none!important}
 
             <div class="step" data-step="0">
               <p class="sk">01 — WHO</p>
-              <h2>이종환. 풀스택 개발자, 부산.</h2>
-              <p>대학 행정·학사 시스템을 6년 9개월 만들었습니다. 화면부터 API, DB, 배포까지 한 사람이 이어서 맡아 왔고, 지금은 오래된 시스템을 AI로 옮기는 일과 사내 AI 교육을 맡고 있습니다.</p>
-              <p>퇴근 뒤에는 되풀이되는 일을 적어 두었다가 시스템으로 만듭니다.</p>
+              <h2 data-l="ko">이종환. 풀스택 개발자, 부산.</h2>
+              <h2 data-l="en">Jonghwan Lee. Full-stack developer, Busan.</h2>
+              <p data-l="ko">대학 행정·학사 시스템을 6년 9개월 만들었습니다. 화면부터 API, DB, 배포까지 한 사람이 이어서 맡아 왔고, 지금은 오래된 시스템을 AI로 옮기는 일과 사내 AI 교육을 맡고 있습니다.</p>
+              <p data-l="en">I spent 6 years and 9 months building university administration and academic systems, carrying each one myself from the screens to the APIs, database and deployment. Since 2026 I have been migrating legacy systems with AI and running AI training inside my company.</p>
+              <p data-l="ko">퇴근 뒤에는 되풀이되는 일을 적어 두었다가 시스템으로 만듭니다.</p>
+              <p data-l="en">After work, I write down what keeps repeating, then build it into a system.</p>
               <div class="nums">
-                <div><b><span data-count="6">6</span><em>년</em> <span data-count="9">9</span><em>개월</em></b>대학 행정·학사 시스템</div>
-                <div><b><span data-count="10">10</span><em>여 곳</em></b>만든 대학</div>
-                <div><b>2026<em>~</em></b>AI 이관 · 사내 AI 교육</div>
+                <div data-l="ko"><b><span data-count="6">6</span><em>년</em> <span data-count="9">9</span><em>개월</em></b>대학 행정·학사 시스템</div>
+                <div data-l="en"><b><span data-count="6">6</span><em>yr</em> <span data-count="9">9</span><em>mo</em></b>University admin and academic systems</div>
+                <div data-l="ko"><b><span data-count="10">10</span><em>여 곳</em></b>만든 대학</div>
+                <div data-l="en"><b><span data-count="10">10</span><em>+</em></b>Universities</div>
+                <div data-l="ko"><b>2026<em>~</em></b>AI 이관 · 사내 AI 교육</div>
+                <div data-l="en"><b>2026<em>~</em></b>AI migration · in-house AI training</div>
               </div>
             </div>
 
             <div class="step" data-step="1">
               <p class="sk">02 — PATH</p>
-              <h2>공장에서 시스템까지.</h2>
+              <h2 data-l="ko">공장에서 시스템까지.</h2>
+              <h2 data-l="en">From the factory floor to systems.</h2>
               <ol class="tl" id="tl">
                 <span class="fill" aria-hidden="true"></span>
-                <li><b>2013 · 공장</b><span>매크로로 공정 모니터링을 자동화했습니다.</span></li>
-                <li><b>쇼핑몰</b><span>상품 등록 도구를 만들어 썼습니다.</span></li>
-                <li><b>개발자 · 6년 9개월</b><span>대학 10여 곳의 행정·학사 시스템을 화면부터 API, DB, 배포까지 만들었습니다.</span></li>
-                <li><b>2026 ~</b><span>오래된 시스템을 AI로 옮기는 일, 사내 AI 교육을 맡고 있습니다.</span></li>
-                <li><b>퇴근 뒤</b><span>적어 둔 반복 작업을 시스템으로 만듭니다. 첫 AI 도구는 2023년 ChatGPT 단축키였습니다.</span></li>
+                <li><b data-l="ko">2013 · 공장</b><b data-l="en">2013 · Factory</b><span data-l="ko">매크로로 공정 모니터링을 자동화했습니다.</span><span data-l="en">Automated process monitoring with macros.</span></li>
+                <li><b data-l="ko">쇼핑몰</b><b data-l="en">Online shop</b><span data-l="ko">상품 등록 도구를 만들어 썼습니다.</span><span data-l="en">Built a product listing tool and used it.</span></li>
+                <li><b data-l="ko">개발자 · 6년 9개월</b><b data-l="en">Developer · 6 yr 9 mo</b><span data-l="ko">대학 10여 곳의 행정·학사 시스템을 화면부터 API, DB, 배포까지 만들었습니다.</span><span data-l="en">Built administration and academic systems for more than ten universities, from the screens to the APIs, database and deployment.</span></li>
+                <li><b>2026 ~</b><span data-l="ko">오래된 시스템을 AI로 옮기는 일, 사내 AI 교육을 맡고 있습니다.</span><span data-l="en">Migrating legacy systems with AI and running AI training inside the company.</span></li>
+                <li><b data-l="ko">퇴근 뒤</b><b data-l="en">After work</b><span data-l="ko">적어 둔 반복 작업을 시스템으로 만듭니다. 첫 AI 도구는 2023년 ChatGPT 단축키였습니다.</span><span data-l="en">Building the repeated tasks I wrote down into systems. My first AI tool was a ChatGPT hotkey, in 2023.</span></li>
               </ol>
             </div>
 
             <div class="step" data-step="2">
               <p class="sk">03 — STRENGTH</p>
-              <h2>복잡한 업무를 단순한 시스템으로.</h2>
+              <h2 data-l="ko">복잡한 업무를 단순한 시스템으로.</h2>
+              <h2 data-l="en">Complex work, simple systems.</h2>
               <ul class="cards">
-                <li><b><i>A</i>화면부터 DB, 배포까지</b><span>대학 10여 곳의 행정·학사 시스템을 화면부터 API, DB, 배포까지 만들었습니다.</span></li>
-                <li><b><i>B</i>운영까지 가는 마무리</b><span>결제, 권한, 배포, 백업, 인수인계까지 했습니다. K9 총판몰에는 배포·백업·복구·되돌리기 스크립트와 인수인계 문서를 붙여 넘겼습니다.</span></li>
-                <li><b><i>C</i>AI를 업무 흐름 안으로</b><span>AI가 초안을 내고 사람이 확인하는 구조로 설계합니다. 회의 녹음에서 결정과 할 일을 뽑는 ProjectHub를 혼자 기획해 운영합니다.</span></li>
+                <li><b data-l="ko"><i>A</i>화면부터 DB, 배포까지</b><b data-l="en"><i>A</i>From screens to database and deployment</b><span data-l="ko">대학 10여 곳의 행정·학사 시스템을 화면부터 API, DB, 배포까지 만들었습니다.</span><span data-l="en">Built administration and academic systems for more than ten universities, from the screens to the APIs, database and deployment.</span></li>
+                <li><b data-l="ko"><i>B</i>운영까지 가는 마무리</b><b data-l="en"><i>B</i>Finished all the way to production</b><span data-l="ko">결제, 권한, 배포, 백업, 인수인계까지 했습니다. K9 총판몰에는 배포·백업·복구·되돌리기 스크립트와 인수인계 문서를 붙여 넘겼습니다.</span><span data-l="en">Payments, permissions, deployment, backups and handover are part of the work. The K9 wholesale mall was handed over with deploy, backup, restore and rollback scripts, plus handover documents.</span></li>
+                <li><b data-l="ko"><i>C</i>AI를 업무 흐름 안으로</b><b data-l="en"><i>C</i>AI inside the workflow</b><span data-l="ko">AI가 초안을 내고 사람이 확인하는 구조로 설계합니다. 회의 녹음에서 결정과 할 일을 뽑는 ProjectHub를 혼자 기획해 운영합니다.</span><span data-l="en">I design it so the AI drafts and a person checks. I planned and run ProjectHub on my own; it pulls decisions and action items out of meeting recordings.</span></li>
               </ul>
             </div>
 
             <div class="step" data-step="3">
               <p class="sk">04 — STACK</p>
-              <h2>문제에 맞는 기술을 선택합니다.</h2>
+              <h2 data-l="ko">문제에 맞는 기술을 선택합니다.</h2>
+              <h2 data-l="en">I pick the technology to fit the problem.</h2>
               <ul class="stack" id="stackList">
                 <li style="--c:var(--ice)"><b>FRONTEND</b><span>React · TypeScript · Next.js · Tailwind</span></li>
                 <li style="--c:var(--peri)"><b>BACKEND</b><span>C# · ASP.NET · Node.js · Python · NestJS</span></li>
@@ -1624,14 +1804,16 @@ html.still *{animation:none!important;transition:none!important}
 
             <div class="step" data-step="4">
               <p class="sk">05 — WORK STYLE</p>
-              <h2>이렇게 일합니다.</h2>
+              <h2 data-l="ko">이렇게 일합니다.</h2>
+              <h2 data-l="en">How I work.</h2>
               <ul class="how">
-                <li><b>되풀이되는 일을 적어 둔다</b><span>두 번 하는 일은 스크립트로 바꿉니다.</span></li>
-                <li><b>규칙으로 되는 일은 규칙으로</b><span>AI는 필요한 곳에, 사람이 누를 때만 씁니다.</span></li>
-                <li><b>AI의 결과는 사람이 확인한다</b><span>근거는 원문에서 코드가 꺼내 오고, 반영은 사람이 합니다.</span></li>
-                <li><b>만들고 끝내지 않는다</b><span>배포 자동화, 백업과 복구, 되돌리기, 인수인계 문서까지 남깁니다.</span></li>
+                <li><b data-l="ko">되풀이되는 일을 적어 둔다</b><b data-l="en">Write down what repeats</b><span data-l="ko">두 번 하는 일은 스크립트로 바꿉니다.</span><span data-l="en">If I do something twice, it becomes a script.</span></li>
+                <li><b data-l="ko">규칙으로 되는 일은 규칙으로</b><b data-l="en">If rules can do it, use rules</b><span data-l="ko">AI는 필요한 곳에, 사람이 누를 때만 씁니다.</span><span data-l="en">AI only where it is needed, and only when a person asks for it.</span></li>
+                <li><b data-l="ko">AI의 결과는 사람이 확인한다</b><b data-l="en">A person checks the AI's output</b><span data-l="ko">근거는 원문에서 코드가 꺼내 오고, 반영은 사람이 합니다.</span><span data-l="en">Code pulls the evidence from the source, and a person applies the result.</span></li>
+                <li><b data-l="ko">만들고 끝내지 않는다</b><b data-l="en">Building is not the end</b><span data-l="ko">배포 자동화, 백업과 복구, 되돌리기, 인수인계 문서까지 남깁니다.</span><span data-l="en">Deploy automation, backup and restore, rollback and handover documents come with it.</span></li>
               </ul>
-              <p class="pull">기술의 목적은 더 나은 경험입니다.</p>
+              <p data-l="ko" class="pull">기술의 목적은 더 나은 경험입니다.</p>
+              <p data-l="en" class="pull">Technology is there to make the experience better.</p>
             </div>
 
           </div>
@@ -1644,19 +1826,21 @@ html.still *{animation:none!important;transition:none!important}
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="contact-top">
-      <figure class="contact-photo"><img src="./assets/img/profile-gen.png" alt="명함을 건네는 이종환" width="704" height="939"></figure>
+      <figure class="contact-photo"><img src="./assets/img/profile-gen.png" alt="명함을 건네는 이종환" width="704" height="939" data-la data-en-alt="Jonghwan Lee holding out a business card"></figure>
       <div class="contact-say">
-        <h2>패턴을 찾으면<br>시스템으로 만듭니다.</h2>
+        <h2 data-l="ko">패턴을 찾으면<br>시스템으로 만듭니다.</h2>
+        <h2 data-l="en">When I find a pattern,<br>I turn it into a system.</h2>
         <div class="bcard">
-          <p class="bc-head"><b class="bc-name" data-ink="name">이종환<i>.</i></b><span class="bc-role" data-ink="label">FULL-STACK DEVELOPER · BUSAN</span></p>
+          <p class="bc-head"><b data-l="ko" class="bc-name" data-ink="name">이종환<i>.</i></b><b data-l="en" class="bc-name" data-ink="name">Jonghwan Lee<i>.</i></b><span class="bc-role" data-ink="label">FULL-STACK DEVELOPER · BUSAN</span></p>
           <div class="bc-mailrow">
             <a class="bc-mail" href="mailto:aoperat@gmail.com"><small data-ink="hot">EMAIL</small><b data-ink="mail">aoperat@gmail.com</b></a>
-            <button class="bc-copy" type="button" data-copy="aoperat@gmail.com" data-done="복사됨" aria-label="이메일 주소 복사">복사</button>
+            <button data-l="ko" class="bc-copy" type="button" data-copy="aoperat@gmail.com" data-done="복사됨" aria-label="이메일 주소 복사">복사</button>
+            <button data-l="en" class="bc-copy" type="button" data-copy="aoperat@gmail.com" data-done="Copied" aria-label="Copy e-mail address">Copy</button>
           </div>
           <ul class="bc-rows">
             <li><a href="https://github.com/aoperat"><small data-ink="label">GITHUB</small><b data-ink="val">github.com/aoperat</b></a></li>
-            <li><a href="https://dolparo.com"><small data-ink="label">만든 서비스</small><b data-ink="val">dolparo.com</b></a></li>
-            <li><a href="https://aoperat.github.io"><small data-ink="label">블로그</small><b data-ink="val">aoperat.github.io</b></a></li>
+            <li><a href="https://dolparo.com"><small data-l="ko" data-ink="label">만든 서비스</small><small data-l="en" data-ink="label">PRODUCTS</small><b data-ink="val">dolparo.com</b></a></li>
+            <li><a href="https://aoperat.github.io"><small data-l="ko" data-ink="label">블로그</small><small data-l="en" data-ink="label">BLOG</small><b data-ink="val">aoperat.github.io</b></a></li>
           </ul>
         </div>
       </div>
@@ -1664,9 +1848,10 @@ html.still *{animation:none!important;transition:none!important}
   </div>
 </section>
 </main>
-<footer><div class="wrap">이종환 · Three.js · GLSL · GSAP ScrollTrigger. 사진 입자는 photo-particles 작업물에서 가져왔습니다. <a href="./assets/c/licenses.txt">오픈소스 출처</a></div></footer>
+<footer><div data-l="ko" class="wrap">이종환 · Three.js · GLSL · GSAP ScrollTrigger. 사진 입자는 photo-particles 작업물에서 가져왔습니다. <a href="./assets/c/licenses.txt">오픈소스 출처</a></div><div data-l="en" class="wrap">Jonghwan Lee · Three.js · GLSL · GSAP ScrollTrigger. The photo particles come from my photo-particles project. <a href="./assets/c/licenses.txt">Open-source credits</a></div></footer>
 
-<script src="./assets/c/data-ko.js?v=705dd625"></script>
+<script src="./assets/c/lang.js?v=4e23038c"></script>
+<script>document.write('<script src="' + (PF_LANG === 'en' ? './assets/c/data-en.js?v=cc96274e' : './assets/c/data-ko.js?v=705dd625') + '"><\/script>')</script>
 <script src="./assets/c/cases.js?v=14de649e" data-base="./"></script>
 <script src="./assets/vendor/gsap/gsap.min.js?v=2d26f4c0"></script>
 <script src="./assets/vendor/gsap/ScrollTrigger.min.js?v=489bcf6d"></script>
@@ -2076,7 +2261,11 @@ html.still *{animation:none!important;transition:none!important}
   var playBtn = document.getElementById('cbPlay'), replayBtn = document.getElementById('cbReplay');
 
   function setPlayLabel(){
+    if (PF_LANG === 'ko') {
     playBtn.textContent = userPaused ? '재생' : '일시정지';
+    } else {
+    playBtn.textContent = userPaused ? 'Play' : 'Pause';
+    }
     playBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
   }
   function seek(t, play){
@@ -2165,7 +2354,11 @@ html.still *{animation:none!important;transition:none!important}
 <script>
 /* ---- phones: long secondary text folds behind a tap (it stays in the DOM; desktop never sees the buttons) ---- */
 (function(){
+  if (PF_LANG === 'ko') {
   var LB = ['그래프를 그린 방법', '핵심 포인트 4가지'];
+  } else {
+  var LB = ['How the graph was drawn', '4 key points'];
+  }
   [['#cbflow .cb-cap', LB[0]], ['#centumbob .points', LB[1]]].forEach(function(d){
     var t = document.querySelector(d[0]); if (!t) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'm-fold'; b.textContent = d[1]; b.setAttribute('aria-expanded', 'false');
@@ -2184,9 +2377,17 @@ html.still *{animation:none!important;transition:none!important}
   var B = './assets/projecthub/';
   function item(poster, seg, file, label, cls){
     var wrap = document.createElement('div'); wrap.className = 'ps ' + cls;
+    if (PF_LANG === 'ko') {
     var img = new Image(); img.src = B + poster; img.loading = 'lazy'; img.alt = label + ' 장면'; wrap.appendChild(img);
+    } else {
+    var img = new Image(); img.src = B + poster; img.loading = 'lazy'; img.alt = label + ', still'; wrap.appendChild(img);
+    }
     var t = document.createElement('span'); t.className = 't'; t.textContent = label; wrap.appendChild(t);
+    if (PF_LANG === 'ko') {
     var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', label + ' 재생'); b.textContent = '\u25B6';
+    } else {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Play: ' + label); b.textContent = '\u25B6';
+    }
     b.addEventListener('click', function(){
       var v = document.createElement('video'); v.controls = true; v.muted = true; v.playsInline = true; v.autoplay = true; v.loop = true;
       v.src = B + file + '#t=' + seg; wrap.replaceChild(v, img); b.remove(); t.remove();
@@ -2194,8 +2395,13 @@ html.still *{animation:none!important;transition:none!important}
     wrap.appendChild(b); return wrap;
   }
   document.querySelectorAll('.ph-static').forEach(function(f){
+    if (PF_LANG === 'ko') {
     f.appendChild(item(f.dataset.poster, f.dataset.seg, 'projecthub-ai-motion.mp4', '해설 영상', 'ex'));
     if (f.dataset.dposter) f.appendChild(item(f.dataset.dposter, f.dataset.dseg, 'projecthub-app-demo.mp4', '실제 화면', 'demo'));
+    } else {
+    f.appendChild(item(f.dataset.poster, f.dataset.seg, 'projecthub-ai-motion.en.mp4', 'Explainer film', 'ex'));
+    if (f.dataset.dposter) f.appendChild(item(f.dataset.dposter, f.dataset.dseg, 'projecthub-app-demo.en-ui.mp4', 'Real screens', 'demo'));
+    }
   });
 })();
 </script>
@@ -2537,7 +2743,11 @@ async function boot(){
   try { img = await loadImage(PHOTO.src); } catch(e){ fallback('portrait-image', e); return; }
   try { data = samplePhoto(img, PHOTO); } catch(e){ fallback('portrait-sample', e); return; }
   /* fonts only polish the first paint: never wait for them longer than 2.5 s, and never fail because of them */
+  if (PF_LANG === 'ko') {
   try { await withTimeout(Promise.all([document.fonts.load('700 40px "Hahmlet"','할 일이 메일과 메신저에 묻힌다'), document.fonts.load('500 26px "IBM Plex Mono"','→ ProjectHub PART 01 / 04')]), 2500); } catch(e){}
+  } else {
+  try { await withTimeout(Promise.all([document.fonts.load('700 40px "Hahmlet"','Tasks get buried in mail and chat'), document.fonts.load('500 26px "IBM Plex Mono"','→ ProjectHub PART 01 / 04')]), 2500); } catch(e){}
+  }
 
   let renderer;
   try { renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:false, powerPreference:'high-performance'}); }
@@ -3061,15 +3271,25 @@ async function boot(){
   /* ---------- ProjectHub film chapter ---------- */
   const PH = './assets/projecthub/';
   const BEATS = [
+    ...(PF_LANG === 'ko' ? [
     {ex:[.3,5.0],   demo:null,        exP:'p-ex-0.jpg'},
     {ex:[6.4,20.6], demo:[47.5,60.3], exP:'p-ex-1.jpg', dP:'p-demo-1.jpg'},
     {ex:[21.8,34.8],demo:[12,47.3],   exP:'p-ex-2.jpg', dP:'p-demo-2.jpg'},
     {ex:[36,47.8],  demo:[.3,11.8],   exP:'p-ex-3.jpg', dP:'p-demo-3.jpg'},
     {ex:[48.6,59.6],demo:null,        exP:'p-ex-4.jpg'},
     {ex:[60.2,69.8],demo:null,        exP:'p-ex-5.jpg'}
+    ] : [
+    {ex:[.3,5.0],   demo:null,        exP:'p-ex-0.en.jpg'},
+    {ex:[6.4,20.6], demo:[47.4,64.0], exP:'p-ex-1.en.jpg', dP:'p-demo-1.en.jpg'},
+    {ex:[21.8,34.8],demo:[12.5,47.2],   exP:'p-ex-2.en.jpg', dP:'p-demo-2.en.jpg'},
+    {ex:[36,47.8],  demo:[.3,12.3],   exP:'p-ex-3.en.jpg', dP:'p-demo-3.en.jpg'},
+    {ex:[48.6,59.6],demo:null,        exP:'p-ex-4.en.jpg'},
+    {ex:[60.2,69.8],demo:null,        exP:'p-ex-5.en.jpg'}
+    ])
   ];
   // Korean captions derived from projecthub-app-demo.en.srt (kept short)
   const CUES = [
+    ...(PF_LANG === 'ko' ? [
     [.3,4.0,'홈 · 하루 브리핑. 사실은 규칙이 모으고 문장은 AI가 쓰며, 문장마다 근거 칩이 붙습니다.'],
     [4.2,7.8,'고객 메일이 사흘째 대기 중. 클릭 한 번으로 AI가 답장 초안을 씁니다.'],
     [8.0,11.8,'초안은 보내지도 저장되지도 않습니다. 모르는 값은 빈칸으로 남겨 사람이 채웁니다.'],
@@ -3084,6 +3304,22 @@ async function boot(){
     [47.5,55.0,'회의 녹음. 전사본이 서술형 회의록이 되고, 요약·주제·할 일·미결 사항이 모두 시각에 연결됩니다.'],
     [55.2,58.3,'AI 제안. 결정·의견·할 일이 인용과 함께 나오고, 사람이 적용하거나 버립니다.'],
     [58.5,60.3,'화자는 AI가 추정하고 사람이 확정합니다.']
+    ] : [
+    [.3,4.5,'Home: a daily briefing. Rules gather the facts, AI writes the sentences, each with evidence chips.'],
+    [4.7,8.4,'A customer email has waited three days. One click asks the AI for a reply draft.'],
+    [8.6,12.3,'The draft is never sent or stored. Unknown values stay as placeholders for the user to fill in.'],
+    [12.5,16.6,'Schedule board: me, the team, meeting rooms and vehicles in one table.'],
+    [16.8,21.0,'HubBot opens on any screen. "Book the small meeting room, the day after tomorrow, 10 to 11 am."'],
+    [21.2,25.6,'It asks only for what is missing: who is attending?'],
+    [25.8,29.6,'Attendees are picked with buttons, job titles filled in automatically.'],
+    [29.8,34.8,'Then the subject and purpose of the meeting.'],
+    [35.0,40.2,'Everything is set and the room is free, so it books right away, with an undo button.'],
+    [40.4,44.0,'"Any car free tomorrow at 2?"'],
+    [44.2,47.2,'It checks the vehicle bookings and lists the free cars, each with a one-click "book this car".'],
+    [47.4,56.2,'Meeting recording: the transcript becomes narrative minutes. Summary, topics, to-dos, open issues, all linked to timestamps.'],
+    [56.4,61.4,'AI suggestions: decisions, opinions and actions, each with its quote. A person applies or discards them.'],
+    [61.6,64.0,'Speakers are guessed by AI and confirmed by a person.']
+    ])
   ];
   const vEx = document.getElementById('vEx'), vDemo = document.getElementById('vDemo'), vFull = document.getElementById('vFull');
   const phScreens = document.getElementById('phScreens'), phRig = document.getElementById('phRig'), scrMain = document.getElementById('scrMain');
@@ -3096,8 +3332,13 @@ async function boot(){
   function want(v,t){ v._want = t; if (v.readyState >= 1) { try { v.currentTime = t; } catch(e){} } }
   [vEx,vDemo].forEach(v=>v.addEventListener('loadedmetadata',()=>{ if (v._want != null) { try { v.currentTime = v._want; } catch(e){} } }));
   function phLoad(demo){
+    if (PF_LANG === 'ko') {
     if (!phLoaded){ phLoaded = true; vEx.preload = 'auto'; vEx.src = PH + 'projecthub-ai-motion.mp4'; want(vEx, BEATS[Math.max(phBeat,0)].ex[0]); }
     if (demo && !demoLoaded){ demoLoaded = true; vDemo.preload = 'auto'; vDemo.src = PH + 'projecthub-app-demo.mp4'; }
+    } else {
+    if (!phLoaded){ phLoaded = true; vEx.preload = 'auto'; vEx.src = PH + 'projecthub-ai-motion.en.mp4'; want(vEx, BEATS[Math.max(phBeat,0)].ex[0]); }
+    if (demo && !demoLoaded){ demoLoaded = true; vDemo.preload = 'auto'; vDemo.src = PH + 'projecthub-app-demo.en-ui.mp4'; }
+    }
   }
   function setBeat(i){
     const b = BEATS[i];
@@ -3112,7 +3353,11 @@ async function boot(){
   const fmt = t => { t = Math.max(0,t|0); return String((t/60)|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); };
   document.querySelectorAll('[data-full]').forEach(btn=>btn.addEventListener('click',()=>{
     modalOpen = true; vEx.pause(); vDemo.pause();
+    if (PF_LANG === 'ko') {
     vFull.src = PH + (btn.dataset.full === 'ex' ? 'projecthub-ai-motion.mp4' : 'projecthub-app-demo.mp4'); vFull.preload = 'auto';
+    } else {
+    vFull.src = PH + (btn.dataset.full === 'ex' ? 'projecthub-ai-motion.en.mp4' : 'projecthub-app-demo.en-ui.mp4'); vFull.preload = 'auto';
+    }
     if (phDlg.showModal) phDlg.showModal(); else phDlg.setAttribute('open','');
     vFull.play().catch(()=>{});
   }));

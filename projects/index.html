@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="alternate" hreflang="ko" href="./">
-<link rel="alternate" hreflang="en" href="../en/projects/">
-<link rel="alternate" hreflang="x-default" href="./">
+<link rel="canonical" href="https://aoperat.github.io/portfolio/projects/">
+<link rel="alternate" hreflang="ko" href="https://aoperat.github.io/portfolio/projects/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://aoperat.github.io/portfolio/projects/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://aoperat.github.io/portfolio/projects/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2305090d%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23ff9d5c%27/%3E%3C/svg%3E">
 <title>전체 작업 — 이종환</title>
 <meta name="description" content="이종환 포트폴리오의 전체 작업. 대표 사례 4건을 뺀 19건을 영상, 실제 화면, 카드로 정리했습니다.">
@@ -19,6 +20,35 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+/* Language, decided before anything is drawn: ?lang=ko|en in the address, else the visitor's saved choice (KO/EN buttons),
+   else the browser's language list (first Korean or English entry wins; neither → English).
+   The page source is Korean; English text sits next to it in [data-l="en"] elements and assets/c/lang.js removes the unused language. */
+(function(){
+  var EN = {"title":"All projects — Jonghwan Lee","desc":"All work in the portfolio of Jonghwan Lee. The 19 cases beyond the 4 flagship chapters, shown with video, real screens and cards.","ogTitle":"All projects — Jonghwan Lee","ogDesc":"All work in the portfolio of Jonghwan Lee. The 19 cases beyond the 4 flagship chapters, shown with video, real screens and cards.","ogImage":"https://aoperat.github.io/portfolio/assets/og-en.jpg","ogLocale":"en_US"};
+  var d = document, root = d.documentElement, L = null, src = 'auto', m = /[?&]lang=(ko|en)(?:&|$)/i.exec(location.search);
+  if (m){ L = m[1].toLowerCase(); src = 'url'; }
+  if (!L) try { var s = localStorage.getItem('pf-lang'); if (s === 'ko' || s === 'en'){ L = s; src = 'saved'; } } catch(e){}
+  if (!L){
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length && !L; i++){ var p = String(list[i]).toLowerCase().split('-')[0]; if (p === 'ko' || p === 'en') L = p; }
+    if (!L) L = 'en';
+  }
+  window.PF_LANG = L; root.lang = L; root.setAttribute('data-lang-src', src);
+  if (L !== 'en') return;
+  var set = function(sel, v){ var e = d.querySelector(sel); if (e) e.setAttribute('content', v); };
+  d.title = EN.title; set('meta[name="description"]', EN.desc);
+  set('meta[property="og:title"]', EN.ogTitle); set('meta[property="og:description"]', EN.ogDesc);
+  set('meta[property="og:image"]', EN.ogImage); set('meta[property="og:locale"]', EN.ogLocale);
+})();
+</script>
+<style>
+html[lang="ko"] [data-l="en"],html[lang="en"] [data-l="ko"]{display:none!important}
+nav .lang{display:inline-flex;align-items:center;white-space:nowrap}
+nav .lang a{color:var(--dim)}
+nav .lang a+a::before{content:"/";margin:0 .45em;color:var(--dim);opacity:.55}
+nav .lang a[aria-current]{color:var(--ice)}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -143,24 +173,29 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 html.still *{animation:none!important;transition:none!important}
 </style>
 <link rel="stylesheet" href="../assets/c/cases.css?v=63b30cf5">
+<link rel="stylesheet" href="../assets/c/en.css">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <header class="top">
   <div class="wrap">
-    <a class="name" href="../">이종환<i>.</i></a>
-    <nav aria-label="바로가기">
-      <a href="#work" id="navWork">프로젝트</a>
-      <a href="../#about">소개</a>
-      <a href="../#contact" class="nav-cta">연락</a>
-      <a class="lang" href="../en/projects/" lang="en" hreflang="en">English</a>
+    <a data-l="ko" class="name" href="../">이종환<i>.</i></a>
+    <a data-l="en" class="name" href="../">Jonghwan Lee<i>.</i></a>
+    <nav aria-label="바로가기" data-la data-en-aria-label="Site navigation">
+      <a data-l="ko" href="#work" id="navWork">프로젝트</a>
+      <a data-l="en" href="#work" id="navWork">Projects</a>
+      <a data-l="ko" href="../#about">소개</a>
+      <a data-l="en" href="../#about">About</a>
+      <a data-l="ko" href="../#contact" class="nav-cta">연락</a>
+      <a data-l="en" href="../#contact" class="nav-cta">Contact</a>
+      <span class="lang" role="group" aria-label="Language"><a href="?lang=ko" data-lang-set="ko" lang="ko" hreflang="ko" title="한국어">KO</a><a href="?lang=en" data-lang-set="en" lang="en" hreflang="en" title="English">EN</a></span>
     </nav>
   </div>
 </header>
 
 <main id="top">
-<section class="chapter" id="work" aria-label="전체 작업">
+<section class="chapter" id="work" aria-label="전체 작업" data-la data-en-aria-label="All projects">
   <div class="wrap">
     <div class="ch-head" data-r>
       <h2></h2>
@@ -170,9 +205,10 @@ html.still *{animation:none!important;transition:none!important}
 </section>
 <div id="work-more"></div>
 </main>
-<footer><div class="wrap">이종환 · 전체 작업 · <a href="../assets/c/licenses.txt">오픈소스 출처</a></div></footer>
+<footer><div data-l="ko" class="wrap">이종환 · 전체 작업 · <a href="../assets/c/licenses.txt">오픈소스 출처</a></div><div data-l="en" class="wrap">Jonghwan Lee · All projects · <a href="../assets/c/licenses.txt">Open-source credits</a></div></footer>
 
-<script src="../assets/c/data-ko.js?v=705dd625"></script>
+<script src="../assets/c/lang.js?v=4e23038c"></script>
+<script>document.write('<script src="' + (PF_LANG === 'en' ? '../assets/c/data-en.js?v=cc96274e' : '../assets/c/data-ko.js?v=705dd625') + '"><\/script>')</script>
 <script src="../assets/c/cases.js?v=14de649e" data-base="../"></script>
 <script type="module">
 /* Calm particle backdrop for the projects page: one Points object, drifting slowly, tinted by the part being read.

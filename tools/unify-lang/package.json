@@ -1,0 +1,12 @@
+{
+  "name": "unify-lang",
+  "private": true,
+  "description": "One-time merge of the Korean and English pages into one page per URL",
+  "type": "module",
+  "scripts": {
+    "build": "cd ../.. && node tools/unify-lang/build.mjs"
+  },
+  "dependencies": {
+    "parse5": "^8.1.1"
+  }
+}
