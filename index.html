@@ -872,11 +872,14 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 .crop.mob img{width:100%;left:0;top:-123%}
 .cap2{font-size:12px;line-height:1.4;color:var(--faint);margin-top:-4px}
 /* videos */
-/* one video: left column of .cols, the lists and links sit beside it */
-#centumbob .facts{margin-top:22px}
+/* two videos side by side on the text column; the lists below use the same two columns, so each sits under a video */
+.cb-clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cbg);margin-top:26px}
+#centumbob{--cbg:clamp(18px,2.4vw,32px)}
+#centumbob .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cbg);margin-top:26px}
 .cb-clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05090d;border:1px solid var(--line)}
 .cb-clip figcaption{margin-top:8px;font-family:var(--f-mono);font-size:11.5px;color:var(--dim);letter-spacing:.04em}
 @media (max-width:760px){.cam{height:240px}}
+@media (max-width:860px){.cb-clips,#centumbob .cols{grid-template-columns:minmax(0,1fr)}}
 
 @media (max-width:1280px){
   .cbflow{width:100%;left:0;transform:none}
@@ -912,9 +915,10 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
   .cbflow.tabbed .cb-btns{margin-top:6px}
   .cb-legend{margin-top:10px}
   .cb-cap{margin-top:6px;padding:12px 14px}
+  .cb-clips{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px;margin-top:16px;padding-bottom:4px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .cb-clips figure{flex:0 0 84%;min-width:0;scroll-snap-align:start}
   #centumbob .cols{margin-top:18px;gap:14px}
   #centumbob .points{gap:7px}
-  #centumbob .facts{margin-top:14px}
   .m-fold{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px;margin-top:10px;padding:9px 12px;font:inherit;font-size:13.5px;font-weight:600;text-align:left;color:var(--ink);background:var(--back,rgba(10,18,22,.7));border:1px solid var(--line);border-radius:3px;cursor:pointer}
   .m-fold::after{content:"+";font-family:var(--f-mono);font-weight:400;font-size:20px;line-height:1;color:var(--ice)}
   .m-fold[aria-expanded="true"]::after{content:"\2212"}
@@ -1536,19 +1540,22 @@ html.still *{animation:none!important;transition:none!important}
           This graph draws two JSON files from the repository folder <a href="https://github.com/aoperat/centumbob/tree/HEAD/n8n-workflows">n8n-workflows</a> (Ace Hightech and Cubi E-Centum, 14 nodes each) as nine boxes. Grouped together are the 4 fetch nodes (blog page, post URL, post HTML, title extraction), the 2 title comparison nodes (Merge, Set) and the 2 Telegram nodes (set message, Send Telegram Msg). Photo menus are not in these two JSON files; stage 3 shows the path where the backend takes an image and reads it with Tesseract OCR and GPT-4o Vision (<code>N8N_INTEGRATION.md</code>).
         </figcaption>
       </figure>
+      <div class="cb-clips" data-r>
+        <figure class="cb-clip"><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-intro-ko.jpg" aria-label="센텀밥집 소개 영상"><source src="./assets/video/centumbob-intro-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-intro-en.jpg" aria-label="Centum Bob intro video"><source src="./assets/video/centumbob-intro-en.mp4" type="video/mp4"></video><figcaption data-l="ko">소개 영상 26초</figcaption><figcaption data-l="en">Intro, 26 s</figcaption></figure>
+        <figure class="cb-clip"><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-process-ko.jpg" aria-label="센텀밥집 동작 설명 영상"><source src="./assets/video/centumbob-process-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-process-en.jpg" aria-label="Centum Bob how-it-works video"><source src="./assets/video/centumbob-process-en.mp4" type="video/mp4"></video><figcaption data-l="ko">동작 설명 30초</figcaption><figcaption data-l="en">How it works, 30 s</figcaption></figure>
+      </div>
       <div class="cols">
-        <figure class="cb-clip" data-r><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-intro-ko.jpg" aria-label="센텀밥집 소개 영상"><source src="./assets/video/centumbob-intro-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-intro-en.jpg" aria-label="Centum Bob intro video"><source src="./assets/video/centumbob-intro-en.mp4" type="video/mp4"></video><figcaption data-l="ko">소개 영상 26초</figcaption><figcaption data-l="en">Intro, 26 s</figcaption></figure>
+        <ul class="points" data-r>
+          <li data-l="ko">식당이 글을 올리는 요일과 시간대에만 1~3분 간격으로 확인하는 스케줄 6개</li>
+          <li data-l="en">Six schedules poll every 1 to 3 minutes, only on the days and hours each restaurant usually posts</li>
+          <li data-l="ko">표로 올린 식단은 코드가 글에서 바로 읽고, 사진으로 올린 식단만 AI가 읽음</li>
+          <li data-l="en">Menus posted as tables are read straight from the page by code. Only menus posted as photos go to AI</li>
+          <li data-l="ko">출처는 네이버 블로그, 카카오톡 채널, 기관 게시판 세 종류</li>
+          <li data-l="en">Three kinds of sources: Naver blogs, KakaoTalk channels and an institution's notice board</li>
+          <li data-l="ko">같은 글을 두 번 처리하지 않도록 마지막 글 제목을 저장해 비교</li>
+          <li data-l="en">The last post title is stored and compared, so the same post is never processed twice</li>
+        </ul>
         <div>
-          <ul class="points" data-r>
-            <li data-l="ko">식당이 글을 올리는 요일과 시간대에만 1~3분 간격으로 확인하는 스케줄 6개</li>
-            <li data-l="en">Six schedules poll every 1 to 3 minutes, only on the days and hours each restaurant usually posts</li>
-            <li data-l="ko">표로 올린 식단은 코드가 글에서 바로 읽고, 사진으로 올린 식단만 AI가 읽음</li>
-            <li data-l="en">Menus posted as tables are read straight from the page by code. Only menus posted as photos go to AI</li>
-            <li data-l="ko">출처는 네이버 블로그, 카카오톡 채널, 기관 게시판 세 종류</li>
-            <li data-l="en">Three kinds of sources: Naver blogs, KakaoTalk channels and an institution's notice board</li>
-            <li data-l="ko">같은 글을 두 번 처리하지 않도록 마지막 글 제목을 저장해 비교</li>
-            <li data-l="en">The last post title is stored and compared, so the same post is never processed twice</li>
-          </ul>
           <dl class="facts" data-r>
             <dt data-l="ko">기술</dt><dt data-l="en">Stack</dt><dd>n8n, GPT-4o Vision, Tesseract, Express, React, Supabase, Telegram</dd>
             <dt data-l="ko">기록</dt><dt data-l="en">Record</dt><dd data-l="ko">워크플로우 노드 87개, 커밋 99개, 2026-01-06 ~ 02-09</dd><dd data-l="en">87 workflow nodes, 99 commits, 2026-01-06 to 02-09</dd>
