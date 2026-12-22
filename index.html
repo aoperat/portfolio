@@ -10,10 +10,10 @@
 <link rel="alternate" hreflang="x-default" href="https://aoperat.github.io/portfolio/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2305090d%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23ff9d5c%27/%3E%3C/svg%3E">
 <title>이종환 — 모든 일은 패턴이 있습니다</title>
-<meta name="description" content="모든 일은 패턴이 있고, 패턴이 있으면 시스템화할 수 있습니다. 풀스택 개발자 이종환의 포트폴리오: 흩어진 입자에서 패턴이 나타나 사례 23건의 시스템이 되고 기술 별자리로 모입니다.">
+<meta name="description" content="모든 일은 패턴이 있고, 패턴이 있으면 시스템화할 수 있습니다. 풀스택 개발자 이종환의 포트폴리오: 흩어진 입자에서 패턴이 나타나 사례 24건의 시스템이 되고 기술 별자리로 모입니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="풀스택 개발자 · AI 교육자 이종환">
-<meta property="og:description" content="모든 일은 패턴이 있고, 패턴이 있으면 시스템화할 수 있습니다. 풀스택 개발자 이종환의 포트폴리오: 흩어진 입자에서 패턴이 나타나 사례 23건의 시스템이 되고 기술 별자리로 모입니다.">
+<meta property="og:description" content="모든 일은 패턴이 있고, 패턴이 있으면 시스템화할 수 있습니다. 풀스택 개발자 이종환의 포트폴리오: 흩어진 입자에서 패턴이 나타나 사례 24건의 시스템이 되고 기술 별자리로 모입니다.">
 <meta property="og:url" content="https://aoperat.github.io/portfolio/">
 <meta property="og:image" content="https://aoperat.github.io/portfolio/assets/og-ko.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
    else the browser's language list (first Korean or English entry wins; neither → English).
    The page source is Korean; English text sits next to it in [data-l="en"] elements and assets/c/lang.js removes the unused language. */
 (function(){
-  var EN = {"title":"Jonghwan Lee — Everything has a pattern","desc":"Everything has a pattern, and what has a pattern can be made into a system. Portfolio of Jonghwan Lee, full-stack developer in Busan: scattered particles form a pattern, the pattern becomes 23 cases of systems, and the systems gather into a constellation of skills.","ogTitle":"Jonghwan Lee — Full-stack developer · AI educator","ogDesc":"Everything has a pattern, and what has a pattern can be made into a system. Portfolio of Jonghwan Lee, full-stack developer in Busan: scattered particles form a pattern, the pattern becomes 23 cases of systems, and the systems gather into a constellation of skills.","ogImage":"https://aoperat.github.io/portfolio/assets/og-en.jpg","ogLocale":"en_US"};
+  var EN = {"title":"Jonghwan Lee — Everything has a pattern","desc":"Everything has a pattern, and what has a pattern can be made into a system. Portfolio of Jonghwan Lee, full-stack developer in Busan: scattered particles form a pattern, the pattern becomes 24 cases of systems, and the systems gather into a constellation of skills.","ogTitle":"Jonghwan Lee — Full-stack developer · AI educator","ogDesc":"Everything has a pattern, and what has a pattern can be made into a system. Portfolio of Jonghwan Lee, full-stack developer in Busan: scattered particles form a pattern, the pattern becomes 24 cases of systems, and the systems gather into a constellation of skills.","ogImage":"https://aoperat.github.io/portfolio/assets/og-en.jpg","ogLocale":"en_US"};
   var d = document, root = d.documentElement, L = null, src = 'auto', m = /[?&]lang=(ko|en)(?:&|$)/i.exec(location.search);
   if (m){ L = m[1].toLowerCase(); src = 'url'; }
   if (!L) try { var s = localStorage.getItem('pf-lang'); if (s === 'ko' || s === 'en'){ L = s; src = 'saved'; } } catch(e){}
@@ -878,18 +878,24 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 #harness .cols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);margin-top:26px}
 #harness .points{margin-bottom:22px}
 .hxflow{margin:clamp(22px,3vw,34px) 0 0}
-.hx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.hx-steps li{position:relative;padding:16px 16px 18px;border:1px solid var(--line);border-left-width:0;border-top:2px solid var(--c);background:rgba(5,9,13,.72);--c:var(--peri)}
+.hx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.hx-steps li{position:relative;padding:16px 13px 18px;border:1px solid var(--line);border-left-width:0;border-top:2px solid var(--c);background:rgba(5,9,13,.72);--c:var(--peri)}
 .hx-steps li:first-child{border-left-width:1px}
 .hx-steps li[data-kind="code"]{--c:var(--mint)}
+.hx-steps li[data-kind="human"]{--c:var(--ember);background:rgba(255,157,92,.07)}
+.hx-gate.hx-note{padding-left:0}
+.hx-gate.hx-note::before{display:none}
+#harness .points b{font-weight:600;color:var(--ink)}
 .hx-steps li:not(:last-child)::after{content:"";position:absolute;z-index:1;right:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--bg);border-top:1px solid var(--dim);border-right:1px solid var(--dim);transform:rotate(45deg)}
 .hx-steps b{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.1em;color:var(--c)}
-.hx-steps strong{display:block;margin-top:8px;font-size:clamp(15px,1.25vw,17px);line-height:1.35;color:var(--ink)}
+.hx-steps strong{display:block;margin-top:8px;font-size:clamp(14px,1.02vw,16px);line-height:1.35;color:var(--ink)}
 .hx-gate{display:block;margin-top:12px;padding:10px 0 0 18px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.45;color:var(--dim);position:relative}
 .hx-gate::before{content:"";position:absolute;left:1px;top:15px;width:8px;height:8px;border:1px solid var(--mint);transform:rotate(45deg)}
 .hxflow figcaption{margin-top:14px;font-size:13.5px;color:var(--dim);max-width:86ch}
 @media (max-width:860px){
   #harness .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1100px){
   .hx-steps{grid-template-columns:minmax(0,1fr)}
   .hx-steps li{border-left-width:1px;border-top:1px solid var(--line);border-left:2px solid var(--c);padding:12px 14px 13px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
   .hx-steps li:not(:first-child){border-top-width:0}
@@ -1288,43 +1294,45 @@ html.still *{animation:none!important;transition:none!important}
     <article class="proj" id="harness">
       <header class="proj-head" data-r>
         <span class="idx" aria-hidden="true">06</span>
-        <div><p data-l="ko" class="tag">AI · 2026-12 공개</p><p data-l="en" class="tag">AI · Public since 2026-12</p><h3>migration-harness</h3></div>
+        <div><p data-l="ko" class="tag">AI · 2026-12 공개 · 저장소 migration-harness</p><p data-l="en" class="tag">AI · Public since 2026-12 · repo migration-harness</p><h3 data-l="ko">마이그레이션 오케스트레이션</h3><h3 data-l="en">Migration orchestration</h3></div>
       </header>
-      <blockquote data-l="ko" class="gripe-q" data-r><i>반복되던 일</i>AI에게 화면 이관을 맡기면 조용히 빠뜨린다<small>만든 에이전트에게 잘 됐냐고 물으면 늘 잘 됐다고 한다</small></blockquote>
-      <blockquote data-l="en" class="gripe-q" data-r><i>What kept repeating</i>Ask AI to migrate a screen and things quietly go missing<small>Ask the agent that wrote it and it always says it went well</small></blockquote>
-      <p data-l="ko" class="sum" data-r>오래된 ASP.NET WebForms 화면을 React, .NET API, SQL Server 저장 프로시저 구조로 옮기는 일을 AI 에이전트에게 맡기고, 결과를 코드로 검사해 통과한 것만 내보내는 하네스입니다. 실제 프로젝트에서 쓰던 저장소를 정리한 공개판입니다.</p>
-      <p data-l="en" class="sum" data-r>A harness that hands the migration of legacy ASP.NET WebForms screens to React, a .NET API and SQL Server stored procedures over to AI agents, checks the result with code, and ships only what passes. It is the public edition of a repository used on a real project.</p>
-      <figure class="hxflow" data-r aria-label="migration-harness 처리 흐름: 옛 화면 분석에서 검증까지 다섯 단계와 단계별 검사" data-la data-en-aria-label="migration-harness flow: five steps from analyzing the old screen to verification, each with its check">
+      <blockquote data-l="ko" class="gripe-q" data-r><i>반복되던 일</i>수작업 이관을 에이전트에게 위임했다<small>사람에게 남은 일은 요청 한 줄과 마지막 확인</small></blockquote>
+      <blockquote data-l="en" class="gripe-q" data-r><i>What kept repeating</i>Manual migration, delegated to agents<small>What is left for a person: a one-line request and the final check</small></blockquote>
+      <p data-l="ko" class="sum" data-r>사람이 화면마다 손으로 하던 이관을 AI 에이전트에게 위임한 사례입니다. 사람은 요청 한 줄과 마지막 확인만 하고, 옛 화면 분석, 변환, 검사, 자동 수정, 검증은 LangGraph 오케스트레이터가 에이전트들에게 순서대로 시킵니다. 합격 판정은 에이전트가 아니라 코드가 하고, 치명적인 문제에서만 멈춰 사람에게 묻습니다. 실제 프로젝트에서 쓰던 저장소를 정리한 공개판입니다.</p>
+      <p data-l="en" class="sum" data-r>A case of delegating to AI agents the migration a person used to do by hand, screen by screen. A person writes a one-line request and does the final check. In between, a LangGraph orchestrator has agents analyze the old screen, convert it, check it, repair it and verify it, in order. Code decides what passes, not the agent, and the run pauses for a person only on fatal issues. It is the public edition of a repository used on a real project.</p>
+      <figure class="hxflow" data-r aria-label="요청에서 최종 확인까지: 사람 두 칸 사이에 위임한 다섯 단계와 단계별 검사" data-la data-en-aria-label="From request to final check: five delegated steps with their checks, between two steps done by a person">
         <ol class="hx-steps">
+          <li data-kind="human"><b data-l="ko">사람</b><b data-l="en">Person</b><strong data-l="ko">요청 한 줄</strong><strong data-l="en">One-line request</strong><span data-l="ko" class="hx-gate hx-note">옛 화면 ID → 새 화면 ID</span><span data-l="en" class="hx-gate hx-note">Old screen ID → new screen ID</span></li>
           <li data-kind="code"><b data-l="ko">코드</b><b data-l="en">Code</b><strong data-l="ko">옛 화면 분석</strong><strong data-l="en">Analyze the old screen</strong><span data-l="ko" class="hx-gate">체크리스트 추출</span><span data-l="en" class="hx-gate">Checklist extracted</span></li>
           <li data-kind="ai"><b>AI</b><strong data-l="ko">스펙 작성</strong><strong data-l="en">Write the spec</strong><span data-l="ko" class="hx-gate">게이트 · 스펙 검사</span><span data-l="en" class="hx-gate">Gate · spec check</span></li>
           <li data-kind="ai"><b>AI</b><strong data-l="ko">SP 생성</strong><strong data-l="en">Generate the SP</strong><span data-l="ko" class="hx-gate">게이트 · SP 규칙 검사</span><span data-l="en" class="hx-gate">Gate · SP rule check</span></li>
           <li data-kind="ai"><b>AI</b><strong data-l="ko">백엔드 · 프론트 생성</strong><strong data-l="en">Generate backend · frontend</strong><span data-l="ko" class="hx-gate">게이트 · 시그니처 비교, 타입 검사</span><span data-l="en" class="hx-gate">Gate · signature compare, type check</span></li>
           <li data-kind="ai"><b>AI</b><strong data-l="ko">다른 에이전트가 검증</strong><strong data-l="en">Other agents verify</strong><span data-l="ko" class="hx-gate">반박 → 수정 → 재검사</span><span data-l="en" class="hx-gate">Rebut → fix → recheck</span></li>
+          <li data-kind="human"><b data-l="ko">사람</b><b data-l="en">Person</b><strong data-l="ko">최종 확인</strong><strong data-l="en">Final check</strong><span data-l="ko" class="hx-gate hx-note">치명적 문제 때만 중간에 호출</span><span data-l="en" class="hx-gate hx-note">Called in midway only on fatal issues</span></li>
         </ol>
-        <figcaption data-l="ko">합격 판정은 에이전트가 아니라 코드(게이트)가 합니다. 게이트에서 실패하면 수정 에이전트가 고친 뒤 다시 검사하고(횟수 제한), 치명적인 문제는 멈춰서 사람 판단을 기다립니다. 저장소 README의 구조도를 다섯 칸으로 묶어 그렸습니다.</figcaption>
-        <figcaption data-l="en">Code (the gates) decides what passes, not the agent. When a gate fails, a repair agent fixes it and the check runs again, a bounded number of times. Fatal issues pause for a human decision. This draws the diagram in the repository README as five boxes.</figcaption>
+        <figcaption data-l="ko">사람이 하는 일은 양 끝의 두 칸뿐입니다. 가운데 다섯 단계는 위임한 구간으로, 오케스트레이터가 순서대로 진행하고 합격 판정은 코드(게이트)가 합니다. 게이트에서 실패하면 수정 에이전트가 고친 뒤 다시 검사하고(횟수 제한), 치명적인 문제는 멈춰서 사람 판단을 기다립니다. 저장소 README의 구조도를 묶어 그렸습니다.</figcaption>
+        <figcaption data-l="en">A person does only the two boxes at the ends. The five steps in between are the delegated part: the orchestrator runs them in order, and code (the gates) decides what passes. When a gate fails, a repair agent fixes it and the check runs again, a bounded number of times. Fatal issues pause for a human decision. This groups the diagram in the repository README.</figcaption>
       </figure>
       <div class="cols">
-        <figure class="cb-clip" data-r><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-ko.jpg" aria-label="migration-harness 소개 영상"><source src="./assets/video/harness-intro-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-en.jpg" aria-label="migration-harness intro video"><source src="./assets/video/harness-intro-en.mp4" type="video/mp4"></video><figcaption data-l="ko">소개 영상 56초 · 채팅방 장면은 실제 운영 흐름을 재현한 것이고, 메신저 연동 도구는 공개 저장소에 없습니다</figcaption><figcaption data-l="en">Intro, 56 s · the chat room scenes re-create the real working flow; the messenger integration is not in the public repository</figcaption></figure>
+        <figure class="cb-clip" data-r><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-ko.jpg" aria-label="마이그레이션 오케스트레이션 소개 영상"><source src="./assets/video/harness-intro-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-en.jpg" aria-label="Migration orchestration intro video"><source src="./assets/video/harness-intro-en.mp4" type="video/mp4"></video><figcaption data-l="ko">소개 영상 56초 · 운영에서는 채팅방으로 요청을 받고 결과를 알렸습니다. 영상은 그 흐름을 재현한 것이고, 메신저 연동 도구는 공개 저장소에 없어 공개판은 명령 한 줄로 시작합니다</figcaption><figcaption data-l="en">Intro, 56 s · in production the request came in and the result went out through a chat room. The video re-creates that flow. The messenger integration is not in the public repository, which starts from one command line</figcaption></figure>
         <div>
           <ul class="points" data-r>
-            <li data-l="ko">순서와 분기는 LangGraph 그래프(코드)가 정하고, 각 단계의 내용만 에이전트(프롬프트)가 맡음</li>
-            <li data-l="en">Order and branching live in a LangGraph graph (code). Agents (prompts) only fill in each step</li>
-            <li data-l="ko">에이전트가 통과했다고 말해도 게이트가 다시 확인. 실패하면 횟수 제한 안에서 자동 수정 뒤 재검사</li>
-            <li data-l="en">Even when an agent says it passed, a gate checks again. A failure goes to bounded auto-repair, then a recheck</li>
-            <li data-l="ko">만든 에이전트와 다른 에이전트가 검증하고, 반박 전담 에이전트가 오탐을 한 번 더 거름</li>
-            <li data-l="en">Agents other than the author verify the work, and a rebuttal agent filters false alarms once more</li>
-            <li data-l="ko">실행마다 SQLite에 체크포인트를 저장해, 멈춘 뒤에도 실패한 노드부터 이어 감</li>
-            <li data-l="en">Every run is checkpointed in SQLite, so after a pause it resumes from the failed node</li>
+            <li data-l="ko"><b>사람은 요청 한 줄과 마지막 확인만. 그 사이의 분석, 변환, 검사, 수정, 검증은 에이전트에게 위임</b></li>
+            <li data-l="en"><b>A person writes one line and does the final check. The analysis, conversion, checks, repair and verification in between are delegated to agents</b></li>
+            <li data-l="ko">다음에 무엇을 할지는 프롬프트가 아니라 LangGraph 그래프(코드)가 정함. 에이전트는 각 단계의 내용만 맡음</li>
+            <li data-l="en">What comes next is decided by a LangGraph graph (code), not by a prompt. Agents only fill in each step</li>
+            <li data-l="ko">위임해도 되는 이유: 에이전트가 통과했다고 말해도 게이트가 다시 확인하고, 실패하면 횟수 제한 안에서 자동 수정 뒤 재검사. 만든 에이전트와 다른 에이전트가 검증</li>
+            <li data-l="en">Why it can be delegated: even when an agent says it passed, a gate checks again, and a failure goes to bounded auto-repair and a recheck. Agents other than the author verify the work</li>
+            <li data-l="ko">치명적인 문제에서만 멈춰 사람에게 묻고, SQLite 체크포인트가 있어 멈춘 곳부터 이어 감</li>
+            <li data-l="en">It pauses for a person only on fatal issues, and SQLite checkpoints let it resume from where it stopped</li>
           </ul>
           <dl class="facts" data-r>
             <dt data-l="ko">기술</dt><dt data-l="en">Stack</dt><dd>Python, LangGraph, Claude Code, SQLite, GitHub Actions</dd>
-            <dt data-l="ko">기록</dt><dt data-l="en">Record</dt><dd data-l="ko">테스트 493개(오케스트레이터 383, 도구 110), 그래프 노드 58개, 프롬프트 템플릿 32개, 오케스트레이터 Python 약 11,000줄. WebForms 시스템 2개 이관에 적용</dd><dd data-l="en">493 tests (orchestrator 383, tools 110), 58 graph nodes, 32 prompt templates, about 11,000 lines of orchestrator Python. Used to migrate 2 WebForms systems</dd>
+            <dt data-l="ko">기록</dt><dt data-l="en">Record</dt><dd data-l="ko">WebForms 시스템 2개 이관에 적용. 오케스트레이터 Python 약 11,000줄, 그래프 노드 58개, 프롬프트 템플릿 32개, 테스트 493개(오케스트레이터 383, 도구 110)</dd><dd data-l="en">Used to migrate 2 WebForms systems. About 11,000 lines of orchestrator Python, 58 graph nodes, 32 prompt templates, 493 tests (orchestrator 383, tools 110)</dd>
           </dl>
           <div class="links" data-r>
-            <a data-l="ko" href="https://github.com/aoperat/migration-harness" rel="noopener">코드 보기</a>
-            <a data-l="en" href="https://github.com/aoperat/migration-harness" rel="noopener">View code</a>
+            <a data-l="ko" href="https://github.com/aoperat/migration-harness" rel="noopener">코드 보기 · migration-harness</a>
+            <a data-l="en" href="https://github.com/aoperat/migration-harness" rel="noopener">View code · migration-harness</a>
           </div>
         </div>
       </div>
@@ -1933,7 +1941,7 @@ html.still *{animation:none!important;transition:none!important}
 <footer><div data-l="ko" class="wrap">이종환 · Three.js · GLSL · GSAP ScrollTrigger. 사진 입자는 photo-particles 작업물에서 가져왔습니다. <a href="./assets/c/licenses.txt">오픈소스 출처</a></div><div data-l="en" class="wrap">Jonghwan Lee · Three.js · GLSL · GSAP ScrollTrigger. The photo particles come from my photo-particles project. <a href="./assets/c/licenses.txt">Open-source credits</a></div></footer>
 
 <script src="./assets/c/lang.js?v=4e23038c"></script>
-<script>document.write('<script src="' + (PF_LANG === 'en' ? './assets/c/data-en.js?v=d447e933' : './assets/c/data-ko.js?v=845048de') + '"><\/script>')</script>
+<script>document.write('<script src="' + (PF_LANG === 'en' ? './assets/c/data-en.js?v=60d84378' : './assets/c/data-ko.js?v=64d52f14') + '"><\/script>')</script>
 <script src="./assets/c/cases.js?v=10a3b856" data-base="./"></script>
 <script src="./assets/vendor/gsap/gsap.min.js?v=2d26f4c0"></script>
 <script src="./assets/vendor/gsap/ScrollTrigger.min.js?v=489bcf6d"></script>
