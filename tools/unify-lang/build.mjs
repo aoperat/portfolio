@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import { parse } from 'parse5';
 
 const REF = process.argv[2] || 'main';
-const SITE = 'https://aoperat.github.io/portfolio/';
+const SITE = 'https://dolparo.com/portfolio/';
 const show = p => execFileSync('git', ['show', `${REF}:${p}`], { encoding: 'utf8', maxBuffer: 1 << 28 }).replace(/\r\n/g, '\n');
 const sha8 = s => createHash('sha1').update(s).digest('hex').slice(0, 8);
 
@@ -272,7 +272,7 @@ function stub(page, m) {
 <meta name="twitter:card" content="summary_large_image">
 <script>
 /* The English page moved into the single page at ${to.replace('?lang=en', '')} (this address stays valid for links already shared). */
-location.replace(${JSON.stringify(to)} + location.hash);
+if (location.hostname !== "aoperat.github.io") location.replace(${JSON.stringify(to)} + location.hash);
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=${to}"></noscript>
 <style>body{margin:0;background:#05090d;color:#cfe;font:14px/1.6 system-ui,sans-serif;padding:24px}a{color:#9fe}</style>

@@ -7,7 +7,11 @@ FROM alpine:3.22 AS build
 # BASE_PATH: 사이트를 둘 경로. "/" 면 주소 맨 위(예: http://localhost:8130/),
 #            "/portfolio" 면 GitHub Pages 처럼 하위 경로(…/portfolio/)에서 열린다.
 # SITE_URL : 검색엔진·공유 미리보기용 대표 주소(canonical, og:url, og:image).
-#            비워 두면 원본 그대로(https://aoperat.github.io/portfolio) 둔다.
+#            저장소 HTML 에는 https://dolparo.com/portfolio 로 적혀 있다. 비워 두거나 같은 값이면 그대로 두고,
+#            다른 값이면 그 주소로 바꿔서 내보낸다.
+# 그리고 "새 주소로 옮겼습니다" 안내(<noscript data-moved> 한 줄)는 옛 주소(GitHub Pages)에서만
+# 필요하므로 여기서는 뺀다. 옛 주소에서 새 주소로 넘기는 <head> 맨 위 스크립트는 그대로 두는데,
+# 주소가 aoperat.github.io 일 때만 움직이므로 여기서는 아무 일도 하지 않는다.
 ARG BASE_PATH=/
 ARG SITE_URL=
 
@@ -21,8 +25,9 @@ RUN set -eu; \
     mv /src/docker /docker; \
     mkdir -p "/out/html$base"; \
     cp -a /src/. "/out/html$base/"; \
-    if [ -n "$SITE_URL" ]; then \
-      find /out/html -name '*.html' -exec sed -i "s#https://aoperat\.github\.io/portfolio#${SITE_URL%/}#g" {} +; \
+    find /out/html -name '*.html' -exec sed -i '/<noscript data-moved>/d' {} +; \
+    if [ -n "$SITE_URL" ] && [ "${SITE_URL%/}" != "https://dolparo.com/portfolio" ]; then \
+      find /out/html -name '*.html' -exec sed -i "s#https://dolparo\.com/portfolio#${SITE_URL%/}#g" {} +; \
     fi; \
     redirect=""; \
     [ -n "$base" ] && redirect="location = / { return 302 $base/; }"; \
