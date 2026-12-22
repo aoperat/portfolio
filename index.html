@@ -874,6 +874,30 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 /* videos */
 /* two videos side by side on the text column; the lists below use the same two columns, so each sits under a video */
 .cb-clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cbg);margin-top:26px}
+/* ===== migration-harness chapter: five-step flow with the check under each step, then video beside the points ===== */
+#harness .cols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);margin-top:26px}
+#harness .points{margin-bottom:22px}
+.hxflow{margin:clamp(22px,3vw,34px) 0 0}
+.hx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.hx-steps li{position:relative;padding:16px 16px 18px;border:1px solid var(--line);border-left-width:0;border-top:2px solid var(--c);background:rgba(5,9,13,.72);--c:var(--peri)}
+.hx-steps li:first-child{border-left-width:1px}
+.hx-steps li[data-kind="code"]{--c:var(--mint)}
+.hx-steps li:not(:last-child)::after{content:"";position:absolute;z-index:1;right:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--bg);border-top:1px solid var(--dim);border-right:1px solid var(--dim);transform:rotate(45deg)}
+.hx-steps b{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.1em;color:var(--c)}
+.hx-steps strong{display:block;margin-top:8px;font-size:clamp(15px,1.25vw,17px);line-height:1.35;color:var(--ink)}
+.hx-gate{display:block;margin-top:12px;padding:10px 0 0 18px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.45;color:var(--dim);position:relative}
+.hx-gate::before{content:"";position:absolute;left:1px;top:15px;width:8px;height:8px;border:1px solid var(--mint);transform:rotate(45deg)}
+.hxflow figcaption{margin-top:14px;font-size:13.5px;color:var(--dim);max-width:86ch}
+@media (max-width:860px){
+  #harness .cols{grid-template-columns:minmax(0,1fr)}
+  .hx-steps{grid-template-columns:minmax(0,1fr)}
+  .hx-steps li{border-left-width:1px;border-top:1px solid var(--line);border-left:2px solid var(--c);padding:12px 14px 13px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
+  .hx-steps li:not(:first-child){border-top-width:0}
+  .hx-steps li:not(:last-child)::after{right:auto;left:22px;top:auto;bottom:-7px;margin:0;transform:rotate(135deg)}
+  .hx-steps strong{margin-top:0}
+  .hx-gate{grid-column:1 / -1;margin-top:6px;padding-top:7px}
+  .hx-gate::before{top:12px}
+}
 #centumbob{--cbg:clamp(18px,2.4vw,32px)}
 #centumbob .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cbg);margin-top:26px}
 .cb-clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05090d;border:1px solid var(--line)}
@@ -1261,6 +1285,51 @@ html.still *{animation:none!important;transition:none!important}
 
 <section class="chapter" id="work-more">
   <div class="wrap">
+    <article class="proj" id="harness">
+      <header class="proj-head" data-r>
+        <span class="idx" aria-hidden="true">06</span>
+        <div><p data-l="ko" class="tag">AI · 2026-12 공개</p><p data-l="en" class="tag">AI · Public since 2026-12</p><h3>migration-harness</h3></div>
+      </header>
+      <blockquote data-l="ko" class="gripe-q" data-r><i>반복되던 일</i>AI에게 화면 이관을 맡기면 조용히 빠뜨린다<small>만든 에이전트에게 잘 됐냐고 물으면 늘 잘 됐다고 한다</small></blockquote>
+      <blockquote data-l="en" class="gripe-q" data-r><i>What kept repeating</i>Ask AI to migrate a screen and things quietly go missing<small>Ask the agent that wrote it and it always says it went well</small></blockquote>
+      <p data-l="ko" class="sum" data-r>오래된 ASP.NET WebForms 화면을 React, .NET API, SQL Server 저장 프로시저 구조로 옮기는 일을 AI 에이전트에게 맡기고, 결과를 코드로 검사해 통과한 것만 내보내는 하네스입니다. 실제 프로젝트에서 쓰던 저장소를 정리한 공개판입니다.</p>
+      <p data-l="en" class="sum" data-r>A harness that hands the migration of legacy ASP.NET WebForms screens to React, a .NET API and SQL Server stored procedures over to AI agents, checks the result with code, and ships only what passes. It is the public edition of a repository used on a real project.</p>
+      <figure class="hxflow" data-r aria-label="migration-harness 처리 흐름: 옛 화면 분석에서 검증까지 다섯 단계와 단계별 검사" data-la data-en-aria-label="migration-harness flow: five steps from analyzing the old screen to verification, each with its check">
+        <ol class="hx-steps">
+          <li data-kind="code"><b data-l="ko">코드</b><b data-l="en">Code</b><strong data-l="ko">옛 화면 분석</strong><strong data-l="en">Analyze the old screen</strong><span data-l="ko" class="hx-gate">체크리스트 추출</span><span data-l="en" class="hx-gate">Checklist extracted</span></li>
+          <li data-kind="ai"><b>AI</b><strong data-l="ko">스펙 작성</strong><strong data-l="en">Write the spec</strong><span data-l="ko" class="hx-gate">게이트 · 스펙 검사</span><span data-l="en" class="hx-gate">Gate · spec check</span></li>
+          <li data-kind="ai"><b>AI</b><strong data-l="ko">SP 생성</strong><strong data-l="en">Generate the SP</strong><span data-l="ko" class="hx-gate">게이트 · SP 규칙 검사</span><span data-l="en" class="hx-gate">Gate · SP rule check</span></li>
+          <li data-kind="ai"><b>AI</b><strong data-l="ko">백엔드 · 프론트 생성</strong><strong data-l="en">Generate backend · frontend</strong><span data-l="ko" class="hx-gate">게이트 · 시그니처 비교, 타입 검사</span><span data-l="en" class="hx-gate">Gate · signature compare, type check</span></li>
+          <li data-kind="ai"><b>AI</b><strong data-l="ko">다른 에이전트가 검증</strong><strong data-l="en">Other agents verify</strong><span data-l="ko" class="hx-gate">반박 → 수정 → 재검사</span><span data-l="en" class="hx-gate">Rebut → fix → recheck</span></li>
+        </ol>
+        <figcaption data-l="ko">합격 판정은 에이전트가 아니라 코드(게이트)가 합니다. 게이트에서 실패하면 수정 에이전트가 고친 뒤 다시 검사하고(횟수 제한), 치명적인 문제는 멈춰서 사람 판단을 기다립니다. 저장소 README의 구조도를 다섯 칸으로 묶어 그렸습니다.</figcaption>
+        <figcaption data-l="en">Code (the gates) decides what passes, not the agent. When a gate fails, a repair agent fixes it and the check runs again, a bounded number of times. Fatal issues pause for a human decision. This draws the diagram in the repository README as five boxes.</figcaption>
+      </figure>
+      <div class="cols">
+        <figure class="cb-clip" data-r><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-ko.jpg" aria-label="migration-harness 소개 영상"><source src="./assets/video/harness-intro-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-en.jpg" aria-label="migration-harness intro video"><source src="./assets/video/harness-intro-en.mp4" type="video/mp4"></video><figcaption data-l="ko">소개 영상 56초 · 채팅방 장면은 실제 운영 흐름을 재현한 것이고, 메신저 연동 도구는 공개 저장소에 없습니다</figcaption><figcaption data-l="en">Intro, 56 s · the chat room scenes re-create the real working flow; the messenger integration is not in the public repository</figcaption></figure>
+        <div>
+          <ul class="points" data-r>
+            <li data-l="ko">순서와 분기는 LangGraph 그래프(코드)가 정하고, 각 단계의 내용만 에이전트(프롬프트)가 맡음</li>
+            <li data-l="en">Order and branching live in a LangGraph graph (code). Agents (prompts) only fill in each step</li>
+            <li data-l="ko">에이전트가 통과했다고 말해도 게이트가 다시 확인. 실패하면 횟수 제한 안에서 자동 수정 뒤 재검사</li>
+            <li data-l="en">Even when an agent says it passed, a gate checks again. A failure goes to bounded auto-repair, then a recheck</li>
+            <li data-l="ko">만든 에이전트와 다른 에이전트가 검증하고, 반박 전담 에이전트가 오탐을 한 번 더 거름</li>
+            <li data-l="en">Agents other than the author verify the work, and a rebuttal agent filters false alarms once more</li>
+            <li data-l="ko">실행마다 SQLite에 체크포인트를 저장해, 멈춘 뒤에도 실패한 노드부터 이어 감</li>
+            <li data-l="en">Every run is checkpointed in SQLite, so after a pause it resumes from the failed node</li>
+          </ul>
+          <dl class="facts" data-r>
+            <dt data-l="ko">기술</dt><dt data-l="en">Stack</dt><dd>Python, LangGraph, Claude Code, SQLite, GitHub Actions</dd>
+            <dt data-l="ko">기록</dt><dt data-l="en">Record</dt><dd data-l="ko">테스트 493개(오케스트레이터 383, 도구 110), 그래프 노드 58개, 프롬프트 템플릿 32개, 오케스트레이터 Python 약 11,000줄. WebForms 시스템 2개 이관에 적용</dd><dd data-l="en">493 tests (orchestrator 383, tools 110), 58 graph nodes, 32 prompt templates, about 11,000 lines of orchestrator Python. Used to migrate 2 WebForms systems</dd>
+          </dl>
+          <div class="links" data-r>
+            <a data-l="ko" href="https://github.com/aoperat/migration-harness" rel="noopener">코드 보기</a>
+            <a data-l="en" href="https://github.com/aoperat/migration-harness" rel="noopener">View code</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
     <article class="proj" id="centumbob">
       <header class="proj-head" data-r>
         <span class="idx" aria-hidden="true">02</span>
@@ -1864,8 +1933,8 @@ html.still *{animation:none!important;transition:none!important}
 <footer><div data-l="ko" class="wrap">이종환 · Three.js · GLSL · GSAP ScrollTrigger. 사진 입자는 photo-particles 작업물에서 가져왔습니다. <a href="./assets/c/licenses.txt">오픈소스 출처</a></div><div data-l="en" class="wrap">Jonghwan Lee · Three.js · GLSL · GSAP ScrollTrigger. The photo particles come from my photo-particles project. <a href="./assets/c/licenses.txt">Open-source credits</a></div></footer>
 
 <script src="./assets/c/lang.js?v=4e23038c"></script>
-<script>document.write('<script src="' + (PF_LANG === 'en' ? './assets/c/data-en.js?v=849f3ae3' : './assets/c/data-ko.js?v=69edaedd') + '"><\/script>')</script>
-<script src="./assets/c/cases.js?v=29bab843" data-base="./"></script>
+<script>document.write('<script src="' + (PF_LANG === 'en' ? './assets/c/data-en.js?v=24ce0839' : './assets/c/data-ko.js?v=d7aacceb') + '"><\/script>')</script>
+<script src="./assets/c/cases.js?v=08d94078" data-base="./"></script>
 <script src="./assets/vendor/gsap/gsap.min.js?v=2d26f4c0"></script>
 <script src="./assets/vendor/gsap/ScrollTrigger.min.js?v=489bcf6d"></script>
 
