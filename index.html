@@ -1298,8 +1298,8 @@ html.still *{animation:none!important;transition:none!important}
       </header>
       <blockquote data-l="ko" class="gripe-q" data-r><i>반복되던 일</i>수작업 이관을 에이전트에게 위임했다<small>사람에게 남은 일은 요청 한 줄과 마지막 확인</small></blockquote>
       <blockquote data-l="en" class="gripe-q" data-r><i>What kept repeating</i>Manual migration, delegated to agents<small>What is left for a person: a one-line request and the final check</small></blockquote>
-      <p data-l="ko" class="sum" data-r>사람이 화면마다 손으로 하던 이관을 AI 에이전트에게 위임한 사례입니다. 사람은 요청 한 줄과 마지막 확인만 하고, 옛 화면 분석, 변환, 검사, 자동 수정, 검증은 LangGraph 오케스트레이터가 에이전트들에게 순서대로 시킵니다. 합격 판정은 에이전트가 아니라 코드가 하고, 치명적인 문제에서만 멈춰 사람에게 묻습니다. 실제 프로젝트에서 쓰던 저장소를 정리한 공개판입니다.</p>
-      <p data-l="en" class="sum" data-r>A case of delegating to AI agents the migration a person used to do by hand, screen by screen. A person writes a one-line request and does the final check. In between, a LangGraph orchestrator has agents analyze the old screen, convert it, check it, repair it and verify it, in order. Code decides what passes, not the agent, and the run pauses for a person only on fatal issues. It is the public edition of a repository used on a real project.</p>
+      <p data-l="ko" class="sum" data-r>사람이 화면마다 손으로 하던 이관을 AI 에이전트에게 위임한 사례입니다. 사람은 요청 한 줄과 마지막 확인만 하고, 옛 화면 분석, 변환, 검사, 자동 수정, 검증은 LangGraph 오케스트레이터가 순서대로 진행합니다. 합격 판정은 에이전트가 아니라 코드가 하고, 치명적인 문제에서만 멈춰 사람에게 묻습니다. 실제 프로젝트에서 쓰던 저장소를 정리한 공개판입니다.</p>
+      <p data-l="en" class="sum" data-r>A case of delegating to AI agents the migration a person used to do by hand, screen by screen. A person writes a one-line request and does the final check. In between, a LangGraph orchestrator runs the old-screen analysis, conversion, checks, auto-repair and verification, in order. Code decides what passes, not the agent, and the run pauses for a person only on fatal issues. It is the public edition of a repository used on a real project.</p>
       <figure class="hxflow" data-r aria-label="요청에서 최종 확인까지: 사람 두 칸 사이에 위임한 다섯 단계와 단계별 검사" data-la data-en-aria-label="From request to final check: five delegated steps with their checks, between two steps done by a person">
         <ol class="hx-steps">
           <li data-kind="human"><b data-l="ko">사람</b><b data-l="en">Person</b><strong data-l="ko">요청 한 줄</strong><strong data-l="en">One-line request</strong><span data-l="ko" class="hx-gate hx-note">옛 화면 ID → 새 화면 ID</span><span data-l="en" class="hx-gate hx-note">Old screen ID → new screen ID</span></li>
@@ -1941,7 +1941,7 @@ html.still *{animation:none!important;transition:none!important}
 <footer><div data-l="ko" class="wrap">이종환 · Three.js · GLSL · GSAP ScrollTrigger. 사진 입자는 photo-particles 작업물에서 가져왔습니다. <a href="./assets/c/licenses.txt">오픈소스 출처</a></div><div data-l="en" class="wrap">Jonghwan Lee · Three.js · GLSL · GSAP ScrollTrigger. The photo particles come from my photo-particles project. <a href="./assets/c/licenses.txt">Open-source credits</a></div></footer>
 
 <script src="./assets/c/lang.js?v=4e23038c"></script>
-<script>document.write('<script src="' + (PF_LANG === 'en' ? './assets/c/data-en.js?v=60d84378' : './assets/c/data-ko.js?v=64d52f14') + '"><\/script>')</script>
+<script>document.write('<script src="' + (PF_LANG === 'en' ? './assets/c/data-en.js?v=4e15d0d6' : './assets/c/data-ko.js?v=5686b470') + '"><\/script>')</script>
 <script src="./assets/c/cases.js?v=10a3b856" data-base="./"></script>
 <script src="./assets/vendor/gsap/gsap.min.js?v=2d26f4c0"></script>
 <script src="./assets/vendor/gsap/ScrollTrigger.min.js?v=489bcf6d"></script>
