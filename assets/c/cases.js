@@ -170,7 +170,7 @@ var N_MORE = D.parts.reduce(function(a, p){ return a + p.t.more.length; }, 0);
 var PAGE = root.getAttribute('data-page') === 'projects' ? 'projects' : 'main';
 var URL_MAIN = root.getAttribute('data-main') || './';
 var URL_PROJ = root.getAttribute('data-projects') || 'c-projects.html';
-var HAND = {projecthub:1, harness:1, centumbob:1, tagc:1, k9:1};      /* chapters on the main page, in page order (four hand-built in the HTML, k9 built here); everything else lives on the projects page */
+var HAND = {harness:1, projecthub:1, centumbob:1, tagc:1, k9:1};      /* chapters on the main page, in page order (four hand-built in the HTML, k9 built here); everything else lives on the projects page */
 var N_HAND = Object.keys(HAND).length, N_REST = TOTAL - N_HAND;
 function caseHref(id){ var h = !!HAND[id]; return PAGE === 'main' ? (h ? '#' + id : URL_PROJ + '#' + id) : (h ? URL_MAIN + '#' + id : '#' + id); }
 /* old deep links: the main page opened with the id (or part id) of a case that moved */
@@ -836,8 +836,8 @@ function assemble(){
     add(b, node); w.appendChild(b); return w;
   }
   if (PAGE === 'main'){
-    ph.dataset.part = byId.projecthub.part; ph.dataset.case = 'projecthub'; rootEl.appendChild(ph);
     if (hx) rootEl.appendChild(hold(hx, byId.harness));
+    ph.dataset.part = byId.projecthub.part; ph.dataset.case = 'projecthub'; rootEl.appendChild(ph);
     rootEl.appendChild(hold(cb, byId.centumbob));
     tg.dataset.part = byId.tagc.part; tg.dataset.case = 'tagc'; rootEl.appendChild(tg);
     if (k9old) k9old.remove();
@@ -946,7 +946,7 @@ function buildNav(){
     /* main: the three flagship chapters, the four parts of the list, one link to the projects page */
     inn.classList.add('two');
     var c1 = el('div', '', {'data-part':'ai'}), u1 = el('ul');
-    add(c1, add(el('h4'), el('a', '', {href:'#projecthub', text:T.menuFlag + ' · ' + N_HAND})));
+    add(c1, add(el('h4'), el('a', '', {href:'#' + Object.keys(HAND)[0], text:T.menuFlag + ' · ' + N_HAND})));
     Object.keys(HAND).forEach(function(id){
       var a = el('a', '', {href:'#' + id, text:X(byId[id]).title}), li = add(el('li', '', {'data-part':byId[id].part}), a);
       u1.appendChild(li); menuLinks[id] = a;
