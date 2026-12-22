@@ -195,6 +195,136 @@ document.addEventListener('play', function(e){ var v = e.target; if (v.tagName !
 ['pause','ended','emptied','abort'].forEach(function(ev){ document.addEventListener(ev, function(e){ var i = playing.indexOf(e.target); if (i >= 0) playing.splice(i, 1); }, true); });
 function vplay(v){ if (!v) return; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
 
+/* ======== video zoom: hover / keyboard focus lifts a clip above the page and enlarges it; touch gets a full-screen button ========
+   The clip is moved into a fixed layer on <body> so nothing around it reflows and no ancestor can clip it.
+   Not applied to the ProjectHub film (#vEx, #vDemo, #vFull): it is scroll-driven and has its own full view. */
+(function(){
+  var ZMAX = 1200, PAD = 24, DELAY = 160, MINGAIN = 1.15;
+  var zLabel = LANG === 'en' ? 'Enlarge' : '크게 보기';
+  var cur = null, timer = 0, pend = null, skip = null, mx = -1, my = -1;
+  function still(){ return document.documentElement.classList.contains('still') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function ok(v){
+    if (!v || v.tagName !== 'VIDEO' || !v.controls || v.id === 'vFull' || v.id === 'vEx' || v.id === 'vDemo') return false;
+    if (v.hidden || !v.getClientRects().length) return false;
+    return true;
+  }
+  function fsEl(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+  function target(r){
+    var vw = document.documentElement.clientWidth, vh = innerHeight, ar = r.width / r.height;
+    var w = Math.min(ZMAX, vw - PAD * 2), h = w / ar;
+    if (h > vh - PAD * 2){ h = vh - PAD * 2; w = h * ar; }
+    var x = r.left + r.width / 2 - w / 2, y = r.top + r.height / 2 - h / 2;
+    x = Math.max(PAD, Math.min(x, vw - PAD - w)); y = Math.max(PAD, Math.min(y, vh - PAD - h));
+    return {x:x, y:y, w:w, h:h};
+  }
+  function from(r, t){ return 'translate(' + (r.left - t.x) + 'px,' + (r.top - t.y) + 'px) scale(' + (r.width / t.w) + ',' + (r.height / t.h) + ')'; }
+  function open(v, why){
+    if (cur || fsEl() || !ok(v)) return;
+    var r = v.getBoundingClientRect(); if (r.width < 60 || r.height < 40) return;
+    var t = target(r); if (t.w / r.width < MINGAIN) return;
+    var cs = getComputedStyle(v), abs = cs.position === 'absolute' || cs.position === 'fixed';
+    var ph = el('div', 'pfz-ph', {'aria-hidden':'true'});
+    ph.style.cssText = abs ? 'position:absolute;inset:0' : 'width:' + v.offsetWidth + 'px;height:' + v.offsetHeight + 'px;max-width:100%';
+    var layer = el('div', 'pfz-layer'); layer.style.cssText = 'left:' + t.x + 'px;top:' + t.y + 'px;width:' + t.w + 'px;height:' + t.h + 'px;transform:' + from(r, t);
+    layer.style.setProperty('--fit', cs.objectFit); layer.style.setProperty('--pos', cs.objectPosition);
+    var playing_ = !v.paused, focused = document.activeElement === v;
+    cur = {v:v, ph:ph, layer:layer, t:t, why:why, moving:true, sy:pageYOffset, closing:false};
+    v.parentNode.insertBefore(ph, v); layer.appendChild(v); document.body.appendChild(layer);
+    if (playing_ && v.paused) vplay(v);
+    if (focused || why === 'focus'){ try { v.focus({preventScroll:true}); } catch (e) {} }
+    cur.moving = false;
+    if (still()){ layer.style.transform = 'none'; layer.classList.add('on'); return; }
+    layer.getBoundingClientRect();   /* commit the start frame, then let the transition run */
+    layer.classList.add('on'); layer.style.transform = 'none';
+  }
+  function finish(c){
+    if (cur !== c) return;
+    var v = c.v, playing_ = !v.paused, focused = document.activeElement === v;
+    c.moving = true;
+    if (c.ph.parentNode) c.ph.parentNode.replaceChild(v, c.ph);
+    if (c.layer.parentNode) c.layer.parentNode.removeChild(c.layer);
+    if (playing_ && v.paused) vplay(v);
+    if (focused){ try { v.focus({preventScroll:true}); } catch (e) {} }
+    cur = null;
+  }
+  function close(now){
+    var c = cur; if (!c || c.closing) return; c.closing = true;
+    if (now || still() || !c.ph.parentNode){ finish(c); return; }
+    var r = c.ph.getBoundingClientRect();
+    c.layer.classList.remove('on'); c.layer.style.transform = from(r, c.t);
+    var done = function(){ finish(c); };
+    c.layer.addEventListener('transitionend', function(e){ if (e.target === c.layer && e.propertyName === 'transform') done(); });
+    setTimeout(done, 420);
+  }
+  function inside(x, y){
+    if (!cur) return false; var t = cur.t, r = cur.ph.getBoundingClientRect(), m = 6;
+    return (x >= t.x - m && x <= t.x + t.w + m && y >= t.y - m && y <= t.y + t.h + m) || (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
+  }
+  document.addEventListener('pointerover', function(e){
+    if (e.pointerType === 'touch') return;
+    var v = e.target; if (cur || v === skip || !ok(v)) return;
+    clearTimeout(timer); pend = v;
+    timer = setTimeout(function(){ if (pend === v && v.matches(':hover')) open(v, 'hover'); pend = null; }, DELAY);
+  }, true);
+  document.addEventListener('pointerout', function(e){
+    if (e.target === pend){ clearTimeout(timer); pend = null; }
+    if (e.target === skip && !cur) skip = null;
+  }, true);
+  document.addEventListener('pointermove', function(e){
+    mx = e.clientX; my = e.clientY;
+    if (!cur || cur.why !== 'hover' || cur.closing || fsEl() || e.pointerType === 'touch') return;
+    if (!inside(mx, my)) close();
+  }, true);
+  document.addEventListener('mouseleave', function(){ if (cur && cur.why === 'hover' && !fsEl()) close(); });
+  /* keyboard: a clip that takes focus from the keyboard opens, and closes when focus moves on */
+  document.addEventListener('focusin', function(e){
+    var v = e.target; if (cur || !ok(v)) return;
+    var kb = false; try { kb = v.matches(':focus-visible'); } catch (err) {}
+    if (kb) open(v, 'focus');
+  });
+  document.addEventListener('focusout', function(e){
+    var c = cur; if (!c || c.v !== e.target || c.moving) return;
+    setTimeout(function(){ if (cur === c && !c.moving && c.why === 'focus' && document.activeElement !== c.v) close(); }, 0);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape' || !cur || fsEl()) return;
+    skip = cur.v; close();
+  });
+  addEventListener('scroll', function(){ if (cur && !cur.closing && Math.abs(pageYOffset - cur.sy) > 80) close(); }, {passive:true});
+  addEventListener('resize', function(){ if (cur && !fsEl()) close(true); });
+
+  /* touch (no hover): one button per clip opens it full screen, turned to landscape where the browser allows */
+  function full(v){
+    if (!v) return;
+    var after = function(){ try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){}); } catch (e) {} };
+    try {
+      if (v.requestFullscreen){ var p = v.requestFullscreen(); if (p && p.then) p.then(after, function(){}); }
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+      else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
+    } catch (e) {}
+    if (v.paused) vplay(v);
+  }
+  function canFull(v){ return !!(v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen); }
+  function dress(v){
+    if (v._pfz || !v.controls || v.id === 'vFull' || v.id === 'vEx' || v.id === 'vDemo' || !canFull(v)) return;
+    var box = v.parentNode; if (!box || box.classList.contains('pfz-layer')) return;
+    v._pfz = true;
+    if (box.querySelector(':scope > .pfz-btn')) return;   /* a box holding two clips (video + screen recording) shares one button */
+    if (getComputedStyle(box).position === 'static') box.classList.add('pfz-box');
+    var b = el('button', 'pfz-btn', {type:'button', 'aria-label':zLabel, text:'⤢ ' + zLabel});
+    b.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var vs = $$('video', box).filter(function(x){ return x.parentNode === box && !x.hidden && x.getClientRects().length; });
+      full(vs[0]);
+    });
+    box.appendChild(b);
+  }
+  $$('video').forEach(dress);
+  if (window.MutationObserver) new MutationObserver(function(ms){
+    ms.forEach(function(m){ for (var i = 0; i < m.addedNodes.length; i++){ var n = m.addedNodes[i]; if (n.nodeType !== 1) continue; if (n.tagName === 'VIDEO') dress(n); else if (n.querySelectorAll) $$('video', n).forEach(dress); } });
+  }).observe(document.body, {childList:true, subtree:true});
+})();
+
 /* ======== public API for the WebGL module ======== */
 var markers = [];
 D.parts.forEach(function(p){ p.cases.forEach(function(id, k){ var c = byId[id], x = X(c); markers.push({id:id, href:caseHref(id), t:x.memo, f:x.title, part:p.i, k:k, m:p.cases.length, no:gidx[id]+1}); }); });
