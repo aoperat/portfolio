@@ -170,7 +170,7 @@ var N_MORE = D.parts.reduce(function(a, p){ return a + p.t.more.length; }, 0);
 var PAGE = root.getAttribute('data-page') === 'projects' ? 'projects' : 'main';
 var URL_MAIN = root.getAttribute('data-main') || './';
 var URL_PROJ = root.getAttribute('data-projects') || 'c-projects.html';
-var HAND = {projecthub:1, centumbob:1, tagc:1, k9:1};      /* chapters on the main page (three hand-built in the HTML, k9 built here); everything else lives on the projects page */
+var HAND = {projecthub:1, harness:1, centumbob:1, tagc:1, k9:1};      /* chapters on the main page, in page order (four hand-built in the HTML, k9 built here); everything else lives on the projects page */
 var N_HAND = Object.keys(HAND).length, N_REST = TOTAL - N_HAND;
 function caseHref(id){ var h = !!HAND[id]; return PAGE === 'main' ? (h ? '#' + id : URL_PROJ + '#' + id) : (h ? URL_MAIN + '#' + id : '#' + id); }
 /* old deep links: the main page opened with the id (or part id) of a case that moved */
@@ -178,6 +178,8 @@ if (PAGE === 'main' && location.hash.length > 1){
   var hid = ''; try { hid = decodeURIComponent(location.hash.slice(1)); } catch (e) { hid = location.hash.slice(1); }
   if ((byId[hid] && !HAND[hid]) || D.parts.some(function(q){ return q.id === hid; })){ location.replace(URL_PROJ + '#' + hid); return; }
 }
+/* and the other way: the projects page opened with the id of a case that now is a chapter on the main page */
+if (PAGE === 'projects' && location.hash.length > 1 && HAND[location.hash.slice(1)]){ location.replace(URL_MAIN + location.search + location.hash); return; }
 
 /* ======== shared video manager: at most two videos play at once, page-wide ======== */
 var playing = [];
@@ -693,13 +695,14 @@ function openFromHash(scroll){
 function assemble(){
   var holder = $('#work-more'), rootEl = el('div', '', {id:'cases-root'});
   if (holder) holder.parentNode.insertBefore(rootEl, holder); else { var mm = $('main'); mm.appendChild(rootEl); }
-  var cb = $('#centumbob'), tg = $('#tagc'), ph = $('#projecthub'), k9old = $('#k9');
+  var cb = $('#centumbob'), tg = $('#tagc'), ph = $('#projecthub'), hx = $('#harness'), k9old = $('#k9');
   function hold(node, c){
     var w = el('div', 'wrap pf-holdw'), b = el('div', 'pf-hold pf-back pf-rv'); node.dataset.part = c.part; node.dataset.case = c.id; b.dataset.part = c.part;
     add(b, node); w.appendChild(b); return w;
   }
   if (PAGE === 'main'){
     ph.dataset.part = byId.projecthub.part; ph.dataset.case = 'projecthub'; rootEl.appendChild(ph);
+    if (hx) rootEl.appendChild(hold(hx, byId.harness));
     rootEl.appendChild(hold(cb, byId.centumbob));
     tg.dataset.part = byId.tagc.part; tg.dataset.case = 'tagc'; rootEl.appendChild(tg);
     if (k9old) k9old.remove();
@@ -734,6 +737,7 @@ function syncFlagships(){
     var fl = $('.cols .facts', cb); if (fl && x.facts){ fl.innerHTML = ''; x.facts.forEach(function(f){ add(fl, el('dt', '', {text:f[0]}), el('dd', '', {text:f[1]})); }); }
     $$('.cb-clip figcaption', cb).forEach(function(fc, i){ if (x.clips && x.clips[i]) fc.textContent = x.clips[i]; });
   }
+  var hx = $('#harness'); if (hx){ var hi = $('.idx', hx); if (hi) hi.textContent = pad(gidx.harness + 1); }
   var tg = $('#tagc');
   if (tg){
     var tc = byId.tagc; x = X(tc);
@@ -964,6 +968,6 @@ var rootEl = assemble();
 buildIndex(); syncFlagships(); buildStrip(); fillHero(); buildNav(); buildFx(); buildDebug(); if (PAGE === 'projects') buildBack();
 syncMedia(); reveal(); trackActive(); relayout(); if (PAGE === 'projects'){ openFromHash(false); addEventListener('hashchange', function(){ openFromHash(true); }); } landOnHash();
 $$('.pf-case').forEach(function(a){ litSteps(a); });
-$$('#projecthub, #centumbob, #tagc').forEach(function(n){ n.classList.add('pf-flag'); });
+$$('#projecthub, #harness, #centumbob, #tagc').forEach(function(n){ n.classList.add('pf-flag'); });
 new MutationObserver(function(){ syncMedia(); }).observe(root, {attributes:true, attributeFilter:['class']});
 })();
