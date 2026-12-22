@@ -1,0 +1,32 @@
+# 포트폴리오를 이 PC 에서 띄우는 묶음. 사용법은 DOCKER.md 참고.
+name: portfolio
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        # 값은 같은 폴더의 .env 파일이나 환경변수로 바꿀 수 있다(없으면 오른쪽 기본값).
+        BASE_PATH: ${PORTFOLIO_BASE_PATH:-/}
+        SITE_URL: ${PORTFOLIO_SITE_URL:-}
+    image: portfolio-web:local
+    container_name: portfolio-web
+    # PC 를 다시 켜도 자동으로 올라온다. 직접 끈(stop/down) 경우에만 꺼진 채로 둔다.
+    restart: unless-stopped
+    mem_limit: 128m
+    ports:
+      # 127.0.0.1 = 이 PC 안에서만 열린다. 같은 공유기의 다른 기기나 인터넷에서는 못 들어온다.
+      - "127.0.0.1:${PORTFOLIO_PORT:-8130}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    # 컨테이너 안 파일을 못 고치게 잠그고, nginx 가 꼭 쓰는 임시 폴더만 메모리에 내준다.
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /run
+    security_opt:
+      - no-new-privileges:true

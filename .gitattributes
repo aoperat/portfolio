@@ -1,0 +1,5 @@
+# Docker 가 읽는 파일은 Windows 에서도 줄바꿈을 LF 로 유지한다
+Dockerfile text eol=lf
+compose.yaml text eol=lf
+.dockerignore text eol=lf
+docker/** text eol=lf
