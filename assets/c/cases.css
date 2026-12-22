@@ -520,3 +520,17 @@ header.top nav a.nav-cta:hover,header.top nav a.nav-cta:focus-visible{background
   html[lang="en"] header.top nav a.nav-cta{padding:6px 0;border:0;border-radius:0}
   html[lang="en"] header.top nav a.nav-cta:hover,html[lang="en"] header.top nav a.nav-cta:focus-visible{background:transparent;color:var(--ink)}
 }
+
+/* ---- video zoom (cases.js): the clip is lifted into a fixed layer, so the page under it does not move ---- */
+.pfz-layer{position:fixed;z-index:2147483000;margin:0;transform-origin:0 0;background:#05090d;outline:1px solid rgba(200,211,255,.35);box-shadow:0 0 0 0 rgba(0,0,0,0);transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease;will-change:transform}
+.pfz-layer.on{box-shadow:0 30px 90px rgba(0,0,0,.72),0 0 0 100vmax rgba(3,6,9,.38)}
+.pfz-layer > video{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:none !important;aspect-ratio:auto !important;margin:0 !important;border:0 !important;display:block !important;transform:none !important;object-fit:var(--fit,contain) !important;object-position:var(--pos,50% 50%) !important;background:#05090d}
+.pfz-ph{display:block;background:#05090d;outline:1px dashed rgba(200,211,255,.22);outline-offset:-1px}
+.pfz-box{position:relative}
+.pfz-btn{display:none;position:absolute;z-index:3;top:8px;right:8px;padding:7px 13px;min-height:34px;border:1px solid rgba(200,211,255,.5);border-radius:999px;background:rgba(5,9,13,.78);color:#e8eef5;font:500 12px/1 var(--f-mono,monospace);letter-spacing:.02em;white-space:nowrap;cursor:pointer}
+.pfz-btn:focus-visible{outline:2px solid var(--ice,#c8d3ff);outline-offset:2px}
+@media (hover:none),(pointer:coarse){.pfz-btn{display:block}}
+.pf-view[data-m="shots"] > .pfz-btn,.pf-sv[hidden] ~ .pfz-btn{display:none}
+html.still .pfz-layer{transition:none}
+@media (prefers-reduced-motion:reduce){.pfz-layer{transition:none}}
+@media print{.pfz-btn{display:none !important}}
