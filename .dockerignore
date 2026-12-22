@@ -13,3 +13,6 @@ Dockerfile
 compose.yaml
 .dockerignore
 *.md
+backups
+*.sqlite3
+*.sqlite3-*

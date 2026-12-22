@@ -1,15 +1,17 @@
-# 이 PC 에서 Docker 로 포트폴리오 띄우기
+# 이 PC 에서 Docker 로 포트폴리오 운영하기
 
 이 저장소는 빌드 과정이 없는 정적 사이트예요(HTML, CSS, JS, 영상 파일 그대로).
 Docker 묶음에는 두 가지가 들어 있어요.
 
-| 이름 | 하는 일 | 이 PC 에서 여는 주소 |
-| --- | --- | --- |
-| `web` | 사이트를 내보내는 웹 서버(nginx) | <http://localhost:8130/portfolio/> (영문은 뒤에 `?lang=en`) |
-| `stats` | 방문 통계(GoatCounter) | <http://localhost:8131/> |
+| 이름 | 하는 일 | 이 PC 에서 여는 주소 | 공개 주소 |
+| --- | --- | --- | --- |
+| `web` | 사이트를 내보내는 웹 서버(nginx) | <http://localhost:8130/portfolio/> (영문은 뒤에 `?lang=en`) | <https://dolparo.com/portfolio/> |
+| `stats` | 방문 통계(GoatCounter) | <http://localhost:8131/> | 없음(이 PC 에서만) |
 
-- 둘 다 `127.0.0.1` 에만 묶여 있어서 **이 PC 안에서만** 열려요. 밖에 공개하려면 터널 설정을 따로 해야 해요.
+- 사이트는 **<https://dolparo.com/portfolio/> 로 공개 중**이에요. 운영 폴더는 `C:\WorkSpaces\portfolio` 예요.
+- 컨테이너 자체는 둘 다 `127.0.0.1` 에만 묶여 있어요. 밖에서 들어오는 길은 dolparo.com 쪽에서 `web` 으로 넘겨 주는 것 하나뿐이고, 통계 화면은 밖에서 열리지 않아요.
 - 공개 주소가 `https://dolparo.com/portfolio` 라서, 사이트는 하위 경로 `/portfolio/` 아래에서 열리게 만들어져요.
+- 운영 폴더에서 `web` 을 다시 만들면(`up -d --build`) 공개 사이트가 바로 바뀌어요.
 - GitHub Pages(<https://aoperat.github.io/portfolio/>)와는 서로 영향을 주지 않아요.
 
 ## 명령
@@ -38,7 +40,7 @@ Docker 묶음에는 두 가지가 들어 있어요.
 - 어떻게 세나요: `web` 이 모든 페이지 끝에 집계 스크립트 한 줄을 끼워 넣어요. 저장소의 HTML 은 그대로예요.
 - `localhost` 로 연 방문은 세지 않아요(내가 확인하느라 연 것이 섞이지 않게). 공개 주소로 들어온 방문만 세요.
 - 내 방문을 빼고 싶으면: 통계 화면 Settings 의 "Ignore IPs" 에 내 IP 를 적어요.
-- 데이터는 `portfolio_stats-data` 라는 볼륨에 있어서 컨테이너를 지웠다 만들어도 남아요.
+- 데이터는 `portfolio_stats-data` 라는 볼륨에 있어서 컨테이너를 지웠다 만들어도 남아요. 매일 백업도 떠요(아래 "통계 백업").
 
 ### 처음 한 번: 통계 계정 만들기
 
@@ -51,6 +53,46 @@ docker compose exec stats goatcounter db create site -vhost portfolio-stats.loca
 - 풀어서: 돌고 있는 `stats` 컨테이너 안에서 "통계 사이트 하나와 로그인 계정 하나를 만들어라"는 명령이에요. 실행하면 비밀번호를 물어봐요.
 - `admin@portfolio.local` 은 로그인 이름일 뿐이라 실제 메일 주소가 아니어도 돼요.
 - 비밀번호 바꾸기: 통계 화면 오른쪽 위 User 메뉴에서 해요.
+
+## 통계 백업
+
+매일 새벽 4시 30분에 통계 데이터를 통째로 한 벌 떠 둬요. 7일치를 보관해요.
+
+| 무엇 | 어디 |
+| --- | --- |
+| 예약 작업(Windows 작업 스케줄러) | `portfolio-stats-backup`, 매일 04:30. 창이 뜨지 않게 숨겨서 돌아요 |
+| 백업 파일 | `C:\WorkSpaces\portfolio-backup\stats-날짜-시간.sqlite3` |
+| 사본(외장 디스크) | `F:\portfolio-stats-backup\`. 디스크가 꽂혀 있지 않으면 건너뛰어요 |
+| 결과 기록 | `C:\WorkSpaces\portfolio-backup\backup.log`. 한 줄에 `OK` / `FAIL` / `SKIP` |
+| 설정(폴더, 보관 일수) | `tools/backup/backup.config.psd1` |
+
+- 방식: sqlite3 의 `.backup` 명령이에요. 통계 서버를 **멈추지 않고**, 기록되는 도중이어도 깨지지 않은 한 벌을 떠 줘요.
+  - 돌아가는 중에 파일을 그냥 복사하면 아직 본 파일에 합쳐지지 않은 기록이 빠지거나 파일이 깨질 수 있어요.
+  - GoatCounter 의 내보내기는 방문 기록만 나오고 계정·설정이 빠져요.
+  - GoatCounter 이미지에는 sqlite3 명령이 없어서, 같은 볼륨을 잠깐 붙인 보조 컨테이너(`portfolio-stats-backup:local`, `tools/backup/Dockerfile`)에서 떠요. 뜬 뒤에는 파일이 멀쩡한지 검사(integrity_check)해요.
+- 백업 폴더를 저장소 폴더 **밖에** 둔 이유: 사이트 이미지는 저장소 폴더를 통째로 담아요. 안에 두면 방문자 기록과 로그인 정보가 든 파일이 사이트와 함께 공개될 수 있어요. 혹시 안에 생겨도 섞이지 않게 `.gitignore` 와 `.dockerignore` 에 `backups/`, `*.sqlite3` 를 적어 뒀어요.
+- PC 가 꺼져 있어 04:30 을 놓치면 켜진 뒤에 돌아요.
+
+| 하고 싶은 일 | 명령 |
+| --- | --- |
+| 지금 한 번 백업 | `pwsh -NoProfile -File tools\backup\backup.ps1` |
+| 백업이 복원되는지 시험(운영 통계는 건드리지 않아요) | `pwsh -NoProfile -File tools\backup\restore-test.ps1` |
+| 예약 작업 다시 등록 | `pwsh -NoProfile -File tools\backup\register-task.ps1` |
+
+### 복원하기
+
+통계가 깨졌거나 볼륨을 잃었을 때, 백업 파일 하나를 골라 되돌려요. **백업을 뜬 시각 이후의 방문 기록은 사라져요.** 운영 폴더에서 실행해요.
+
+```
+docker compose stop stats
+docker run --rm --network none -v portfolio_stats-data:/data -v C:\WorkSpaces\portfolio-backup:/in:ro portfolio-stats-backup:local sh -c "cp -a /data/db.sqlite3 /data/db.sqlite3.before-restore; rm -f /data/db.sqlite3-wal /data/db.sqlite3-shm; cp /in/stats-20261222-0430.sqlite3 /data/db.sqlite3 && chown 1000:1000 /data/db.sqlite3"
+docker compose start stats
+```
+
+- 풀어서: ① 통계 서버를 잠깐 멈추고 ② 지금 파일을 `db.sqlite3.before-restore` 라는 이름으로 옆에 남겨 둔 다음 백업 파일로 바꿔 끼우고 ③ 다시 켜요. 사이트(`web`)는 그대로 열려 있어요.
+- `stats-20261222-0430.sqlite3` 자리에 되돌릴 백업 파일 이름을 적어요. 외장 디스크의 사본을 쓰려면 `C:\WorkSpaces\portfolio-backup` 자리에 `F:\portfolio-stats-backup` 을 적어요.
+- 켠 뒤 <http://localhost:8131/> 에 로그인해서 숫자가 보이면 끝이에요. 문제없으면 남겨 둔 `db.sqlite3.before-restore` 는 지워도 돼요.
+- 볼륨까지 없어진 경우: `docker compose up -d` 로 먼저 띄운 뒤 위 순서를 그대로 해요("처음 한 번: 통계 계정 만들기"는 하지 않아도 돼요. 계정도 백업에 들어 있어요).
 
 ## 지원용 전용 주소 (`/for/<이름>/`)
 
@@ -89,3 +131,4 @@ node tools/for/new.mjs acme "Acme" "백엔드 개발자 지원" "Application for
 - `docker/nginx.conf` : 웹 서버 설정
 - `.dockerignore` : 이미지에 넣지 않을 파일 목록(`.git`, `tools` 등)
 - `tools/for/` : 지원용 전용 주소를 만드는 도구와 틀
+- `tools/backup/` : 통계 백업(`backup.ps1`), 설정, 복원 시험, 예약 작업 등록
