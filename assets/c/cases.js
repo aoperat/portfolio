@@ -272,7 +272,7 @@ function buildShowcase(c, p, k){
   add(kick, el('span', '', {text: partTitle(p) + ' · ' + T.of(k + 1, p.cases.length)}), el('span', '', {text:x.when}));
   add(copy, kick, memoBlock(x), el('h3', '', {text:x.title}));
   var sum = el('p', 'pf-sum'); add(sum, el('i', 'pf-lab', {text:T.system}), x.sum); copy.appendChild(sum);
-  add(copy, stepsList(x), pointsList(x), factsList(x));
+  add(copy, stepsList(x), pointsList(x), factsList(x), linksBlock(x));
   var media = el('div', 'pf-media'); grid.appendChild(media);
   art._media = media; art._c = c; art._x = x;
   return art;
@@ -288,6 +288,7 @@ function zoomT(s, full){
 function clipSecs(x, k){ var m = ((x.clips && x.clips[k]) || '').match(/\d+/); return m ? T.secs(m[0]) : ''; }
 function vsrc(c, kind){ return CFG.video + c.id + '-' + kind + '-' + LANG + '.mp4'; }
 function vpos(c, kind){ return CFG.video + c.id + '-' + kind + '-' + LANG + '.jpg'; }
+function vkinds(c){ return c.vkinds || ['intro', 'process']; }   /* which clips a case has; its clips[] labels follow the same order */
 
 var tilts = [], tiltOn = false;
 function tiltLoop(){
@@ -326,10 +327,10 @@ function buildLive(art){
   add(scr, bar, view); add(rig, scr); add(stage, rig);
   var cap = el('p', 'pf-cap', {'aria-live':'off'}); var capB = el('b'), capS = el('span'), capG = el('span', 'pf-badge'); add(cap, capB, capS, capG);
   var ctl = el('div', 'pf-ctl'), tabs = el('div', 'pf-tabs', {role:'tablist', 'aria-label': x.title});
-  var modes = ['intro', 'process'].concat(shots.length ? ['shots'] : []), tabEls = {};
+  var vk = vkinds(c), modes = vk.concat(shots.length ? ['shots'] : []), tabEls = {};
   modes.forEach(function(m){
     var b = el('button', '', {type:'button', role:'tab', 'data-m':m, 'aria-selected':'false'});
-    var sec = m === 'intro' ? clipSecs(x, 0) : m === 'process' ? clipSecs(x, 1) : '';
+    var sec = m === 'shots' ? '' : clipSecs(x, vk.indexOf(m));
     b.textContent = T.tabs[m] + (sec ? ' · ' + sec : '');
     b.addEventListener('click', function(){ s.setMode(m); });
     tabEls[m] = b; tabs.appendChild(b);
@@ -389,7 +390,7 @@ function buildLive(art){
     if (m === 'shots') s.show(s.i);
     else {
       vid.poster = vpos(c, m); if (vid.dataset.k !== m){ vid.dataset.k = m; vid.pause(); vid.removeAttribute('src'); vid.load(); }
-      var k = m === 'intro' ? 0 : 1;
+      var k = vk.indexOf(m);
       capB.textContent = T.tabs[m]; capS.textContent = x.title + (clipSecs(x, k) ? ' · ' + clipSecs(x, k) : ''); capG.textContent = '';
       barT.textContent = T.tabs[m] + ' · ' + x.title; barE.textContent = clipSecs(x, k);
       s.evaluate();
@@ -411,7 +412,7 @@ function buildLive(art){
 
   art._media.appendChild(live); art._live = live;
   live._ctl = s; stage._ctl = s; ctls.push(s); tilts.push(s);
-  s.setMode('intro');
+  s.setMode(modes[0]);
   if (ioHalf){ stage._ctl = s; ioHalf.observe(stage); ioFar.observe(stage); } else { s.half = s.vis = true; }
   return live;
 }
@@ -440,7 +441,7 @@ function gridBtn(c, s){
 }
 function buildStatic(art){
   var c = art._c, x = art._x, st = el('div', 'pf-static');
-  if (c.video){ var cl = el('div', 'pf-clips'); add(cl, posterFig(c, x, 'intro', 0), posterFig(c, x, 'process', 1)); st.appendChild(cl); }
+  if (c.video){ var cl = el('div', 'pf-clips'); vkinds(c).forEach(function(kd, i){ cl.appendChild(posterFig(c, x, kd, i)); }); st.appendChild(cl); }
   if (c.shots && c.shots.length){
     var g = el('div', 'pf-grid'); c.shots.forEach(function(s){ g.appendChild(gridBtn(c, s)); }); st.appendChild(g);
   }
