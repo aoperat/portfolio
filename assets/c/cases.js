@@ -260,22 +260,26 @@ function vplay(v){ if (!v) return; var p = v.play(); if (p && p.catch) p.catch(f
     if (!cur) return false; var t = cur.t, r = cur.ph.getBoundingClientRect(), m = 6;
     return (x >= t.x - m && x <= t.x + t.w + m && y >= t.y - m && y <= t.y + t.h + m) || (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
   }
-  document.addEventListener('pointerover', function(e){
-    if (e.pointerType === 'touch') return;
-    var v = e.target; if (cur || v === skip || !ok(v)) return;
-    clearTimeout(timer); pend = v;
-    timer = setTimeout(function(){ if (pend === v && v.matches(':hover')) open(v, 'hover'); pend = null; }, DELAY);
-  }, true);
-  document.addEventListener('pointerout', function(e){
-    if (e.target === pend){ clearTimeout(timer); pend = null; }
-    if (e.target === skip && !cur) skip = null;
-  }, true);
-  document.addEventListener('pointermove', function(e){
+  function hit(n, x, y){ var r = n.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }
+  /* the tilted 3D screen can report its frame (.pf-scr) as the pointer target instead of the clip inside it, so fall back to geometry there */
+  function under(t, x, y, sel){
+    var box = t && t.closest && t.closest('.pf-scr'); if (!box) return null;
+    return $$(sel, box).filter(function(n){ return n.getClientRects().length && hit(n, x, y); })[0] || null;
+  }
+  function probe(e){
     mx = e.clientX; my = e.clientY;
-    if (!cur || cur.why !== 'hover' || cur.closing || fsEl() || e.pointerType === 'touch') return;
-    if (!inside(mx, my)) close();
-  }, true);
-  document.addEventListener('mouseleave', function(){ if (cur && cur.why === 'hover' && !fsEl()) close(); });
+    if (e.pointerType === 'touch') return;
+    if (cur){ if (cur.why === 'hover' && !cur.closing && !fsEl() && !inside(mx, my)) close(); return; }
+    var v = ok(e.target) ? e.target : under(e.target, mx, my, 'video'); if (!ok(v)) v = null;
+    if (skip && v !== skip) skip = null;
+    if (v === skip) v = null;
+    if (v === pend) return;
+    clearTimeout(timer); pend = v; if (!v) return;
+    timer = setTimeout(function(){ var go = pend === v && hit(v, mx, my); pend = null; if (go) open(v, 'hover'); }, DELAY);
+  }
+  document.addEventListener('pointerover', probe, true);
+  document.addEventListener('pointermove', probe, true);
+  document.addEventListener('mouseleave', function(){ clearTimeout(timer); pend = null; if (cur && cur.why === 'hover' && !fsEl()) close(); });
   /* keyboard: a clip that takes focus from the keyboard opens, and closes when focus moves on */
   document.addEventListener('focusin', function(e){
     var v = e.target; if (cur || !ok(v)) return;
@@ -312,13 +316,14 @@ function vplay(v){ if (!v) return; var p = v.play(); if (p && p.catch) p.catch(f
     if (box.querySelector(':scope > .pfz-btn')) return;   /* a box holding two clips (video + screen recording) shares one button */
     if (getComputedStyle(box).position === 'static') box.classList.add('pfz-box');
     var b = el('button', 'pfz-btn', {type:'button', 'aria-label':zLabel, text:'⤢ ' + zLabel});
-    b.addEventListener('click', function(e){
-      e.preventDefault(); e.stopPropagation();
-      var vs = $$('video', box).filter(function(x){ return x.parentNode === box && !x.hidden && x.getClientRects().length; });
-      full(vs[0]);
-    });
+    b._go = function(){ full($$('video', box).filter(function(x){ return x.parentNode === box && !x.hidden && x.getClientRects().length; })[0]); };
+    b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); b._go(); });
     box.appendChild(b);
   }
+  document.addEventListener('click', function(e){   /* same 3D fallback for the button */
+    if (e.target.closest && e.target.closest('.pfz-btn')) return;
+    var b = under(e.target, e.clientX, e.clientY, '.pfz-btn'); if (b && b._go){ e.preventDefault(); e.stopPropagation(); b._go(); }
+  }, true);
   $$('video').forEach(dress);
   if (window.MutationObserver) new MutationObserver(function(ms){
     ms.forEach(function(m){ for (var i = 0; i < m.addedNodes.length; i++){ var n = m.addedNodes[i]; if (n.nodeType !== 1) continue; if (n.tagName === 'VIDEO') dress(n); else if (n.querySelectorAll) $$('video', n).forEach(dress); } });
