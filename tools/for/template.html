@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 지원용 전용 주소: 검색엔진에 잡히지 않게 한다 -->
+<meta name="robots" content="noindex, nofollow">
+<!-- 통계에서 ?lang= 이 붙은 주소와 안 붙은 주소가 한 줄로 합쳐지게 한다 -->
+<link rel="canonical" href="./">
+<title>이종환 · for {{COMPANY}}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2305090d%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%238cf6c8%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; --bg: #05090d; --ink: #e8efee; --dim: #a3b5b6; --faint: #647a7c; --line: rgba(150, 210, 204, .16); --mint: #8cf6c8; --ember: #ff9d5c;
+    --f-display: "Hahmlet", "IBM Plex Sans KR", serif; --f-body: "IBM Plex Sans KR", system-ui, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 400 17px/1.75 var(--f-body); word-break: keep-all; overflow-wrap: break-word; }
+  body { background: radial-gradient(900px 520px at 78% -10%, rgba(140, 246, 200, .10), transparent 60%), var(--bg); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+  main { width: min(760px, 100% - 44px); margin: 0 auto; padding: clamp(72px, 16vh, 150px) 0 80px; }
+  .eyebrow { font: 500 12.5px var(--f-mono); letter-spacing: .14em; color: var(--mint); display: flex; gap: 10px; align-items: center; }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); }
+  h1 { font: 800 clamp(30px, 6vw, 50px)/1.25 var(--f-display); letter-spacing: -.035em; margin: 22px 0 10px; }
+  .role { color: var(--dim); font: 500 14px var(--f-mono); margin: 0 0 34px; }
+  :lang(ko) .role { font: 600 15px var(--f-body); }
+  .note p { margin: 0 0 16px; color: #d5e0df; }
+  .picks { list-style: none; margin: 34px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .picks li { border-bottom: 1px solid var(--line); }
+  .picks a { display: flex; justify-content: space-between; gap: 16px; padding: 15px 2px; text-decoration: none; }
+  .picks a:hover b { color: var(--mint); }
+  .picks span { color: var(--faint); font-size: 14.5px; text-align: right; }
+  .go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+  .go a { text-decoration: none; padding: 12px 20px; border: 1px solid var(--line); border-radius: 99px; font-weight: 600; font-size: 15px; }
+  .go a.main { background: var(--mint); border-color: var(--mint); color: #04110c; }
+  .go a:hover { border-color: var(--mint); }
+  .lang { position: fixed; top: 18px; right: 22px; font: 500 12.5px var(--f-mono); }
+  .lang a { color: var(--faint); text-decoration: none; padding: 4px 8px; }
+  .lang a[aria-current="true"] { color: var(--ink); }
+  [data-l] { display: none; }
+  :lang(ko) [data-l="ko"], :lang(en) [data-l="en"] { display: revert; }
+</style>
+</head>
+<body>
+<nav class="lang" aria-label="Language"><a href="?lang=ko" data-lang="ko">한국어</a><a href="?lang=en" data-lang="en">EN</a></nav>
+<main>
+  <div class="eyebrow">FOR {{COMPANY_UPPER}}</div>
+
+  <h1 data-l="ko">{{COMPANY}} 채용 담당자님께</h1>
+  <h1 data-l="en">To the hiring team at {{COMPANY}}</h1>
+  <p class="role" data-l="ko">{{ROLE_KO}}</p>
+  <p class="role" data-l="en">{{ROLE_EN}}</p>
+
+  <!-- ▼ 이 회사에 맞춰 고쳐 쓰는 부분 (한글 / 영문) -->
+  <div class="note" data-l="ko">
+    <p>이 주소는 {{COMPANY}} 지원을 위해 따로 만든 페이지입니다.</p>
+    <p>아래에서 포트폴리오 전체와 프로젝트 목록을 보실 수 있습니다.</p>
+  </div>
+  <div class="note" data-l="en">
+    <p>This page was put together for my application to {{COMPANY}}.</p>
+    <p>The full portfolio and the list of projects are linked below.</p>
+  </div>
+  <!-- ▲ 여기까지 -->
+
+  <!-- 먼저 보여 주고 싶은 사례가 있으면 아래 PICKS 에 적는다. 비워 두면 목록이 나오지 않는다. -->
+  <ul class="picks" id="picks" hidden></ul>
+
+  <div class="go">
+    <a class="main" data-go=""><span data-l="ko">포트폴리오 보기</span><span data-l="en">View portfolio</span></a>
+    <a data-go="projects/"><span data-l="ko">전체 프로젝트</span><span data-l="en">All projects</span></a>
+    <a data-go="#contact"><span data-l="ko">연락처</span><span data-l="en">Contact</span></a>
+  </div>
+</main>
+<script>
+(function(){
+  /* 이 주소의 이름. 포트폴리오로 넘어갈 때 ?ref= 로 붙어서, 통계에서 "어느 지원처에서 왔는지"가 구분된다. */
+  var SLUG = "{{SLUG}}";
+
+  /* 먼저 보여 줄 사례. to 는 포트폴리오 맨 위 기준 경로(예: "projects/#case-id"), 없으면 메인으로 간다.
+     예: { ko: "입찰 공고 분석기", en: "Tender notice analyzer", koNote: "문서 3종을 읽어 비교", enNote: "Reads three kinds of documents", to: "projects/" } */
+  var PICKS = [];
+
+  var q = new URLSearchParams(location.search), d = document;
+  var lang = q.get("lang") || ((navigator.language || "").toLowerCase().indexOf("ko") === 0 ? "ko" : "en");
+  if (lang !== "ko") lang = "en";
+  d.documentElement.lang = lang;
+  [].forEach.call(d.querySelectorAll("[data-lang]"), function(a){ if (a.getAttribute("data-lang") === lang) a.setAttribute("aria-current", "true"); });
+
+  var site = new URL("../../", location.href);          /* 포트폴리오 맨 위: 이 파일은 for/<이름>/index.html */
+  var link = function(to){
+    var hash = "", path = to || "", i = path.indexOf("#");
+    if (i > -1){ hash = path.slice(i); path = path.slice(0, i); }
+    var u = new URL(path, site);
+    u.searchParams.set("ref", SLUG); u.searchParams.set("lang", lang); u.hash = hash;
+    return u.href;
+  };
+  [].forEach.call(d.querySelectorAll("[data-go]"), function(a){ a.href = link(a.getAttribute("data-go")); });
+
+  var ul = d.getElementById("picks");
+  PICKS.forEach(function(p){
+    var li = d.createElement("li"), a = d.createElement("a"), b = d.createElement("b"), s = d.createElement("span");
+    a.href = link(p.to); b.textContent = p[lang] || p.ko || p.en || ""; s.textContent = p[lang + "Note"] || "";
+    a.appendChild(b); a.appendChild(s); li.appendChild(a); ul.appendChild(li);
+  });
+  if (PICKS.length) ul.hidden = false;
+})();
+</script>
+</body>
+</html>

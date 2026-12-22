@@ -26,7 +26,7 @@ RUN set -eu; \
     fi; \
     redirect=""; \
     [ -n "$base" ] && redirect="location = / { return 302 $base/; }"; \
-    sed "s#__ROOT_REDIRECT__#$redirect#" /docker/nginx.conf > /out/default.conf
+    sed "s#__ROOT_REDIRECT__#$redirect#; s#__BASE__#$base#g" /docker/nginx.conf > /out/default.conf
 
 # ── 2단계: nginx 에 결과물만 담는다 ─────────────────────────────────────────────
 FROM nginx:stable-alpine
