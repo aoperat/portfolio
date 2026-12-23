@@ -86,8 +86,8 @@ html.gl:not(.pre) .hero-copy,html.gl:not(.pre) .hint,html.gl:not(.pre) .cue{anim
   --bg:#05090d;
   --panel:rgba(5,9,13,.9);
   --ink:#e8efee;
-  --dim:#a3b5b6;
-  --faint:#647a7c;
+  --dim:#b5c5c5;
+  --faint:#8ea3a5;
   --line:rgba(150,210,204,.16);
   --ice:#7fd6cc;
   --ember:#ff9d5c;
@@ -137,7 +137,7 @@ h1 .l{display:block;text-wrap:balance}
 h1 em{font-style:normal;color:var(--ember)}
 .en{font-family:var(--f-mono);font-size:13px;color:var(--dim);margin-top:14px;letter-spacing:.04em}
 .lede{margin-top:22px;color:#c6d4d3;max-width:52ch;font-size:clamp(15px,1.5vw,17px)}
-.who{margin-top:14px;color:var(--dim);font-size:14px}
+.who{margin-top:14px;color:var(--dim);font-size:15px}
 .who strong{color:var(--ink)}
 .hint{margin-top:22px;font-family:var(--f-mono);font-size:11.5px;color:var(--faint);letter-spacing:.06em;display:none}
 .cue{position:absolute;right:20px;bottom:26px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--dim);display:none;writing-mode:vertical-rl}
@@ -172,7 +172,7 @@ html.gl.hov,html.gl.hov *{cursor:pointer}
 html.gl #career{background:linear-gradient(180deg,rgba(5,9,13,0),var(--panel) 30vh)}
 .ch-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(30px,5vw,60px);padding-bottom:26px;border-bottom:1px solid var(--line)}
 .ch-head h2{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,7.4vw,100px);line-height:1.02;letter-spacing:-.05em}
-.ch-head small{display:block;font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.16em;color:var(--ember);margin-bottom:14px}
+.ch-head small{display:block;font-family:var(--f-mono);font-weight:400;font-size:13px;letter-spacing:.16em;color:var(--ember);margin-bottom:14px}
 .ch-head p{color:var(--dim);max-width:46ch}
 
 /* ===== CAREER ===== */
@@ -183,8 +183,8 @@ html.gl #career{background:linear-gradient(180deg,rgba(5,9,13,0),var(--panel) 30
 .cr-stats li:first-child{border-left:0;padding-left:0}
 .cr-stats b{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,4.4vw,58px);line-height:1;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
 .cr-stats b em{font-style:normal;font-family:var(--f-body);font-weight:500;font-size:.36em;letter-spacing:0;color:var(--ember);margin-left:4px}
-.cr-stats span{color:var(--dim);font-size:14.5px;line-height:1.5}
-.cr-stats small{display:block;margin-top:4px;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--faint)}
+.cr-stats span{color:var(--dim);font-size:15.5px;line-height:1.5}
+.cr-stats small{display:block;margin-top:4px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.04em;color:var(--faint)}
 .cr-cols{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(32px,6vw,90px);align-items:start}
 .cr-cols h3{font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.16em;color:var(--ice);padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line)}
 .cr-path ol{position:relative;margin-left:4px;border-left:1px solid var(--line)}
@@ -192,18 +192,18 @@ html.gl #career{background:linear-gradient(180deg,rgba(5,9,13,0),var(--panel) 30
 .cr-path li:last-child{padding-bottom:0}
 .cr-path li::before{content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--ice)}
 .cr-path li.up::before{background:var(--ember);box-shadow:0 0 0 4px rgba(255,157,92,.16)}
-.cr-path time{display:block;font-family:var(--f-mono);font-size:12px;color:var(--ice);line-height:1.5}
-.cr-path span{font-size:15px;line-height:1.55}
-.cr-work li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cr-path time{display:block;font-family:var(--f-mono);font-size:13.5px;color:var(--ice);line-height:1.5}
+.cr-path span{font-size:16px;line-height:1.55}
+.cr-work li{display:grid;grid-template-columns:142px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .cr-work li:first-child{padding-top:2px}
-.cr-work time{font-family:var(--f-mono);font-size:12px;color:var(--faint);line-height:1.6;padding-top:3px}
+.cr-work time{font-family:var(--f-mono);font-size:13.5px;color:var(--faint);line-height:1.6;padding-top:3px}
 .cr-work b{font-family:var(--f-display);font-weight:700;font-size:17.5px;letter-spacing:-.01em;line-height:1.45}
 .cr-work em{display:inline-block;margin-left:10px;font-style:normal;font-family:var(--f-mono);font-size:11.5px;color:var(--ember);white-space:nowrap}
-.cr-work p{color:var(--dim);font-size:14.5px;line-height:1.65;margin-top:4px}
-.cr-note{margin-top:18px;color:var(--faint);font-size:13.5px}
+.cr-work p{color:var(--dim);font-size:15.5px;line-height:1.65;margin-top:4px}
+.cr-note{margin-top:18px;color:var(--faint);font-size:14.5px}
 .cr-note a{color:var(--ice);text-decoration:none;border-bottom:1px solid rgba(127,214,204,.35)}
 .cr-cta{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:clamp(40px,6vw,72px);padding-top:26px;border-top:1px solid var(--line)}
-.cr-cta p{color:var(--dim);font-size:15px}
+.cr-cta p{color:var(--dim);font-size:16px}
 .cr-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
 .cr-cta-btns a{font-family:var(--f-mono);font-size:12.5px;padding:11px 20px;border:1px solid var(--line);border-radius:99px;color:var(--dim);text-decoration:none;white-space:nowrap;transition:all .2s}
 .cr-cta-btns a:hover,.cr-cta-btns a:focus-visible{color:var(--ink);border-color:var(--ice)}
@@ -221,12 +221,12 @@ html.gl #career{background:linear-gradient(180deg,rgba(5,9,13,0),var(--panel) 30
 .proj + .proj{border-top:1px solid var(--line)}
 .proj-head{display:flex;align-items:flex-end;gap:clamp(16px,3vw,40px)}
 .idx{font-family:var(--f-display);font-weight:800;font-size:clamp(64px,11vw,150px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(127,214,204,.55);letter-spacing:-.04em}
-.proj-head .tag{font-family:var(--f-mono);font-size:12px;color:var(--ice);letter-spacing:.06em}
+.proj-head .tag{font-family:var(--f-mono);font-size:13.5px;color:var(--ice);letter-spacing:.06em}
 h3{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.6vw,58px);line-height:1.1;letter-spacing:-.03em}
 .gripe-q{position:relative;margin:clamp(22px,3.5vw,40px) 0 0;padding:6px 0 6px 22px;border-left:2px solid var(--ember);font-family:var(--f-display);font-weight:700;font-size:clamp(22px,3.2vw,40px);line-height:1.25;letter-spacing:-.02em;max-width:24em;text-shadow:0 0 28px rgba(255,157,92,.28)}
 .gripe-q i{display:block;font-style:normal;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.16em;color:var(--ember);margin-bottom:8px}
-.gripe-q small{display:block;margin-top:10px;font-family:var(--f-body);font-weight:400;font-size:14px;letter-spacing:0;color:var(--dim);text-shadow:none}
-.sum{margin-top:24px;font-size:clamp(16px,1.6vw,18px);color:#d3dfde;max-width:66ch}
+.gripe-q small{display:block;margin-top:10px;font-family:var(--f-body);font-weight:400;font-size:15px;letter-spacing:0;color:var(--dim);text-shadow:none}
+.sum{margin-top:24px;font-size:clamp(17px,1.65vw,19px);color:#d3dfde;max-width:66ch}
 
 .graph{list-style:none;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));margin:38px 0 6px}
 .graph li{position:relative;padding:30px 12px 0 0;color:var(--faint);transition:color .5s;--c:var(--ice)}
@@ -246,9 +246,9 @@ h3{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.6vw,58px)
 
 .cols{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .points{display:grid;gap:10px}
-.points li{position:relative;padding-left:22px;color:#c3d1d0;font-size:15px}
+.points li{position:relative;padding-left:22px;color:#c3d1d0;font-size:16px}
 .points li::before{content:"";position:absolute;left:0;top:.78em;width:10px;height:1px;background:var(--ember)}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:13.5px;border-top:1px solid var(--line);padding-top:16px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:14.5px;border-top:1px solid var(--line);padding-top:16px}
 .facts dt{font-family:var(--f-mono);color:var(--ice);font-size:12px;padding-top:1px}
 .facts dd{color:var(--dim)}
 .links{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
@@ -277,7 +277,7 @@ h3{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.6vw,58px)
 .others .g{font-family:var(--f-display);font-weight:500;font-size:18px;line-height:1.35;color:var(--ember)}
 .others .m{font-size:14.5px;color:var(--dim)}
 .others .m strong{color:var(--ink);display:block;font-family:var(--f-display);font-size:17px}
-.others .y{font-family:var(--f-mono);font-size:11.5px;color:var(--faint);white-space:nowrap}
+.others .y{font-family:var(--f-mono);font-size:12.5px;color:var(--faint);white-space:nowrap}
 
 /* ===== PROJECTHUB FLAGSHIP ===== */
 .phx{position:relative;background:var(--panel);padding:clamp(50px,8vw,100px) 0}
@@ -294,6 +294,8 @@ h3{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.6vw,58px)
 .ph-step .note{margin-top:14px;font-size:13px;color:var(--dim);line-height:1.6}
 .ph-step .points{margin-top:16px;gap:8px}
 .ph-step .points li{font-size:14px}
+.ph-step .gripe-q small{font-size:14px}
+.ph-step .facts{font-size:13.5px}
 .ph-step .gripe-q{margin:18px 0 0;font-size:clamp(19px,2.2vw,27px)}
 .scroll-hint{margin-top:18px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--ice)}
 
@@ -721,8 +723,8 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 .cbh .kd + .kd{margin-left:0}
 .kd{--c:var(--ice);font-family:var(--f-mono);font-weight:500;font-size:10.5px;letter-spacing:.12em;line-height:1;padding:3px 8px;border:1px solid var(--c);color:var(--c);border-radius:99px;white-space:nowrap}
 .kd[data-kind="code"]{--c:var(--mint)} .kd[data-kind="ai"]{--c:var(--peri)} .kd[data-kind="human"]{--c:var(--ember)}
-.cb-note{font-size:13px;line-height:1.55;color:var(--dim)}
-.cb-fine{font-size:12px;line-height:1.55;color:var(--faint)}
+.cb-note{font-size:14px;line-height:1.55;color:var(--dim)}
+.cb-fine{font-size:13px;line-height:1.55;color:var(--faint)}
 .cb-fine code,.cb-cap code,.cron code{font-family:var(--f-mono);font-size:.92em;color:var(--ice)}
 
 /* connectors between stages */
@@ -799,8 +801,8 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 .cb-lane{position:relative;padding:12px 12px 12px;border:1px solid var(--line);background:rgba(10,18,22,.7);display:grid;gap:9px;transition:border-color .5s,background .5s}
 .cbflow:not(.anim) .cb-lane,.cb-lane.on{border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 6%,rgba(10,18,22,.7))}
 .cb-lane h5{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:-.01em}
-.cb-lane p{font-size:13px;line-height:1.55;color:var(--dim)}
-.cb-lane p small{display:block;margin-top:3px;font-family:var(--f-mono);font-size:11px;color:var(--faint)}
+.cb-lane p{font-size:14px;line-height:1.55;color:var(--dim)}
+.cb-lane p small{display:block;margin-top:3px;font-family:var(--f-mono);font-size:12px;color:var(--faint)}
 .cb-rx{position:relative;display:block;padding:9px 11px;background:#0a1216;border:1px solid var(--line);font-family:var(--f-mono);font-size:12px;line-height:1.5;color:var(--ink);overflow:hidden;word-break:break-all}
 .cb-rx .rx-t{position:relative}
 .cb-rx .rx-hl{position:absolute;inset:0;background:linear-gradient(90deg,rgba(185,235,209,.28),rgba(185,235,209,.05));transform-origin:left;transform:scaleX(var(--sw,1));opacity:var(--swo,0)}
@@ -828,7 +830,7 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 .cbflow:not(.anim) .cb-out,.cb-out.on{border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 6%,rgba(10,18,22,.7))}
 .cbflow.anim .cb-out:not(.on){opacity:.35;transform:translateY(8px)}
 .cb-out h5{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:15px}
-.cb-out p{font-size:13px;line-height:1.55;color:var(--dim)}
+.cb-out p{font-size:14px;line-height:1.55;color:var(--dim)}
 .cb-shot{border-radius:8px}
 .cb-shot img{aspect-ratio:1440/900;object-fit:cover;width:100%;height:auto}
 .cb-shot .frame-bar{padding:6px 10px}
@@ -849,7 +851,7 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 .cb-legend li{display:flex;align-items:center;gap:7px;--c:var(--ice)}
 .cb-legend li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}
 .cb-legend [data-kind="code"]{--c:var(--mint)} .cb-legend [data-kind="ai"]{--c:var(--peri)} .cb-legend [data-kind="human"]{--c:var(--ember)}
-.cb-cap{padding:0 max(16px,100% - 96ch - 16px) 14px 16px;background:rgba(5,9,13,.84);font-size:12.5px;line-height:1.65;color:var(--faint)}
+.cb-cap{padding:0 max(16px,100% - 96ch - 16px) 14px 16px;background:rgba(5,9,13,.84);font-size:13.5px;line-height:1.65;color:var(--faint)}
 .cb-cap a{color:var(--ice)}
 
 /* real n8n canvas, a camera that follows the data */
@@ -871,13 +873,26 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 .crop{position:relative;overflow:hidden;aspect-ratio:var(--ar,1.8);border:1px solid var(--line);border-radius:6px;background:#fff}
 .crop img{position:absolute;max-width:none;width:181.8%;left:-40%;top:-54.3%;height:auto}
 .crop.mob img{width:100%;left:0;top:-123%}
-.cap2{font-size:12px;line-height:1.4;color:var(--faint);margin-top:-4px}
+.cap2{font-size:13px;line-height:1.4;color:var(--faint);margin-top:-4px}
 /* videos */
 /* two videos side by side on the text column; the lists below use the same two columns, so each sits under a video */
 .cb-clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cbg);margin-top:26px}
 /* ===== migration-harness chapter: five-step flow with the check under each step, then video beside the points ===== */
 #harness .cols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);margin-top:26px}
 #harness .points{margin-bottom:22px}
+.hx-brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(22px,3vw,34px) 0 0;border:1px solid var(--line);background:rgba(5,9,13,.72)}
+.hx-brief > div{padding:16px 20px 20px;border-top:2px solid var(--c);--c:var(--peri)}
+.hx-brief > div + div{border-left:1px solid var(--line)}
+.hx-brief > div[data-k="before"]{--c:var(--faint)}
+.hx-brief > div[data-k="after"]{--c:var(--ember);background:rgba(255,157,92,.07)}
+.hx-brief dt{font-family:var(--f-mono);font-weight:500;font-size:12.5px;letter-spacing:.1em;color:var(--c)}
+.hx-brief > div[data-k="before"] dt{color:var(--dim)}
+.hx-brief dd b{display:block;margin-top:8px;font-family:var(--f-display);font-weight:700;font-size:clamp(18px,1.6vw,22px);line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
+.hx-brief dd span{display:block;margin-top:6px;font-size:15px;line-height:1.6;color:var(--dim)}
+@media (max-width:860px){
+  .hx-brief{grid-template-columns:minmax(0,1fr)}
+  .hx-brief > div + div{border-left:0}
+}
 .hxflow{margin:clamp(22px,3vw,34px) 0 0}
 .hx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .hx-steps li{position:relative;padding:16px 13px 18px;border:1px solid var(--line);border-left-width:0;border-top:2px solid var(--c);background:rgba(5,9,13,.72);--c:var(--peri)}
@@ -889,10 +904,10 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 #harness .points b{font-weight:600;color:var(--ink)}
 .hx-steps li:not(:last-child)::after{content:"";position:absolute;z-index:1;right:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--bg);border-top:1px solid var(--dim);border-right:1px solid var(--dim);transform:rotate(45deg)}
 .hx-steps b{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.1em;color:var(--c)}
-.hx-steps strong{display:block;margin-top:8px;font-size:clamp(14px,1.02vw,16px);line-height:1.35;color:var(--ink)}
-.hx-gate{display:block;margin-top:12px;padding:10px 0 0 18px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.45;color:var(--dim);position:relative}
+.hx-steps strong{display:block;margin-top:8px;font-size:clamp(15px,1.08vw,16.5px);line-height:1.35;color:var(--ink)}
+.hx-gate{display:block;margin-top:12px;padding:10px 0 0 18px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.45;color:var(--dim);position:relative}
 .hx-gate::before{content:"";position:absolute;left:1px;top:15px;width:8px;height:8px;border:1px solid var(--mint);transform:rotate(45deg)}
-.hxflow figcaption{margin-top:14px;font-size:13.5px;color:var(--dim);max-width:86ch}
+.hxflow figcaption{margin-top:14px;font-size:14.5px;color:var(--dim);max-width:86ch}
 @media (max-width:860px){
   #harness .cols{grid-template-columns:minmax(0,1fr)}
 }
@@ -908,7 +923,7 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 #centumbob{--cbg:clamp(18px,2.4vw,32px)}
 #centumbob .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cbg);margin-top:26px}
 .cb-clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05090d;border:1px solid var(--line)}
-.cb-clip figcaption{margin-top:8px;font-family:var(--f-mono);font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+.cb-clip figcaption{margin-top:8px;font-family:var(--f-mono);font-size:12.5px;color:var(--dim);letter-spacing:.04em}
 @media (max-width:760px){.cam{height:240px}}
 @media (max-width:860px){.cb-clips,#centumbob .cols{grid-template-columns:minmax(0,1fr)}}
 
@@ -1001,7 +1016,7 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 }
 html.still *{animation:none!important;transition:none!important}
 </style>
-<link rel="stylesheet" href="./assets/c/cases.css?v=f8be06b6">
+<link rel="stylesheet" href="./assets/c/cases.css?v=ac80e23d">
 <link rel="stylesheet" href="./assets/c/en.css">
 </head>
 <body>
@@ -1126,6 +1141,62 @@ html.still *{animation:none!important;transition:none!important}
 
   </div>
 </section>
+
+<!-- ===== Migration orchestration: the first chapter. It sits here in page order, already inside its panel,
+     so nothing changes place when cases.js loads (it used to be moved up from #work-more after the first paint). ===== -->
+<div class="wrap pf-holdw"><div class="pf-hold pf-back pf-rv" data-part="ai">
+    <article class="proj" id="harness">
+      <header class="proj-head" data-r>
+        <span class="idx" aria-hidden="true">06</span>
+        <div><p data-l="ko" class="tag">AI · 2026-12 공개 · 저장소 migration-harness</p><p data-l="en" class="tag">AI · Public since 2026-12 · repo migration-harness</p><h3 data-l="ko">마이그레이션 오케스트레이션</h3><h3 data-l="en">Migration orchestration</h3></div>
+      </header>
+      <dl class="hx-brief" data-r>
+        <div data-k="role"><dt data-l="ko">내 역할</dt><dt data-l="en">My role</dt><dd><b data-l="ko">파이프라인 설계 · 리드</b><b data-l="en">Pipeline design · lead</b><span data-l="ko">2026.02부터. LangGraph 오케스트레이터와 생성·검증 에이전트로 이관 파이프라인을 설계하고 이관을 이끌었습니다.</span><span data-l="en">Since 2026.02. Designed the migration pipeline, a LangGraph orchestrator with generation and verification agents, and led the migration.</span></dd></div>
+        <div data-k="before"><dt data-l="ko">이전</dt><dt data-l="en">Before</dt><dd><b data-l="ko">화면마다 사람이 손으로 이관</b><b data-l="en">A person migrated each screen by hand</b><span data-l="ko">옛 화면과 SP를 읽고, 새 SP·백엔드 4개 파일·프론트 2개 파일을 만들고, 규칙 위반과 빠뜨린 동작을 직접 확인했습니다.</span><span data-l="en">Read the old screen and its SPs, wrote the new SP, 4 backend files and 2 frontend files, then checked by hand for rule violations and missing behavior.</span></dd></div>
+        <div data-k="after"><dt data-l="ko">이후</dt><dt data-l="en">After</dt><dd><b data-l="ko">수작업보다 5~10배 빠르게</b><b data-l="en">5–10× faster than manual work</b><span data-l="ko">사내 보고 기준. 사람은 요청 한 줄과 최종 확인만 하고, 오래된 WebForms 시스템 2개를 .NET + React 구조로 옮겼습니다.</span><span data-l="en">Per internal report. A person writes a one-line request and does the final check, and two old WebForms systems were moved to .NET + React.</span></dd></div>
+      </dl>
+      <blockquote data-l="ko" class="gripe-q" data-r><i>반복되던 일</i>수작업 이관을 에이전트에게 위임했다<small>사람에게 남은 일은 요청 한 줄과 마지막 확인</small></blockquote>
+      <blockquote data-l="en" class="gripe-q" data-r><i>What kept repeating</i>Manual migration, delegated to agents<small>What is left for a person: a one-line request and the final check</small></blockquote>
+      <p data-l="ko" class="sum" data-r>사람이 화면마다 손으로 하던 이관을 AI 에이전트에게 위임한 사례입니다. 사람은 요청 한 줄과 마지막 확인만 하고, 옛 화면 분석, 변환, 검사, 자동 수정, 검증은 LangGraph 오케스트레이터가 순서대로 진행합니다. 합격 판정은 에이전트가 아니라 코드가 하고, 치명적인 문제에서만 멈춰 사람에게 묻습니다. 실제 프로젝트에서 쓰던 저장소를 정리한 공개판입니다.</p>
+      <p data-l="en" class="sum" data-r>A case of delegating to AI agents the migration a person used to do by hand, screen by screen. A person writes a one-line request and does the final check. In between, a LangGraph orchestrator runs the old-screen analysis, conversion, checks, auto-repair and verification, in order. Code decides what passes, not the agent, and the run pauses for a person only on fatal issues. It is the public edition of a repository used on a real project.</p>
+      <figure class="hxflow" data-r aria-label="요청에서 최종 확인까지: 사람 두 칸 사이에 위임한 다섯 단계와 단계별 검사" data-la data-en-aria-label="From request to final check: five delegated steps with their checks, between two steps done by a person">
+        <ol class="hx-steps">
+          <li data-kind="human"><b data-l="ko">사람</b><b data-l="en">Person</b><strong data-l="ko">요청 한 줄</strong><strong data-l="en">One-line request</strong><span data-l="ko" class="hx-gate hx-note">옛 화면 ID → 새 화면 ID</span><span data-l="en" class="hx-gate hx-note">Old screen ID → new screen ID</span></li>
+          <li data-kind="code"><b data-l="ko">코드</b><b data-l="en">Code</b><strong data-l="ko">옛 화면 분석</strong><strong data-l="en">Analyze the old screen</strong><span data-l="ko" class="hx-gate">체크리스트 추출</span><span data-l="en" class="hx-gate">Checklist extracted</span></li>
+          <li data-kind="ai"><b>AI</b><strong data-l="ko">스펙 작성</strong><strong data-l="en">Write the spec</strong><span data-l="ko" class="hx-gate">게이트 · 스펙 검사</span><span data-l="en" class="hx-gate">Gate · spec check</span></li>
+          <li data-kind="ai"><b>AI</b><strong data-l="ko">SP 생성</strong><strong data-l="en">Generate the SP</strong><span data-l="ko" class="hx-gate">게이트 · SP 규칙 검사</span><span data-l="en" class="hx-gate">Gate · SP rule check</span></li>
+          <li data-kind="ai"><b>AI</b><strong data-l="ko">백엔드 · 프론트 생성</strong><strong data-l="en">Generate backend · frontend</strong><span data-l="ko" class="hx-gate">게이트 · 시그니처 비교, 타입 검사</span><span data-l="en" class="hx-gate">Gate · signature compare, type check</span></li>
+          <li data-kind="ai"><b>AI</b><strong data-l="ko">다른 에이전트가 검증</strong><strong data-l="en">Other agents verify</strong><span data-l="ko" class="hx-gate">반박 → 수정 → 재검사</span><span data-l="en" class="hx-gate">Rebut → fix → recheck</span></li>
+          <li data-kind="human"><b data-l="ko">사람</b><b data-l="en">Person</b><strong data-l="ko">최종 확인</strong><strong data-l="en">Final check</strong><span data-l="ko" class="hx-gate hx-note">치명적 문제 때만 중간에 호출</span><span data-l="en" class="hx-gate hx-note">Called in midway only on fatal issues</span></li>
+        </ol>
+        <figcaption data-l="ko">사람이 하는 일은 양 끝의 두 칸뿐입니다. 가운데 다섯 단계는 위임한 구간으로, 오케스트레이터가 순서대로 진행하고 합격 판정은 코드(게이트)가 합니다. 게이트에서 실패하면 수정 에이전트가 고친 뒤 다시 검사하고(횟수 제한), 치명적인 문제는 멈춰서 사람 판단을 기다립니다. 저장소 README의 구조도를 묶어 그렸습니다.</figcaption>
+        <figcaption data-l="en">A person does only the two boxes at the ends. The five steps in between are the delegated part: the orchestrator runs them in order, and code (the gates) decides what passes. When a gate fails, a repair agent fixes it and the check runs again, a bounded number of times. Fatal issues pause for a human decision. This groups the diagram in the repository README.</figcaption>
+      </figure>
+      <div class="cols">
+        <figure class="cb-clip" data-r><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-ko.jpg" aria-label="마이그레이션 오케스트레이션 소개 영상"><source src="./assets/video/harness-intro-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-en.jpg" aria-label="Migration orchestration intro video"><source src="./assets/video/harness-intro-en.mp4" type="video/mp4"></video><figcaption data-l="ko">소개 영상 56초 · 운영에서는 채팅방으로 요청을 받고 결과를 알렸습니다. 영상은 그 흐름을 재현한 것이고, 메신저 연동 도구는 공개 저장소에 없어 공개판은 명령 한 줄로 시작합니다</figcaption><figcaption data-l="en">Intro, 56 s · in production the request came in and the result went out through a chat room. The video re-creates that flow. The messenger integration is not in the public repository, which starts from one command line</figcaption></figure>
+        <div>
+          <ul class="points" data-r>
+            <li data-l="ko"><b>사람은 요청 한 줄과 마지막 확인만. 그 사이의 분석, 변환, 검사, 수정, 검증은 에이전트에게 위임</b></li>
+            <li data-l="en"><b>A person writes one line and does the final check. The analysis, conversion, checks, repair and verification in between are delegated to agents</b></li>
+            <li data-l="ko">다음에 무엇을 할지는 프롬프트가 아니라 LangGraph 그래프(코드)가 정함. 에이전트는 각 단계의 내용만 맡음</li>
+            <li data-l="en">What comes next is decided by a LangGraph graph (code), not by a prompt. Agents only fill in each step</li>
+            <li data-l="ko">위임해도 되는 이유: 에이전트가 통과했다고 말해도 게이트가 다시 확인하고, 실패하면 횟수 제한 안에서 자동 수정 뒤 재검사. 만든 에이전트와 다른 에이전트가 검증</li>
+            <li data-l="en">Why it can be delegated: even when an agent says it passed, a gate checks again, and a failure goes to bounded auto-repair and a recheck. Agents other than the author verify the work</li>
+            <li data-l="ko">치명적인 문제에서만 멈춰 사람에게 묻고, SQLite 체크포인트가 있어 멈춘 곳부터 이어 감</li>
+            <li data-l="en">It pauses for a person only on fatal issues, and SQLite checkpoints let it resume from where it stopped</li>
+          </ul>
+          <dl class="facts" data-r>
+            <dt data-l="ko">기술</dt><dt data-l="en">Stack</dt><dd>Python, LangGraph, Claude Code, SQLite, GitHub Actions</dd>
+            <dt data-l="ko">기록</dt><dt data-l="en">Record</dt><dd data-l="ko">WebForms 시스템 2개 이관에 적용. 오케스트레이터 Python 약 11,000줄, 그래프 노드 58개, 프롬프트 템플릿 32개, 테스트 493개(오케스트레이터 383, 도구 110)</dd><dd data-l="en">Used to migrate 2 WebForms systems. About 11,000 lines of orchestrator Python, 58 graph nodes, 32 prompt templates, 493 tests (orchestrator 383, tools 110)</dd>
+          </dl>
+          <div class="links" data-r>
+            <a data-l="ko" href="https://github.com/aoperat/migration-harness" rel="noopener">코드 보기 · migration-harness</a>
+            <a data-l="en" href="https://github.com/aoperat/migration-harness" rel="noopener">View code · migration-harness</a>
+          </div>
+        </div>
+      </div>
+    </article>
+</div></div>
 
 <!-- ===== FLAGSHIP: ProjectHub ===== -->
 <section class="phx" id="projecthub" aria-label="ProjectHub">
@@ -1293,56 +1364,9 @@ html.still *{animation:none!important;transition:none!important}
 
 <section class="chapter" id="work-more">
   <div class="wrap">
-    <article class="proj" id="harness">
-      <header class="proj-head" data-r>
-        <span class="idx" aria-hidden="true">06</span>
-        <div><p data-l="ko" class="tag">AI · 2026-12 공개 · 저장소 migration-harness</p><p data-l="en" class="tag">AI · Public since 2026-12 · repo migration-harness</p><h3 data-l="ko">마이그레이션 오케스트레이션</h3><h3 data-l="en">Migration orchestration</h3></div>
-      </header>
-      <blockquote data-l="ko" class="gripe-q" data-r><i>반복되던 일</i>수작업 이관을 에이전트에게 위임했다<small>사람에게 남은 일은 요청 한 줄과 마지막 확인</small></blockquote>
-      <blockquote data-l="en" class="gripe-q" data-r><i>What kept repeating</i>Manual migration, delegated to agents<small>What is left for a person: a one-line request and the final check</small></blockquote>
-      <p data-l="ko" class="sum" data-r>사람이 화면마다 손으로 하던 이관을 AI 에이전트에게 위임한 사례입니다. 사람은 요청 한 줄과 마지막 확인만 하고, 옛 화면 분석, 변환, 검사, 자동 수정, 검증은 LangGraph 오케스트레이터가 순서대로 진행합니다. 합격 판정은 에이전트가 아니라 코드가 하고, 치명적인 문제에서만 멈춰 사람에게 묻습니다. 실제 프로젝트에서 쓰던 저장소를 정리한 공개판입니다.</p>
-      <p data-l="en" class="sum" data-r>A case of delegating to AI agents the migration a person used to do by hand, screen by screen. A person writes a one-line request and does the final check. In between, a LangGraph orchestrator runs the old-screen analysis, conversion, checks, auto-repair and verification, in order. Code decides what passes, not the agent, and the run pauses for a person only on fatal issues. It is the public edition of a repository used on a real project.</p>
-      <figure class="hxflow" data-r aria-label="요청에서 최종 확인까지: 사람 두 칸 사이에 위임한 다섯 단계와 단계별 검사" data-la data-en-aria-label="From request to final check: five delegated steps with their checks, between two steps done by a person">
-        <ol class="hx-steps">
-          <li data-kind="human"><b data-l="ko">사람</b><b data-l="en">Person</b><strong data-l="ko">요청 한 줄</strong><strong data-l="en">One-line request</strong><span data-l="ko" class="hx-gate hx-note">옛 화면 ID → 새 화면 ID</span><span data-l="en" class="hx-gate hx-note">Old screen ID → new screen ID</span></li>
-          <li data-kind="code"><b data-l="ko">코드</b><b data-l="en">Code</b><strong data-l="ko">옛 화면 분석</strong><strong data-l="en">Analyze the old screen</strong><span data-l="ko" class="hx-gate">체크리스트 추출</span><span data-l="en" class="hx-gate">Checklist extracted</span></li>
-          <li data-kind="ai"><b>AI</b><strong data-l="ko">스펙 작성</strong><strong data-l="en">Write the spec</strong><span data-l="ko" class="hx-gate">게이트 · 스펙 검사</span><span data-l="en" class="hx-gate">Gate · spec check</span></li>
-          <li data-kind="ai"><b>AI</b><strong data-l="ko">SP 생성</strong><strong data-l="en">Generate the SP</strong><span data-l="ko" class="hx-gate">게이트 · SP 규칙 검사</span><span data-l="en" class="hx-gate">Gate · SP rule check</span></li>
-          <li data-kind="ai"><b>AI</b><strong data-l="ko">백엔드 · 프론트 생성</strong><strong data-l="en">Generate backend · frontend</strong><span data-l="ko" class="hx-gate">게이트 · 시그니처 비교, 타입 검사</span><span data-l="en" class="hx-gate">Gate · signature compare, type check</span></li>
-          <li data-kind="ai"><b>AI</b><strong data-l="ko">다른 에이전트가 검증</strong><strong data-l="en">Other agents verify</strong><span data-l="ko" class="hx-gate">반박 → 수정 → 재검사</span><span data-l="en" class="hx-gate">Rebut → fix → recheck</span></li>
-          <li data-kind="human"><b data-l="ko">사람</b><b data-l="en">Person</b><strong data-l="ko">최종 확인</strong><strong data-l="en">Final check</strong><span data-l="ko" class="hx-gate hx-note">치명적 문제 때만 중간에 호출</span><span data-l="en" class="hx-gate hx-note">Called in midway only on fatal issues</span></li>
-        </ol>
-        <figcaption data-l="ko">사람이 하는 일은 양 끝의 두 칸뿐입니다. 가운데 다섯 단계는 위임한 구간으로, 오케스트레이터가 순서대로 진행하고 합격 판정은 코드(게이트)가 합니다. 게이트에서 실패하면 수정 에이전트가 고친 뒤 다시 검사하고(횟수 제한), 치명적인 문제는 멈춰서 사람 판단을 기다립니다. 저장소 README의 구조도를 묶어 그렸습니다.</figcaption>
-        <figcaption data-l="en">A person does only the two boxes at the ends. The five steps in between are the delegated part: the orchestrator runs them in order, and code (the gates) decides what passes. When a gate fails, a repair agent fixes it and the check runs again, a bounded number of times. Fatal issues pause for a human decision. This groups the diagram in the repository README.</figcaption>
-      </figure>
-      <div class="cols">
-        <figure class="cb-clip" data-r><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-ko.jpg" aria-label="마이그레이션 오케스트레이션 소개 영상"><source src="./assets/video/harness-intro-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-en.jpg" aria-label="Migration orchestration intro video"><source src="./assets/video/harness-intro-en.mp4" type="video/mp4"></video><figcaption data-l="ko">소개 영상 56초 · 운영에서는 채팅방으로 요청을 받고 결과를 알렸습니다. 영상은 그 흐름을 재현한 것이고, 메신저 연동 도구는 공개 저장소에 없어 공개판은 명령 한 줄로 시작합니다</figcaption><figcaption data-l="en">Intro, 56 s · in production the request came in and the result went out through a chat room. The video re-creates that flow. The messenger integration is not in the public repository, which starts from one command line</figcaption></figure>
-        <div>
-          <ul class="points" data-r>
-            <li data-l="ko"><b>사람은 요청 한 줄과 마지막 확인만. 그 사이의 분석, 변환, 검사, 수정, 검증은 에이전트에게 위임</b></li>
-            <li data-l="en"><b>A person writes one line and does the final check. The analysis, conversion, checks, repair and verification in between are delegated to agents</b></li>
-            <li data-l="ko">다음에 무엇을 할지는 프롬프트가 아니라 LangGraph 그래프(코드)가 정함. 에이전트는 각 단계의 내용만 맡음</li>
-            <li data-l="en">What comes next is decided by a LangGraph graph (code), not by a prompt. Agents only fill in each step</li>
-            <li data-l="ko">위임해도 되는 이유: 에이전트가 통과했다고 말해도 게이트가 다시 확인하고, 실패하면 횟수 제한 안에서 자동 수정 뒤 재검사. 만든 에이전트와 다른 에이전트가 검증</li>
-            <li data-l="en">Why it can be delegated: even when an agent says it passed, a gate checks again, and a failure goes to bounded auto-repair and a recheck. Agents other than the author verify the work</li>
-            <li data-l="ko">치명적인 문제에서만 멈춰 사람에게 묻고, SQLite 체크포인트가 있어 멈춘 곳부터 이어 감</li>
-            <li data-l="en">It pauses for a person only on fatal issues, and SQLite checkpoints let it resume from where it stopped</li>
-          </ul>
-          <dl class="facts" data-r>
-            <dt data-l="ko">기술</dt><dt data-l="en">Stack</dt><dd>Python, LangGraph, Claude Code, SQLite, GitHub Actions</dd>
-            <dt data-l="ko">기록</dt><dt data-l="en">Record</dt><dd data-l="ko">WebForms 시스템 2개 이관에 적용. 오케스트레이터 Python 약 11,000줄, 그래프 노드 58개, 프롬프트 템플릿 32개, 테스트 493개(오케스트레이터 383, 도구 110)</dd><dd data-l="en">Used to migrate 2 WebForms systems. About 11,000 lines of orchestrator Python, 58 graph nodes, 32 prompt templates, 493 tests (orchestrator 383, tools 110)</dd>
-          </dl>
-          <div class="links" data-r>
-            <a data-l="ko" href="https://github.com/aoperat/migration-harness" rel="noopener">코드 보기 · migration-harness</a>
-            <a data-l="en" href="https://github.com/aoperat/migration-harness" rel="noopener">View code · migration-harness</a>
-          </div>
-        </div>
-      </div>
-    </article>
-
     <article class="proj" id="centumbob">
       <header class="proj-head" data-r>
-        <span class="idx" aria-hidden="true">02</span>
+        <span class="idx" aria-hidden="true">08</span>
         <div><p data-l="ko" class="tag">자동화 · 2026-01 ~ 02</p><p data-l="en" class="tag">Automation · 2026-01 to 02</p><h3 data-l="ko">센텀밥집</h3><h3 data-l="en">Centum Bob</h3></div>
       </header>
       <blockquote data-l="ko" class="gripe-q" data-r><i>반복되던 일</i>식당마다 식단표 올리는 곳이 다르다<small>블로그, 카카오톡 채널, 게시판을 월요일마다 하나씩</small></blockquote>
@@ -1944,7 +1968,7 @@ html.still *{animation:none!important;transition:none!important}
 
 <script src="./assets/c/lang.js?v=4e23038c"></script>
 <script>document.write('<script src="' + (PF_LANG === 'en' ? './assets/c/data-en.js?v=4e15d0d6' : './assets/c/data-ko.js?v=5686b470') + '"><\/script>')</script>
-<script src="./assets/c/cases.js?v=96b7ff2b" data-base="./"></script>
+<script src="./assets/c/cases.js?v=743b8e46" data-base="./"></script>
 <script src="./assets/vendor/gsap/gsap.min.js?v=2d26f4c0"></script>
 <script src="./assets/vendor/gsap/ScrollTrigger.min.js?v=489bcf6d"></script>
 
