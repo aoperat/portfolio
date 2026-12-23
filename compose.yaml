@@ -9,9 +9,9 @@ services:
       context: .
       args:
         # 값은 같은 폴더의 .env 파일이나 환경변수로 바꿀 수 있다(없으면 오른쪽 기본값).
-        # 공개 주소가 https://dolparo.com/portfolio 라서 하위 경로 /portfolio 가 기본이다.
+        # 공개 주소가 https://iftwice.com/portfolio (예전 https://dolparo.com/portfolio) 라서 하위 경로 /portfolio 가 기본이다.
         BASE_PATH: ${PORTFOLIO_BASE_PATH:-/portfolio}
-        SITE_URL: ${PORTFOLIO_SITE_URL:-https://dolparo.com/portfolio}
+        SITE_URL: ${PORTFOLIO_SITE_URL:-https://iftwice.com/portfolio}
     image: portfolio-web:local
     container_name: portfolio-web
     # PC 를 다시 켜도 자동으로 올라온다. 직접 끈(stop/down) 경우에만 꺼진 채로 둔다.
