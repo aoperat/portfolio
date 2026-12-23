@@ -832,8 +832,11 @@ function assemble(){
   if (holder) holder.parentNode.insertBefore(rootEl, holder); else { var mm = $('main'); mm.appendChild(rootEl); }
   var cb = $('#centumbob'), tg = $('#tagc'), ph = $('#projecthub'), hx = $('#harness'), k9old = $('#k9');
   function hold(node, c){
-    var w = el('div', 'wrap pf-holdw'), b = el('div', 'pf-hold pf-back pf-rv'); node.dataset.part = c.part; node.dataset.case = c.id; b.dataset.part = c.part;
-    add(b, node); w.appendChild(b); return w;
+    /* a chapter the HTML already wraps in its panel (harness) keeps that panel: it is in its final place before this script runs */
+    var w = node.closest('.pf-holdw'), b = w ? node.parentNode : el('div', 'pf-hold pf-back pf-rv');
+    node.dataset.part = c.part; node.dataset.case = c.id; b.dataset.part = c.part;
+    if (!w){ w = el('div', 'wrap pf-holdw'); add(b, node); w.appendChild(b); }
+    return w;
   }
   if (PAGE === 'main'){
     if (hx) rootEl.appendChild(hold(hx, byId.harness));
