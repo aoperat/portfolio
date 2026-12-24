@@ -171,7 +171,7 @@ test('feedback: junk, oversize, direct posts and floods are dropped', async () =
 test('the script is always re-checked, and an unchanged script is answered with 304', async () => {
   const x = await boot();
   const first = await fetch(x.base + '/t.js');
-  assert.equal(first.headers.get('cache-control'), 'no-cache');
+  assert.equal(first.headers.get('cache-control'), 'private, no-cache');
   const etag = first.headers.get('etag');
   assert.match(etag, /^"[0-9a-f]{16}"$/);
   assert.equal((await fetch(x.base + '/t.js', { headers: { 'if-none-match': etag } })).status, 304);

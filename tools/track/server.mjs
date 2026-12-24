@@ -87,7 +87,8 @@ export function createServer({ store, clientJs, salt, rate = RATE, globalRate = 
       if (url.pathname === '/t.js') {
         // 브라우저가 매번 "바뀌었나?"만 물어보게 한다(no-cache). 안 바뀌었으면 내용 없이 304.
         // 오래 캐시하게 두면 스크립트를 고쳐도 방문자에게 몇 시간 뒤에야 퍼진다(Cloudflare 가 4시간으로 늘려 버린다).
-        const headers = { 'Cache-Control': 'no-cache', ETag: scriptTag };
+        // private 은 앞단(Cloudflare)이 따로 저장해 두지 않게 한다.
+        const headers = { 'Cache-Control': 'private, no-cache', ETag: scriptTag };
         if (String(req.headers['if-none-match'] || '').replace(/^W\//, '') === scriptTag) return send(res, 304, 'text/javascript; charset=utf-8', '', headers);
         return send(res, 200, 'text/javascript; charset=utf-8', clientJs, headers);
       }
