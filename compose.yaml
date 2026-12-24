@@ -1,6 +1,7 @@
 # 포트폴리오를 이 PC 에서 띄우는 묶음. 사용법은 DOCKER.md 참고.
 #   web   : 사이트(nginx)
 #   stats : 방문 통계(GoatCounter). 통계 화면은 이 PC 에서만 열린다.
+#   track : 방문자 활동 기록(구간별 머문 시간, 누른 것). 보는 화면은 이 PC 에서만 열린다.
 name: portfolio
 
 services:
@@ -54,5 +55,30 @@ services:
     security_opt:
       - no-new-privileges:true
 
+  track:
+    build:
+      context: ./tools/track
+    image: portfolio-track:local
+    container_name: portfolio-track
+    restart: unless-stopped
+    mem_limit: 128m
+    ports:
+      # 보는 화면. 이 PC 에서만 열린다. 방문자 기록은 web 이 안쪽 길로 넘겨 주므로 밖으로 열 필요가 없다.
+      - "127.0.0.1:${PORTFOLIO_TRACK_PORT:-8132}:8080"
+    volumes:
+      # 방문 기록(SQLite 파일 하나). 컨테이너를 지우고 다시 만들어도 남는다.
+      - track-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    # 컨테이너 안 파일은 못 고치게 잠근다. 쓰는 곳은 위의 볼륨 하나뿐이다.
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+
 volumes:
   stats-data:
+  track-data:
