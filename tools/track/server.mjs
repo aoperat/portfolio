@@ -30,6 +30,7 @@ export function createServer({ store, clientJs, salt, rate = RATE, globalRate = 
      방문자는 IP 로만 구분한다(브라우저 이름을 바꿔 가며 보내도 같은 사람으로 친다). */
   let windowStart = 0, total = 0;
   const hits = new Map();   // IP → 이번 1분 동안 받은 요청 수
+  const scriptTag = `"${createHash('sha256').update(clientJs).digest('hex').slice(0, 16)}"`;   // 스크립트 내용의 지문
   function allowed(ip, now) {
     if (now - windowStart >= 60000) { windowStart = now; total = 0; hits.clear(); }
     if (total >= globalRate) return false;
@@ -83,7 +84,13 @@ export function createServer({ store, clientJs, salt, rate = RATE, globalRate = 
         return collect(req, res, url.pathname === '/t' ? (body, meta) => store.ingest(body, meta) : (body, meta) => store.saveFeedback(body, meta));
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') return notFound(res);
-      if (url.pathname === '/t.js') return send(res, 200, 'text/javascript; charset=utf-8', clientJs, { 'Cache-Control': 'public, max-age=600' });
+      if (url.pathname === '/t.js') {
+        // 브라우저가 매번 "바뀌었나?"만 물어보게 한다(no-cache). 안 바뀌었으면 내용 없이 304.
+        // 오래 캐시하게 두면 스크립트를 고쳐도 방문자에게 몇 시간 뒤에야 퍼진다(Cloudflare 가 4시간으로 늘려 버린다).
+        const headers = { 'Cache-Control': 'no-cache', ETag: scriptTag };
+        if (String(req.headers['if-none-match'] || '').replace(/^W\//, '') === scriptTag) return send(res, 304, 'text/javascript; charset=utf-8', '', headers);
+        return send(res, 200, 'text/javascript; charset=utf-8', clientJs, headers);
+      }
       if (url.pathname === '/status') return send(res, 200, 'text/plain', 'ok\n');
 
       // 여기부터 보는 화면. nginx 를 거쳐 온 요청이거나 이 PC 의 주소로 연 것이 아니면 내주지 않는다.

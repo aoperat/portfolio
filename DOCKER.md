@@ -77,6 +77,7 @@ docker compose exec stats goatcounter db create site -vhost portfolio-stats.loca
 - 탭이 가려져 있는 동안은 시간을 세지 않아요.
 - 어떻게 적나요: `web` 이 모든 페이지 끝에 스크립트 한 줄(`t.js`)을 끼워 넣고, 공개 주소의 `/portfolio/t.js`, `/portfolio/t`, `/portfolio/f`(피드백 답변) 세 주소만 `track` 으로 넘겨요. 저장소의 HTML 은 그대로예요.
 - `track` 이 꺼져 있어도 사이트는 그대로 떠요. 그동안 기록만 빠져요.
+- 스크립트(`t.js`)는 브라우저가 열 때마다 바뀌었는지 확인해요. 그래서 고쳐서 다시 띄우면 바로 퍼져요.
 - 데이터는 `portfolio_track-data` 볼륨의 SQLite 파일 하나예요(피드백 답변도 여기 들어 있어요). 통계와 같이 매일 백업돼요.
 
 ### 피드백 질문

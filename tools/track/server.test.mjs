@@ -167,3 +167,16 @@ test('feedback: junk, oversize, direct posts and floods are dropped', async () =
   assert.equal(x.store.listFeedback({ days: 30, own: true }).length, 120);
   await x.stop();
 });
+
+test('the script is always re-checked, and an unchanged script is answered with 304', async () => {
+  const x = await boot();
+  const first = await fetch(x.base + '/t.js');
+  assert.equal(first.headers.get('cache-control'), 'no-cache');
+  const etag = first.headers.get('etag');
+  assert.match(etag, /^"[0-9a-f]{16}"$/);
+  assert.equal((await fetch(x.base + '/t.js', { headers: { 'if-none-match': etag } })).status, 304);
+  // nginx 가 압축하면서 표시를 W/"…" 로 바꿔 보내므로 그 모양도 같은 것으로 친다
+  assert.equal((await fetch(x.base + '/t.js', { headers: { 'if-none-match': 'W/' + etag } })).status, 304);
+  assert.equal((await fetch(x.base + '/t.js', { headers: { 'if-none-match': '"other"' } })).status, 200);
+  await x.stop();
+});
