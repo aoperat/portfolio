@@ -18,6 +18,14 @@ const when = ms => new Intl.DateTimeFormat('ko-KR', { timeZone: TZ, month: '2-di
   .format(new Date(ms)).replace(/\.\s*/g, '/').replace(/\/(\d\d:)/, ' $1').replace(/\/$/, '');
 const clock = ms => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const DEV = { pc: 'PC', mobile: '휴대폰' };
+/* 피드백에서 고른 값의 이름. 값 자체는 tools/track/store.mjs 의 RATINGS, FEEDBACK_TAGS 와 같다. */
+const RATING = { good: '좋았어요', ok: '보통이에요', bad: '아쉬웠어요' };
+const TAG = {
+  clear: '어떤 일을 하는 사람인지 분명했다', concrete: '사례가 구체적이었다', easy: '보기 편했다',
+  long: '너무 길었다', unclear: '무엇을 잘하는지 잘 안 보였다', hard: '사례 설명이 어려웠다', heavy: '화면이 무겁거나 느렸다', more: '더 보고 싶은 내용이 있었다',
+};
+const rating = r => `<b class="r-${RATING[r] ? r : 'x'}">${esc(RATING[r] || r)}</b>`;
+const tags = list => list.map(t => `<li>${esc(TAG[t] || t)}</li>`).join('');
 
 const CSS = `
 :root{color-scheme:light dark;--bg:#fbfaf8;--fg:#1d1c1a;--mute:#6f6a62;--line:#e4e0d8;--card:#fff;--hot:#b4531a;--bar:#f1d9c6}
@@ -38,6 +46,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .bar{position:relative;min-width:120px} .bar i{position:absolute;inset:6px auto 6px 0;background:var(--bar);border-radius:4px} .bar span{position:relative;padding-left:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .chips li{padding:3px 10px;background:var(--card);border:1px solid var(--line);border-radius:999px}
+.r-good{color:#2f8f6b}.r-ok{color:var(--mute)}.r-bad{color:var(--hot)} .said{white-space:pre-wrap;word-break:break-word}
+.chips.small li{padding:1px 8px;font-size:13px}
+.fb{margin:18px 0 0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 .tag{display:inline-block;padding:0 7px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--mute)}
 tr.row:hover td{background:color-mix(in srgb,var(--bar) 35%,transparent)}
 ol.tl{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
@@ -62,12 +73,24 @@ function filters(summary, query) {
 <button>보기</button></form>`;
 }
 
-export function renderList({ summary, visits, query }) {
+function feedbackTable(feedback) {
+  if (!feedback.length) return `<h2>피드백</h2><p class="mute">아직 받은 피드백이 없어요.</p>`;
+  const rows = feedback.map(f => `<tr><td class="num"><a href="/visit/${esc(f.id)}">${esc(when(f.at))}</a></td>
+<td>${rating(f.rating)}${f.own ? ' <span class="tag">내 방문</span>' : ''}</td>
+<td>${f.tags.length ? `<ul class="chips small">${tags(f.tags)}</ul>` : ''}</td>
+<td class="said">${esc(f.text)}</td>
+<td class="path">${esc(f.path)}${f.ref ? ` <span class="mute">ref=${esc(f.ref)}</span>` : ''} <span class="mute">${esc(f.lang)}</span></td></tr>`).join('');
+  return `<h2>피드백 ${feedback.length}건 <span class="mute">(시각을 누르면 그 사람이 본 기록으로 가요)</span></h2>
+<div class="wrap"><table><thead><tr><th>시각</th><th>어땠나요</th><th>고른 이유</th><th>남긴 말</th><th>들어온 주소</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+export function renderList({ summary, visits, feedback = [], query }) {
   const head = `<h1>포트폴리오 방문자 활동</h1>
 <p class="mute">방문 한 건씩, 어디까지 읽고 무엇을 눌렀고 어디서 나갔는지 보여 줘요.</p>${filters(summary, query)}`;
   if (!visits.length) {
     return page('방문자 활동', `${head}<p class="lead">아직 기록된 방문이 없어요.</p>
-<p class="mute">기간을 늘리거나 "내 방문 포함"을 켜 보세요. 이 PC 에서 연 방문은 내 방문으로 표시돼요.</p>`);
+<p class="mute">기간을 늘리거나 "내 방문 포함"을 켜 보세요. 이 PC 에서 연 방문은 내 방문으로 표시돼요.</p>
+${feedbackTable(feedback)}`);
   }
   const total = summary.visits || 1;
   const sections = summary.sections.map(s => `<tr><td>${esc(s.name)}</td>
@@ -83,6 +106,7 @@ export function renderList({ summary, visits, query }) {
 <td><span class="tag" title="같은 날 같은 사람이면 같은 글자예요">${esc(String(v.vhash).slice(0, 4))}</span></td></tr>`).join('');
   return page('방문자 활동', `${head}
 <p class="lead">방문 <b>${summary.visits}</b>건 · 머문 시간 가운데값 <b>${dur(summary.medianMs)}</b></p>
+${feedbackTable(feedback)}
 <h2>구간별 요약</h2>
 ${sections ? `<div class="wrap"><table><thead><tr><th>구간</th><th>도달한 방문</th><th class="num">머문 시간(가운데값)</th><th class="num">여기서 나감</th></tr></thead><tbody>${sections}</tbody></table></div>` : '<p class="mute">구간 기록이 아직 없어요.</p>'}
 <h2>많이 누른 것</h2>
@@ -100,7 +124,7 @@ const LINE = {
   lang: e => ['언어 전환', esc(e.l)],
 };
 
-export function renderVisit({ visit: v, events }) {
+export function renderVisit({ visit: v, events, feedback = null }) {
   const begin = e => (e.k === 'sec' ? Math.max(0, e.t - e.n) : e.t);
   /* 한 구간에 오래 머물면 15초마다 잘려서 온다. 바로 이어지는 같은 구간 조각은 한 줄로 합친다. */
   const merged = [];
@@ -123,6 +147,9 @@ export function renderVisit({ visit: v, events }) {
 <dt>마지막 구간</dt><dd>${esc(v.exit) || '(기록 없음)'}</dd>
 <dt>브라우저</dt><dd class="mute">${esc(v.ua)}</dd>
 </dl>
+${feedback ? `<div class="fb"><span class="mute">이 방문에서 남긴 피드백</span> · ${rating(feedback.rating)}
+${feedback.tags.length ? `<ul class="chips small" style="margin-top:8px">${tags(feedback.tags)}</ul>` : ''}
+${feedback.text ? `<p class="said" style="margin:8px 0 0">${esc(feedback.text)}</p>` : ''}</div>` : ''}
 <h2>시간순 기록 <span class="mute">(들어온 뒤 지난 시간 · 탭이 가려진 동안은 세지 않아요)</span></h2>
 ${lines ? `<ol class="tl">${lines}</ol>` : '<p class="mute">기록된 활동이 없어요.</p>'}`);
 }

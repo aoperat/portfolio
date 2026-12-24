@@ -1,6 +1,6 @@
 /* 방문자 활동 기록 서버. 두 가지 일을 한다.
-     1. 방문자 브라우저가 보낸 기록을 받는다:  POST /t   (스크립트는 GET /t.js)
-        web(nginx)이 공개 주소의 <사이트 경로>/t 와 /t.js 만 여기로 넘겨 준다.
+     1. 방문자 브라우저가 보낸 기록을 받는다:  POST /t   (스크립트는 GET /t.js),  피드백 답변은 POST /f
+        web(nginx)이 공개 주소의 <사이트 경로>/t, /t.js, /f 만 여기로 넘겨 준다.
      2. 보는 화면을 내보낸다:                  GET /, GET /visit/<번호>
         이 PC 에서 http://localhost:8132/ 로 열 때만 보인다.
    사용법은 저장소의 DOCKER.md 참고. */
@@ -52,7 +52,8 @@ export function createServer({ store, clientJs, salt, rate = RATE, globalRate = 
     'Referrer-Policy': 'no-referrer',
   });
 
-  function collect(req, res) {
+  /* 본문을 읽어서 save(받은 값, {vhash, ua, now}) 에 넘긴다. 활동 기록(/t)과 피드백(/f)이 같이 쓴다. */
+  function collect(req, res, save) {
     let size = 0, over = false;
     const chunks = [];
     req.on('data', c => { size += c.length; if (size > MAX_BODY) { over = true; chunks.length = 0; } else if (!over) chunks.push(c); });
@@ -67,7 +68,7 @@ export function createServer({ store, clientJs, salt, rate = RATE, globalRate = 
         const vhash = createHash('sha256').update(`${daily()}|${ip}|${ua}`).digest('hex').slice(0, 12);
         const now = Date.now();
         if (!allowed(ip, now)) return;
-        store.ingest(JSON.parse(Buffer.concat(chunks).toString('utf8')), { vhash, ua, now });
+        save(JSON.parse(Buffer.concat(chunks).toString('utf8')), { vhash, ua, now });
       } catch { /* JSON 이 아니거나 저장 실패: 버린다 */ }
     });
   }
@@ -77,9 +78,9 @@ export function createServer({ store, clientJs, salt, rate = RATE, globalRate = 
       const url = new URL(req.url, 'http://x');
       // 기록은 nginx 를 거쳐 온 것만 받는다(X-Pf-Public 은 nginx 가 붙인다).
       // 이 PC 에서 열어 둔 다른 사이트가 localhost:8132 로 몰래 보내는 것은 받지 않는다.
-      if (req.method === 'POST' && url.pathname === '/t') {
+      if (req.method === 'POST' && (url.pathname === '/t' || url.pathname === '/f')) {
         if (!req.headers['x-pf-public']) { req.resume(); return notFound(res); }
-        return collect(req, res);
+        return collect(req, res, url.pathname === '/t' ? (body, meta) => store.ingest(body, meta) : (body, meta) => store.saveFeedback(body, meta));
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') return notFound(res);
       if (url.pathname === '/t.js') return send(res, 200, 'text/javascript; charset=utf-8', clientJs, { 'Cache-Control': 'public, max-age=600' });
@@ -91,7 +92,7 @@ export function createServer({ store, clientJs, salt, rate = RATE, globalRate = 
       if (url.pathname === '/') {
         const days = [7, 30, 90, 365].includes(Number(url.searchParams.get('days'))) ? Number(url.searchParams.get('days')) : 30;
         const query = { days, path: url.searchParams.get('path') || '', own: url.searchParams.get('own') === '1' };
-        return html(res, renderList({ summary: store.summary(query), visits: store.listVisits(query), query }));
+        return html(res, renderList({ summary: store.summary(query), visits: store.listVisits(query), feedback: store.listFeedback(query), query }));
       }
       const m = /^\/visit\/([A-Za-z0-9_-]{8,40})$/.exec(url.pathname);
       const one = m && store.getVisit(m[1]);

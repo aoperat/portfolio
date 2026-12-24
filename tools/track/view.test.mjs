@@ -87,3 +87,33 @@ test('one stay in a section, sent in 15-second pieces, is shown as one line', ()
   assert.ok(html.includes('41초'));
   assert.ok(html.includes('5초'));
 });
+
+/* ---------- 피드백 ---------- */
+const fbRow = (over = {}) => ({ id: 'visit-aaaa', at: Date.UTC(2026, 11, 24, 12, 4), updated: Date.UTC(2026, 11, 24, 12, 4), rating: 'bad',
+  tags: ['long', 'unclear'], text: '사례가 너무 길어요', path: '/portfolio/', lang: 'ko', own: false, ref: 'distru', ...over });
+
+test('feedback is listed with its rating, reasons and words', () => {
+  const html = renderList({ summary: { ...empty, visits: 1 }, visits: [visit()], feedback: [fbRow()], query });
+  assert.ok(html.includes('아쉬웠어요'));
+  assert.ok(html.includes('너무 길었다'));
+  assert.ok(html.includes('사례가 너무 길어요'));
+  assert.ok(html.includes('ref=distru'));
+  assert.ok(html.includes('href="/visit/visit-aaaa"'));
+  assert.ok(html.includes('피드백 1건'));
+});
+
+test('feedback is shown even when no visit matches, and its text never becomes markup', () => {
+  const evil = '<script>alert(1)</script>';
+  const html = renderList({ summary: empty, visits: [], feedback: [fbRow({ text: evil, ref: evil, path: evil, tags: [evil, 'long'], rating: evil, lang: evil })], query });
+  assert.ok(!html.includes('<script>alert'));
+  assert.ok(html.includes('&lt;script&gt;alert(1)'));
+  assert.ok(html.includes('너무 길었다'));
+  const one = renderVisit({ visit: visit(), events: [], feedback: fbRow({ text: evil }) });
+  assert.ok(!one.includes('<script>alert'));
+  assert.ok(one.includes('아쉬웠어요'));
+});
+
+test('no feedback yet says so', () => {
+  const html = renderList({ summary: { ...empty, visits: 1 }, visits: [visit()], feedback: [], query });
+  assert.ok(html.includes('아직 받은 피드백이 없어요'));
+});
