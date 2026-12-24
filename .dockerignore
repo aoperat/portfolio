@@ -16,3 +16,5 @@ compose.yaml
 backups
 *.sqlite3
 *.sqlite3-*
+docs
+.superpowers
