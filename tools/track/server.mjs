@@ -12,26 +12,32 @@ import { openStore } from './store.mjs';
 import { renderList, renderVisit } from './view.mjs';
 
 const MAX_BODY = 16 * 1024;   // 요청 하나의 크기
-const RATE = 120;             // 한 방문자가 1분에 보낼 수 있는 요청 수
+const RATE = 120;             // 한 방문자(IP)가 1분에 보낼 수 있는 요청 수
+const GLOBAL_RATE = 600;      // 모든 방문자를 합쳐 1분에 받는 요청 수. IP 를 바꿔 가며 쏟아붓는 경우를 막는다.
+const TZ = process.env.TRACK_TZ || 'Asia/Seoul';
 const LOCAL = new Set(['localhost', '127.0.0.1', '[::1]']);
 
-export function createServer({ store, clientJs, salt }) {
+export function createServer({ store, clientJs, salt, rate = RATE, globalRate = GLOBAL_RATE }) {
   /* 방문자 구분용 해시에 섞는 임의 값. 메모리에만 두고 날짜가 바뀌면 새로 만든다.
      그래서 같은 날 다시 온 사람만 알아볼 수 있고, 저장된 해시에서 IP 를 되짚을 수 없다. */
   let saltDay = '', saltValue = '';
   const daily = salt || (() => {
-    const day = new Date().toISOString().slice(0, 10);
+    const day = new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date());   // 한국 날짜 기준으로 하루
     if (day !== saltDay) { saltDay = day; saltValue = randomBytes(16).toString('hex'); }
     return saltValue;
   });
-  const hits = new Map();   // 해시 → 최근 1분 동안 요청한 시각들
-  function allowed(key, now) {
-    const list = (hits.get(key) || []).filter(t => now - t < 60000);
-    const ok = list.length < RATE;
-    if (ok) list.push(now);
-    hits.set(key, list);
-    if (hits.size > 5000) for (const [k, v] of hits) if (!v.length || now - v[v.length - 1] >= 60000) hits.delete(k);
-    return ok;
+  /* 요청 수 제한. 1분 단위로 세고, 1분이 지나면 통째로 비운다.
+     방문자는 IP 로만 구분한다(브라우저 이름을 바꿔 가며 보내도 같은 사람으로 친다). */
+  let windowStart = 0, total = 0;
+  const hits = new Map();   // IP → 이번 1분 동안 받은 요청 수
+  function allowed(ip, now) {
+    if (now - windowStart >= 60000) { windowStart = now; total = 0; hits.clear(); }
+    if (total >= globalRate) return false;
+    const n = hits.get(ip) || 0;
+    if (n >= rate) return false;
+    if (n || hits.size < 20000) hits.set(ip, n + 1);
+    total++;
+    return true;
   }
 
   const send = (res, status, type, body = '', extra = {}) => {
@@ -60,7 +66,7 @@ export function createServer({ store, clientJs, salt }) {
         const ip = String(req.headers['x-real-ip'] || req.socket.remoteAddress || '');
         const vhash = createHash('sha256').update(`${daily()}|${ip}|${ua}`).digest('hex').slice(0, 12);
         const now = Date.now();
-        if (!allowed(vhash, now)) return;
+        if (!allowed(ip, now)) return;
         store.ingest(JSON.parse(Buffer.concat(chunks).toString('utf8')), { vhash, ua, now });
       } catch { /* JSON 이 아니거나 저장 실패: 버린다 */ }
     });
@@ -69,7 +75,12 @@ export function createServer({ store, clientJs, salt }) {
   return http.createServer((req, res) => {
     try {
       const url = new URL(req.url, 'http://x');
-      if (req.method === 'POST' && url.pathname === '/t') return collect(req, res);
+      // 기록은 nginx 를 거쳐 온 것만 받는다(X-Pf-Public 은 nginx 가 붙인다).
+      // 이 PC 에서 열어 둔 다른 사이트가 localhost:8132 로 몰래 보내는 것은 받지 않는다.
+      if (req.method === 'POST' && url.pathname === '/t') {
+        if (!req.headers['x-pf-public']) { req.resume(); return notFound(res); }
+        return collect(req, res);
+      }
       if (req.method !== 'GET' && req.method !== 'HEAD') return notFound(res);
       if (url.pathname === '/t.js') return send(res, 200, 'text/javascript; charset=utf-8', clientJs, { 'Cache-Control': 'public, max-age=600' });
       if (url.pathname === '/status') return send(res, 200, 'text/plain', 'ok\n');

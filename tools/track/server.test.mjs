@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { openStore } from './store.mjs';
 import { createServer } from './server.mjs';
 
-async function boot() {
+async function boot(opts = {}) {
   const store = openStore(':memory:');
-  const server = createServer({ store, clientJs: '/* client */', salt: () => 'salt' });
+  const server = createServer({ store, clientJs: '/* client */', salt: () => 'salt', ...opts });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const post = (body, headers = {}) => fetch(base + '/t', { method: 'POST', body, headers: { 'content-type': 'text/plain', ...headers } });
+  const post = (body, headers = {}) => fetch(base + '/t', { method: 'POST', body, headers: { 'content-type': 'text/plain', 'x-pf-public': '1', ...headers } });
   return { store, server, base, post, stop: () => new Promise(r => server.close(r)) };
 }
 const batch = (v, over = {}) => JSON.stringify({ v, g: v, seq: 0, own: false,
@@ -101,4 +101,42 @@ test('other methods are refused', async () => {
   assert.equal((await fetch(x.base + '/', { method: 'POST', body: 'x' })).status, 404);
   assert.equal((await fetch(x.base + '/t')).status, 404);
   await x.stop();
+});
+
+test('changing the browser name does not get around the per-visitor limit', async () => {
+  const x = await boot();
+  for (let i = 0; i < 130; i++) await x.post(batch('visit-' + String(i).padStart(4, '0')), { 'x-real-ip': '198.51.100.9', 'user-agent': 'UA-' + i });
+  assert.equal(all(x.store).length, 120);
+  await x.stop();
+});
+
+test('there is a limit on all visitors together', async () => {
+  const x = await boot({ globalRate: 10 });
+  for (let i = 0; i < 15; i++) await x.post(batch('visit-' + String(i).padStart(4, '0')), { 'x-real-ip': '198.51.100.' + i });
+  assert.equal(all(x.store).length, 10);
+  await x.stop();
+});
+
+test('records are taken only through the public address (not from a page that posts to localhost)', async () => {
+  const x = await boot();
+  const r = await fetch(x.base + '/t', { method: 'POST', body: batch('visit-0001'), headers: { 'content-type': 'text/plain' } });
+  assert.equal(r.status, 404);
+  assert.equal(all(x.store).length, 0);
+  await x.stop();
+});
+
+test('a full database does not take the server down', async () => {
+  const store = openStore(':memory:', { maxPages: 30 });
+  const server = createServer({ store, clientJs: '', salt: () => 'salt', rate: 1e9, globalRate: 1e9 });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const events = Array.from({ length: 50 }, (_, i) => ({ t: i, k: 'click', l: 'x'.repeat(60), h: 'h'.repeat(200) }));
+  for (let i = 0; i < 60; i++) {
+    const r = await fetch(base + '/t', { method: 'POST', headers: { 'x-pf-public': '1' }, body: JSON.stringify({ v: 'visit-' + String(i).padStart(4, '0'), seq: 0, events }) });
+    assert.equal(r.status, 204);
+  }
+  const n = store.listVisits({ days: 30, own: true }).length;
+  assert.ok(n > 0 && n < 60, `expected the store to fill up part way, got ${n}`);
+  assert.equal((await fetch(base + '/')).status, 200);
+  await new Promise(r => server.close(r));
 });

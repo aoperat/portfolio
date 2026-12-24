@@ -150,3 +150,24 @@ test('empty store gives an empty summary', () => {
   const s = openStore(':memory:');
   assert.deepEqual(s.summary(q()), { visits: 0, medianMs: 0, sections: [], clicks: [], paths: [] });
 });
+
+test('a late, older leave does not shorten the visit', () => {
+  const s = openStore(':memory:');
+  s.ingest(batch('visit-late', 1, [{ t: 30000, k: 'leave', d: { ms: 30000, scroll: 40 } }]), meta());
+  s.ingest(batch('visit-late', 0, [enter(), { t: 15000, k: 'leave', d: { ms: 15000, scroll: 20 } }]), meta());
+  const [v] = s.listVisits(q());
+  assert.equal(v.ms, 30000);
+  assert.equal(v.scroll, 40);
+});
+
+test('summary stops collecting new labels and sections past its limit', () => {
+  const s = openStore(':memory:', { maxKeys: 2 });
+  const click = (t, l) => ({ t, k: 'click', l });
+  const sec = (t, name) => ({ t, k: 'sec', s: name, n: 1000 });
+  s.ingest(batch('visit-keys', 0, [enter(), click(1, 'a'), click(2, 'b'), click(3, 'c'), click(4, 'c'), click(5, 'a'),
+    sec(1000, 'one'), sec(2000, 'two'), sec(3000, 'three'), sec(4000, 'one')]), meta());
+  const sum = s.summary(q());
+  assert.deepEqual(sum.clicks, [{ label: 'a', n: 2 }, { label: 'b', n: 1 }]);
+  assert.deepEqual(sum.sections.map(x => x.name).sort(), ['one', 'two']);
+  assert.equal(sum.sections.find(x => x.name === 'one').medianMs, 2000);
+});

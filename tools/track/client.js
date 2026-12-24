@@ -38,7 +38,7 @@
     function cut(s, n) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n); }
     function send() {
       while (queue.length) {
-        var body = JSON.stringify({ v: v, g: g, seq: seq++, own: own, p: loc.pathname, events: queue.splice(0, 40) });
+        var body = JSON.stringify({ v: v, g: g, seq: seq++, own: own, p: loc.pathname, events: queue.splice(0, 20) });
         if (!(nav.sendBeacon && nav.sendBeacon(url, body))) {
           fetch(url, { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
         }
@@ -58,20 +58,22 @@
     function sectionOf(el) { var s = el.closest && el.closest(SEC); return s ? s.id : cur; }
 
     var cur = '', curAt = 0, scroll = 0;
-    function closeSegment() {
+    /* 지금 구간에 머문 시간을 한 조각으로 적는다. 1초가 안 되면 적지 않는다.
+       moved: 구간이 바뀐 경우. 이때는 짧은 조각을 버린다. 15초마다 보낼 때는 버리지 않고 다음 조각에 이어 붙인다. */
+    function closeSegment(moved) {
       var now = clock();
-      if (cur && now - curAt >= 1000) queue.push({ t: now, k: 'sec', s: cut(cur, 40), n: now - curAt });
-      curAt = now;
+      if (cur && now - curAt >= 1000) { queue.push({ t: now, k: 'sec', s: cut(cur, 40), n: now - curAt }); curAt = now; }
+      else if (moved) curAt = now;
     }
     function look() {
       if (since < 0) return;
       var el = doc.documentElement, total = Math.max(el.scrollHeight, 1);
       scroll = Math.max(scroll, Math.min(100, Math.round(100 * (scrollY + innerHeight) / total)));
       var now = current();
-      if (now !== cur) { closeSegment(); cur = now; }
+      if (now !== cur) { closeSegment(true); cur = now; }
     }
     function leave() { queue.push({ t: clock(), k: 'leave', d: { ms: clock(), scroll: scroll } }); }
-    function flush() { look(); closeSegment(); leave(); send(); }
+    function flush() { look(); closeSegment(false); leave(); send(); }
 
     var ref = doc.referrer, from = '';
     try { if (ref && new URL(ref).hostname !== loc.hostname) from = new URL(ref).hostname; } catch (e) {}

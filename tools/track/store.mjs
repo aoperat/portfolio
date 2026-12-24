@@ -17,9 +17,12 @@ const median = a => {
   return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
 };
 
-export function openStore(path) {
+/* maxPages: 파일 크기 한도(4KB 쪽 수, 기본 200MB). 다 차면 더 받지 않고 버린다. 누가 기록을 쏟아부어도 디스크가 차지 않게.
+   maxKeys : 요약을 만들 때 모으는 서로 다른 글자(누른 것, 구간 이름)의 수 한도. 화면을 열 때 메모리가 터지지 않게. */
+export function openStore(path, { maxPages = 51200, maxKeys = 5000 } = {}) {
   const db = new DatabaseSync(path);
   db.exec(`
+    PRAGMA max_page_count = ${int(maxPages, 1e7) || 51200};
     PRAGMA journal_mode = WAL;
     PRAGMA busy_timeout = 5000;
     CREATE TABLE IF NOT EXISTS visits (
@@ -44,7 +47,7 @@ export function openStore(path) {
     newVisit: db.prepare('INSERT INTO visits (id, grp, started, last, path, ua, vhash, own) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'),
     touch: db.prepare('UPDATE visits SET last = max(last, ?), n = n + ? WHERE id = ?'),
     enter: db.prepare('UPDATE visits SET path = ?, ref = ?, src = ?, lang = ?, dev = ?, w = ?, h = ? WHERE id = ?'),
-    leave: db.prepare('UPDATE visits SET ms = ?, scroll = max(scroll, ?) WHERE id = ?'),
+    leave: db.prepare('UPDATE visits SET ms = max(ms, ?), scroll = max(scroll, ?) WHERE id = ?'),   // 늦게 온 옛 묶음이 줄이지 못하게 큰 쪽을 남긴다
     event: db.prepare('INSERT INTO events (visit_id, seq, t, k, s, l, h, n) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'),
     one: db.prepare('SELECT * FROM visits WHERE id = ?'),
     events: db.prepare('SELECT t, k, s, l, h, n FROM events WHERE visit_id = ? ORDER BY t, rowid'),
@@ -103,7 +106,7 @@ export function openStore(path) {
       db.exec('COMMIT');
       return taken;
     } catch (err) {
-      db.exec('ROLLBACK');
+      try { db.exec('ROLLBACK'); } catch { /* 이미 되돌려진 경우 */ }
       throw err;
     }
   }
@@ -123,20 +126,22 @@ export function openStore(path) {
     const visits = query.path ? all.filter(v => v.path === query.path) : all;
     const secs = new Map();     // 구간 이름 → { dwell: [방문별 합], first: [방문별 처음 본 시점], exits }
     const clicks = new Map();
-    const sec = name => secs.get(name) ?? secs.set(name, { dwell: [], first: [], exits: 0 }).get(name);
+    // 한도를 넘으면 새 이름은 더 모으지 않는다(이미 모은 이름은 계속 센다).
+    const sec = name => secs.get(name) ?? (secs.size < maxKeys ? secs.set(name, { dwell: [], first: [], exits: 0 }).get(name) : null);
     for (const v of visits) {
       const mine = new Map();
       for (const e of q.events.all(v.id)) {
         if (e.k === 'sec' && e.s) {
-          const m = mine.get(e.s) ?? mine.set(e.s, { dwell: 0, first: e.t - e.n }).get(e.s);
-          m.dwell += e.n;
+          const m = mine.get(e.s) ?? (mine.size < maxKeys ? mine.set(e.s, { dwell: 0, first: e.t - e.n }).get(e.s) : null);
+          if (m) m.dwell += e.n;
         } else if ((e.k === 'click' || e.k === 'video') && e.l) {
           const label = e.k === 'video' ? '▶ ' + e.l : e.l;
-          clicks.set(label, (clicks.get(label) ?? 0) + 1);
+          if (clicks.has(label) || clicks.size < maxKeys) clicks.set(label, (clicks.get(label) ?? 0) + 1);
         }
       }
-      for (const [name, m] of mine) { const s = sec(name); s.dwell.push(m.dwell); s.first.push(m.first); }
-      if (v.exit) sec(v.exit).exits++;
+      for (const [name, m] of mine) { const s = sec(name); if (s) { s.dwell.push(m.dwell); s.first.push(m.first); } }
+      const last = v.exit && secs.get(v.exit);
+      if (last) last.exits++;
     }
     const avg = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
     return {
