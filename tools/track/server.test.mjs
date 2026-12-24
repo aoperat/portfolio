@@ -140,3 +140,30 @@ test('a full database does not take the server down', async () => {
   assert.equal((await fetch(base + '/')).status, 200);
   await new Promise(r => server.close(r));
 });
+
+/* ---------- 피드백 ---------- */
+const feedback = (over = {}) => JSON.stringify({ v: 'visit-fb01', g: 'visit-fb01', own: false, p: '/portfolio/', lang: 'ko', rating: 'ok', tags: ['long'], text: '조금 길어요', ...over });
+const postF = (x, body, headers = {}) => fetch(x.base + '/f', { method: 'POST', body, headers: { 'content-type': 'text/plain', 'x-pf-public': '1', ...headers } });
+
+test('feedback is stored through the public address and shown in the viewer', async () => {
+  const x = await boot();
+  assert.equal((await postF(x, feedback())).status, 204);
+  const [f] = x.store.listFeedback({ days: 30, own: false });
+  assert.equal(f.rating, 'ok');
+  assert.equal(f.text, '조금 길어요');
+  const html = await (await fetch(x.base + '/')).text();
+  assert.ok(html.includes('조금 길어요'));
+  await x.stop();
+});
+
+test('feedback: junk, oversize, direct posts and floods are dropped', async () => {
+  const x = await boot();
+  for (const junk of ['nope', '{}', '[]', feedback({ rating: 'evil' })]) assert.equal((await postF(x, junk)).status, 204);
+  assert.equal((await postF(x, feedback({ text: 'x'.repeat(20000) })).catch(() => ({ status: 204 }))).status, 204);
+  assert.equal((await fetch(x.base + '/f', { method: 'POST', body: feedback() })).status, 404);
+  assert.equal((await fetch(x.base + '/f')).status, 404);
+  assert.equal(x.store.listFeedback({ days: 30, own: true }).length, 0);
+  for (let i = 0; i < 125; i++) await postF(x, feedback({ v: 'visit-f' + String(i).padStart(4, '0') }), { 'x-real-ip': '198.51.100.77' });
+  assert.equal(x.store.listFeedback({ days: 30, own: true }).length, 120);
+  await x.stop();
+});

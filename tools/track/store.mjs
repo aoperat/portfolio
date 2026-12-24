@@ -5,6 +5,9 @@ import { DatabaseSync } from 'node:sqlite';
 
 const ID = /^[A-Za-z0-9_-]{8,40}$/;
 const KINDS = new Set(['enter', 'sec', 'click', 'video', 'dialog', 'lang', 'leave']);
+/* 피드백에서 고를 수 있는 값. 방문자 쪽 스크립트(client.js)와 보는 화면(view.mjs)이 같은 이름을 쓴다. */
+export const RATINGS = new Set(['good', 'ok', 'bad']);
+export const FEEDBACK_TAGS = new Set(['clear', 'concrete', 'easy', 'long', 'unclear', 'hard', 'heavy', 'more']);
 const MAX_BATCH = 50;       // 요청 하나에 받는 이벤트 수
 const MAX_VISIT = 2000;     // 방문 한 건에 받는 이벤트 수
 const DAY = 86400000;
@@ -38,6 +41,13 @@ export function openStore(path, { maxPages = 51200, maxKeys = 5000 } = {}) {
       s TEXT NOT NULL DEFAULT '', l TEXT NOT NULL DEFAULT '', h TEXT NOT NULL DEFAULT '', n INTEGER NOT NULL DEFAULT 0
     );
     CREATE INDEX IF NOT EXISTS events_visit ON events (visit_id, t);
+    CREATE TABLE IF NOT EXISTS feedback (
+      visit_id TEXT PRIMARY KEY, grp TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL, updated INTEGER NOT NULL,
+      rating TEXT NOT NULL, tags TEXT NOT NULL DEFAULT '', text TEXT NOT NULL DEFAULT '',
+      path TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', own INTEGER NOT NULL DEFAULT 0, vhash TEXT NOT NULL DEFAULT '',
+      n INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE INDEX IF NOT EXISTS feedback_at ON feedback (at);
     CREATE TABLE IF NOT EXISTS batches (visit_id TEXT NOT NULL, seq INTEGER NOT NULL, PRIMARY KEY (visit_id, seq)) WITHOUT ROWID;
   `);
 
@@ -51,6 +61,11 @@ export function openStore(path, { maxPages = 51200, maxKeys = 5000 } = {}) {
     event: db.prepare('INSERT INTO events (visit_id, seq, t, k, s, l, h, n) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'),
     one: db.prepare('SELECT * FROM visits WHERE id = ?'),
     events: db.prepare('SELECT t, k, s, l, h, n FROM events WHERE visit_id = ? ORDER BY t, rowid'),
+    // 같은 방문에서 다시 보내면(평가를 누른 뒤 이유를 적어 보냄) 처음 시각은 두고 내용만 바꾼다.
+    // n 은 방문자 쪽에서 매긴 보낸 순서. 먼저 보낸 것이 늦게 도착해도 나중 답을 덮어쓰지 못한다.
+    feedback: db.prepare(`INSERT INTO feedback (visit_id, grp, at, updated, rating, tags, text, path, lang, own, vhash, n) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT (visit_id) DO UPDATE SET updated = excluded.updated, rating = excluded.rating, tags = excluded.tags, text = excluded.text, n = excluded.n
+      WHERE excluded.n >= feedback.n`),
   };
 
   /* 방문 줄 + 계산한 값. ms 는 나갈 때 보낸 값이고, 그게 없으면(탭이 그냥 죽었으면) 구간 시간을 더해서 쓴다.
@@ -116,7 +131,28 @@ export function openStore(path, { maxPages = 51200, maxKeys = 5000 } = {}) {
   function getVisit(id) {
     if (typeof id !== 'string' || !ID.test(id)) return null;
     const visit = row(db.prepare(`${SELECT} WHERE v.id = ?`).get(id));
-    return visit ? { visit, events: q.events.all(id) } : null;
+    return visit ? { visit, events: q.events.all(id), feedback: fbRow(db.prepare(`${FEEDBACK} WHERE f.visit_id = ?`).get(id)) } : null;
+  }
+
+  /* 피드백. 방문 한 건에 하나. 방문 기록이 없어도(스크립트 일부만 도착한 경우) 받아 둔다. */
+  const FEEDBACK = `SELECT f.visit_id AS id, f.at, f.updated, f.rating, f.tags, f.text, f.path, f.lang, f.own, coalesce(v.ref, '') AS ref
+    FROM feedback f LEFT JOIN visits v ON v.id = f.visit_id`;
+  const fbRow = r => (r ? { ...r, own: !!r.own, tags: r.tags ? r.tags.split(',') : [] } : null);
+
+  function saveFeedback(f, { vhash = '', now = Date.now() } = {}) {
+    if (!f || typeof f !== 'object' || Array.isArray(f)) return false;
+    if (typeof f.v !== 'string' || !ID.test(f.v) || !RATINGS.has(f.rating)) return false;
+    const tags = [...new Set(Array.isArray(f.tags) ? f.tags.filter(t => FEEDBACK_TAGS.has(t)) : [])];
+    const grp = typeof f.g === 'string' && ID.test(f.g) ? f.g : f.v;
+    q.feedback.run(f.v, grp, now, now, f.rating, tags.join(','), str(f.text, 1000).trim(), str(f.p, 300), str(f.lang, 5), f.own === true ? 1 : 0, str(vhash, 40), int(f.n, 100000));
+    return true;
+  }
+
+  function listFeedback({ days, path, own, now = Date.now() }) {
+    const where = ['f.at >= ?'], args = [now - int(days, 3650) * DAY];
+    if (!own) where.push('f.own = 0');
+    if (path) { where.push('f.path = ?'); args.push(String(path)); }
+    return db.prepare(`${FEEDBACK} WHERE ${where.join(' AND ')} ORDER BY f.at DESC LIMIT 500`).all(...args).map(fbRow);
   }
 
   /* 맨 위 요약. 구간은 방문자들이 처음 본 시점이 이른 순서(대체로 페이지 위에서 아래)로 늘어놓는다. */
@@ -154,5 +190,5 @@ export function openStore(path, { maxPages = 51200, maxKeys = 5000 } = {}) {
     };
   }
 
-  return { ingest, listVisits, getVisit, summary, close: () => db.close() };
+  return { ingest, listVisits, getVisit, summary, saveFeedback, listFeedback, close: () => db.close() };
 }

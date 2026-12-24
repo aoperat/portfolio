@@ -171,3 +171,65 @@ test('summary stops collecting new labels and sections past its limit', () => {
   assert.deepEqual(sum.sections.map(x => x.name).sort(), ['one', 'two']);
   assert.equal(sum.sections.find(x => x.name === 'one').medianMs, 2000);
 });
+
+/* ---------- 피드백 ---------- */
+const fb = (over = {}) => ({ v: 'visit-fb01', g: 'visit-fb01', own: false, p: '/portfolio/', lang: 'ko', rating: 'good', tags: [], text: '', ...over });
+
+test('feedback is saved once per visit and later answers update it', () => {
+  const s = openStore(':memory:');
+  s.ingest(batch('visit-fb01', 0, [enter({ ref: 'distru' })]), meta());
+  assert.equal(s.saveFeedback(fb(), meta()), true);
+  assert.equal(s.saveFeedback(fb({ rating: 'bad', tags: ['long', 'unclear'], text: '  사례가 너무 길어요  ' }), meta({ now: NOW + 5000 })), true);
+  const list = s.listFeedback(q({ now: NOW + 5000 }));
+  assert.equal(list.length, 1);
+  assert.deepEqual({ ...list[0] }, { id: 'visit-fb01', at: NOW, updated: NOW + 5000, rating: 'bad', tags: ['long', 'unclear'], text: '사례가 너무 길어요',
+    path: '/portfolio/', lang: 'ko', own: false, ref: 'distru' });
+  assert.deepEqual(s.getVisit('visit-fb01').feedback.tags, ['long', 'unclear']);
+});
+
+test('feedback without a recorded visit is still kept', () => {
+  const s = openStore(':memory:');
+  assert.equal(s.saveFeedback(fb({ v: 'visit-none', p: '/portfolio/for/acme/' }), meta()), true);
+  const [f] = s.listFeedback(q());
+  assert.equal(f.ref, '');
+  assert.equal(f.path, '/portfolio/for/acme/');
+});
+
+test('bad feedback is refused; unknown tags are dropped; text is cut', () => {
+  const s = openStore(':memory:');
+  for (const bad of [null, 'x', [], {}, fb({ rating: 'great' }), fb({ rating: undefined }), fb({ v: 'no' }), fb({ v: 42 })]) {
+    assert.equal(s.saveFeedback(bad, meta()), false);
+  }
+  assert.equal(s.listFeedback(q()).length, 0);
+  s.saveFeedback(fb({ tags: ['long', '<script>', 7, 'long', 'heavy', null], text: 'x'.repeat(3000), lang: 'english', p: '/' + 'p'.repeat(500) }), meta());
+  const [f] = s.listFeedback(q());
+  assert.deepEqual(f.tags, ['long', 'heavy']);
+  assert.equal(f.text.length, 1000);
+  assert.equal(f.lang.length, 5);
+  assert.equal(f.path.length, 300);
+  s.saveFeedback(fb({ tags: 'long', text: 12 }), meta());
+  assert.deepEqual(s.listFeedback(q())[0].tags, []);
+  assert.equal(s.listFeedback(q())[0].text, '');
+});
+
+test('feedback filters: own, days, path', () => {
+  const s = openStore(':memory:');
+  s.saveFeedback(fb({ v: 'visit-fbown', own: true }), meta());
+  s.saveFeedback(fb({ v: 'visit-fbold' }), meta({ now: NOW - 40 * 86400000 }));
+  s.saveFeedback(fb({ v: 'visit-fbnew', p: '/portfolio/for/acme/' }), meta());
+  assert.deepEqual(s.listFeedback(q()).map(f => f.id), ['visit-fbnew']);
+  assert.equal(s.listFeedback(q({ own: true })).length, 2);
+  assert.equal(s.listFeedback(q({ days: 365 })).length, 2);
+  assert.equal(s.listFeedback(q({ days: 365, path: '/portfolio/' })).length, 1);
+});
+
+test('an earlier feedback post that arrives late does not erase the later one', () => {
+  const s = openStore(':memory:');
+  s.saveFeedback(fb({ n: 2, rating: 'bad', tags: ['long'], text: '길어요' }), meta());
+  s.saveFeedback(fb({ n: 1, rating: 'bad' }), meta({ now: NOW + 1000 }));
+  const [f] = s.listFeedback(q({ now: NOW + 1000 }));
+  assert.equal(f.text, '길어요');
+  assert.deepEqual(f.tags, ['long']);
+  s.saveFeedback(fb({ n: 3, rating: 'ok', text: '고침' }), meta({ now: NOW + 2000 }));
+  assert.equal(s.listFeedback(q({ now: NOW + 2000 }))[0].text, '고침');
+});
