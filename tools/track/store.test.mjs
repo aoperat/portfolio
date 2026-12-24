@@ -1,0 +1,152 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { openStore } from './store.mjs';
+
+const NOW = Date.UTC(2026, 11, 24, 12, 0, 0);
+const meta = (over = {}) => ({ vhash: 'aaaaaaaaaaaa', ua: 'UA', now: NOW, ...over });
+const enter = (over = {}) => ({ t: 0, k: 'enter', d: { path: '/portfolio/', ref: '', from: '', lang: 'ko', w: 1280, h: 800, dev: 'pc', ...over } });
+const batch = (v, seq, events, over = {}) => ({ v, g: v, seq, own: false, events, ...over });
+const q = (over = {}) => ({ days: 30, own: false, now: NOW, ...over });
+
+test('enter, sections and leave make one visit row', () => {
+  const s = openStore(':memory:');
+  const n = s.ingest(batch('visit-aaaa', 0, [
+    enter({ path: '/portfolio/for/distru/', ref: 'distru' }),
+    { t: 8000, k: 'sec', s: 'hero', n: 8000 },
+    { t: 29000, k: 'sec', s: 'career', n: 21000 },
+    { t: 29000, k: 'leave', d: { ms: 29000, scroll: 62 } },
+  ]), meta());
+  assert.equal(n, 4);
+  const list = s.listVisits(q());
+  assert.equal(list.length, 1);
+  const v = list[0];
+  assert.equal(v.id, 'visit-aaaa');
+  assert.equal(v.path, '/portfolio/for/distru/');
+  assert.equal(v.ref, 'distru');
+  assert.equal(v.dev, 'pc');
+  assert.equal(v.ms, 29000);
+  assert.equal(v.scroll, 62);
+  assert.equal(v.exit, 'career');
+  assert.equal(v.started, NOW - 29000);
+  assert.equal(v.vhash, 'aaaaaaaaaaaa');
+  const one = s.getVisit('visit-aaaa');
+  assert.deepEqual(one.events.map(e => e.k), ['enter', 'sec', 'sec']);
+  assert.equal(s.getVisit('nope-nope'), null);
+});
+
+test('events without an enter still create the visit', () => {
+  const s = openStore(':memory:');
+  assert.equal(s.ingest(batch('visit-bbbb', 3, [{ t: 15000, k: 'sec', s: 'hero', n: 15000 }], { p: '/portfolio/projects/' }), meta()), 1);
+  const [v] = s.listVisits(q());
+  assert.equal(v.path, '/portfolio/projects/');
+  assert.equal(v.exit, 'hero');
+  // 늦게 도착한 enter 가 빈 칸을 채운다
+  s.ingest(batch('visit-bbbb', 0, [enter({ path: '/portfolio/projects/', lang: 'en', dev: 'mobile' })], {}), meta());
+  const [v2] = s.listVisits(q());
+  assert.equal(v2.lang, 'en');
+  assert.equal(v2.dev, 'mobile');
+});
+
+test('the same batch twice is counted once', () => {
+  const s = openStore(':memory:');
+  const b = batch('visit-cccc', 0, [enter(), { t: 5000, k: 'sec', s: 'hero', n: 5000 }]);
+  assert.equal(s.ingest(b, meta()), 2);
+  assert.equal(s.ingest(b, meta()), 0);
+  assert.equal(s.getVisit('visit-cccc').events.length, 2);
+  assert.equal(s.summary(q()).sections[0].medianMs, 5000);
+});
+
+test('a later leave replaces the earlier one', () => {
+  const s = openStore(':memory:');
+  s.ingest(batch('visit-dddd', 0, [enter(), { t: 4000, k: 'leave', d: { ms: 4000, scroll: 10 } }]), meta());
+  s.ingest(batch('visit-dddd', 1, [{ t: 30000, k: 'leave', d: { ms: 20000, scroll: 55 } }]), meta({ now: NOW + 26000 }));
+  const [v] = s.listVisits(q({ now: NOW + 26000 }));
+  assert.equal(v.ms, 20000);
+  assert.equal(v.scroll, 55);
+  assert.equal(v.last, NOW + 26000);
+});
+
+test('limits: 50 events per batch, 2000 per visit', () => {
+  const s = openStore(':memory:');
+  const many = n => Array.from({ length: n }, (_, i) => ({ t: i, k: 'click', l: 'x' + i }));
+  assert.equal(s.ingest(batch('visit-eeee', 0, many(51)), meta()), 50);
+  let total = 50;
+  for (let seq = 1; seq < 60; seq++) total += s.ingest(batch('visit-eeee', seq, many(50)), meta());
+  assert.equal(total, 2000);
+  assert.equal(s.getVisit('visit-eeee').events.length, 2000);
+});
+
+test('bad shapes are dropped', () => {
+  const s = openStore(':memory:');
+  for (const bad of [null, 1, 'x', [], {}, { v: 'short', seq: 0, events: [] }, { v: 'has space!!', seq: 0, events: [enter()] },
+    { v: 'visit-ffff', seq: 'x', events: [enter()] }, { v: 'visit-ffff', seq: 0, events: 'no' }, { v: 'visit-ffff', seq: 0, events: [] }]) {
+    assert.equal(s.ingest(bad, meta()), 0);
+  }
+  assert.equal(s.ingest(batch('visit-ffff', 0, [{ t: 1, k: 'evil' }, null, 'x', { k: 'click' }, { t: 2, k: 'click', l: 'ok' }]), meta()), 1);
+  assert.equal(s.getVisit('visit-ffff').events[0].l, 'ok');
+});
+
+test('long strings are cut, odd numbers are clamped', () => {
+  const s = openStore(':memory:');
+  s.ingest(batch('visit-gggg', 0, [
+    enter({ path: '/' + 'p'.repeat(400), ref: 'r'.repeat(100), w: 'wide', h: -5 }),
+    { t: 1e15, k: 'click', s: 's'.repeat(100), l: 'l'.repeat(100), h: 'h'.repeat(400) },
+    { t: 5, k: 'sec', s: 'hero', n: -3 },
+    { t: 6, k: 'leave', d: { ms: 1e15, scroll: 900 } },
+  ]), meta({ ua: 'u'.repeat(500) }));
+  const { visit, events } = s.getVisit('visit-gggg');
+  assert.equal(visit.path.length, 300);
+  assert.equal(visit.ref.length, 60);
+  assert.equal(visit.w, 0);
+  assert.equal(visit.h, 0);
+  assert.equal(visit.ua.length, 200);
+  assert.equal(visit.scroll, 100);
+  assert.equal(visit.ms, 86400000);
+  const c = events.find(e => e.k === 'click');
+  assert.equal(c.s.length, 40);
+  assert.equal(c.l.length, 60);
+  assert.equal(c.h.length, 300);
+  assert.equal(c.t, 86400000);
+  assert.equal(events.find(e => e.k === 'sec').n, 0);
+});
+
+test('own visits are hidden unless asked for, and filters work', () => {
+  const s = openStore(':memory:');
+  s.ingest(batch('visit-own1', 0, [enter()], { own: true }), meta());
+  s.ingest(batch('visit-pub1', 0, [enter({ path: '/portfolio/projects/' })]), meta());
+  s.ingest(batch('visit-old1', 0, [enter()]), meta({ now: NOW - 40 * 86400000 }));
+  assert.deepEqual(s.listVisits(q()).map(v => v.id), ['visit-pub1']);
+  assert.deepEqual(s.listVisits(q({ own: true })).map(v => v.id).sort(), ['visit-own1', 'visit-pub1']);
+  assert.equal(s.listVisits(q({ days: 365 })).length, 2);
+  assert.deepEqual(s.listVisits(q({ days: 365, path: '/portfolio/' })).map(v => v.id), ['visit-old1']);
+  assert.deepEqual(s.summary(q({ days: 365 })).paths, ['/portfolio/', '/portfolio/projects/']);
+});
+
+test('summary: reach, median dwell, exits, clicks', () => {
+  const s = openStore(':memory:');
+  // A: hero 만 보고 나감.  B: hero, career.  C: hero, career(두 번에 나눠서), projecthub
+  s.ingest(batch('visit-sumA', 0, [enter(), { t: 4000, k: 'sec', s: 'hero', n: 4000 }, { t: 4000, k: 'leave', d: { ms: 4000, scroll: 5 } }]), meta());
+  s.ingest(batch('visit-sumB', 0, [enter(), { t: 10000, k: 'sec', s: 'hero', n: 10000 }, { t: 30000, k: 'sec', s: 'career', n: 20000 },
+    { t: 12000, k: 'click', s: 'career', l: '코드 보기' }, { t: 30000, k: 'leave', d: { ms: 30000, scroll: 30 } }]), meta());
+  s.ingest(batch('visit-sumC', 0, [enter(), { t: 6000, k: 'sec', s: 'hero', n: 6000 }, { t: 16000, k: 'sec', s: 'career', n: 10000 },
+    { t: 76000, k: 'sec', s: 'projecthub', n: 60000 }, { t: 80000, k: 'sec', s: 'career', n: 4000 }, { t: 90000, k: 'sec', s: 'projecthub', n: 10000 },
+    { t: 20000, k: 'click', s: 'projecthub', l: '코드 보기' }, { t: 21000, k: 'video', s: 'projecthub', l: 'demo.mp4' },
+    { t: 90000, k: 'leave', d: { ms: 90000, scroll: 70 } }]), meta());
+  const sum = s.summary(q());
+  assert.equal(sum.visits, 3);
+  assert.equal(sum.medianMs, 30000);
+  assert.deepEqual(sum.sections.map(x => x.name), ['hero', 'career', 'projecthub']);
+  const by = Object.fromEntries(sum.sections.map(x => [x.name, x]));
+  assert.deepEqual([by.hero.reached, by.career.reached, by.projecthub.reached], [3, 2, 1]);
+  assert.deepEqual([by.hero.exits, by.career.exits, by.projecthub.exits], [1, 1, 1]);
+  assert.equal(by.hero.medianMs, 6000);
+  assert.equal(by.career.medianMs, 17000); // (14000 + 20000) / 2
+  assert.equal(by.projecthub.medianMs, 70000);
+  assert.deepEqual(sum.clicks[0], { label: '코드 보기', n: 2 });
+  assert.ok(sum.clicks.some(c => c.label === '▶ demo.mp4' && c.n === 1));
+});
+
+test('empty store gives an empty summary', () => {
+  const s = openStore(':memory:');
+  assert.deepEqual(s.summary(q()), { visits: 0, medianMs: 0, sections: [], clicks: [], paths: [] });
+});
