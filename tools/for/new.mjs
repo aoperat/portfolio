@@ -36,5 +36,5 @@ mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, 'index.html'), html);
 console.log(`만들었어요: for/${slug}/index.html
   이 PC 에서 보기 : http://localhost:8130/portfolio/for/${slug}/   (docker compose up -d --build 한 뒤)
-  공개 주소       : https://dolparo.com/portfolio/for/${slug}/
+  공개 주소       : https://iftwice.com/portfolio/for/${slug}/
   통계에서는      : /portfolio/for/${slug}/ 줄과, 유입 경로의 "${slug}" 로 구분돼요.`);

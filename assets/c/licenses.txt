@@ -1,5 +1,5 @@
 OPEN-SOURCE AND THIRD-PARTY CREDITS
-Portfolio of Jonghwan Lee - https://dolparo.com/portfolio/
+Portfolio of Jonghwan Lee - https://iftwice.com/portfolio/
 
 This site is hand-written HTML, CSS, GLSL and JavaScript. It ships or builds on
 the third-party work listed below. Everything not listed here (page code, the

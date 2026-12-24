@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import { parse } from 'parse5';
 
 const REF = process.argv[2] || 'main';
-const SITE = 'https://dolparo.com/portfolio/';
+const SITE = 'https://iftwice.com/portfolio/';
 const show = p => execFileSync('git', ['show', `${REF}:${p}`], { encoding: 'utf8', maxBuffer: 1 << 28 }).replace(/\r\n/g, '\n');
 const sha8 = s => createHash('sha1').update(s).digest('hex').slice(0, 8);
 
