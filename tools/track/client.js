@@ -7,6 +7,7 @@
   try {
     var me = document.currentScript;
     if (!me || !me.src) return;
+    if (window.top !== window) return;   // 다른 페이지 안에 끼워 넣은 화면(iframe)은 방문으로 치지 않는다
     var url = me.src.replace(/\.js(\?.*)?$/, '');
     var loc = location, nav = navigator, doc = document;
     var params = new URLSearchParams(loc.search);
