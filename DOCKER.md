@@ -1,15 +1,16 @@
 # 이 PC 에서 Docker 로 포트폴리오 운영하기
 
 이 저장소는 빌드 과정이 없는 정적 사이트예요(HTML, CSS, JS, 영상 파일 그대로).
-Docker 묶음에는 두 가지가 들어 있어요.
+Docker 묶음에는 세 가지가 들어 있어요.
 
 | 이름 | 하는 일 | 이 PC 에서 여는 주소 | 공개 주소 |
 | --- | --- | --- | --- |
 | `web` | 사이트를 내보내는 웹 서버(nginx) | <http://localhost:8130/portfolio/> (영문은 뒤에 `?lang=en`) | <https://iftwice.com/portfolio/> |
 | `stats` | 방문 통계(GoatCounter) | <http://localhost:8131/> | 없음(이 PC 에서만) |
+| `track` | 방문자 활동 기록(구간별 머문 시간, 누른 것) | <http://localhost:8132/> | 없음(이 PC 에서만) |
 
 - 사이트는 **<https://iftwice.com/portfolio/> 로 공개 중**이에요. 운영 폴더는 `C:\WorkSpaces\portfolio` 예요.
-- 컨테이너 자체는 둘 다 `127.0.0.1` 에만 묶여 있어요. 밖에서 들어오는 길은 iftwice.com 쪽에서 `web` 으로 넘겨 주는 것 하나뿐이고, 통계 화면은 밖에서 열리지 않아요.
+- 컨테이너 자체는 셋 다 `127.0.0.1` 에만 묶여 있어요. 밖에서 들어오는 길은 iftwice.com 쪽에서 `web` 으로 넘겨 주는 것 하나뿐이고, 통계 화면과 활동 기록 화면은 밖에서 열리지 않아요.
 - 공개 주소가 `https://iftwice.com/portfolio` 라서, 사이트는 하위 경로 `/portfolio/` 아래에서 열리게 만들어져요.
 - 운영 폴더에서 `web` 을 다시 만들면(`up -d --build`) 공개 사이트가 바로 바뀌어요.
 - 옛 주소인 GitHub Pages(<https://aoperat.github.io/portfolio/>)는 끄지 않고 **새 주소로 넘겨 주는 역할**로 남겨 뒀어요(아래 "옛 주소에서 넘어오기").
@@ -21,15 +22,15 @@ Docker 묶음에는 두 가지가 들어 있어요.
 | 하고 싶은 일 | 명령 | 풀어서 |
 | --- | --- | --- |
 | 켜기 | `docker compose up -d --build` | 이미지를 만들고(`--build`) 뒤에서 계속 돌게(`-d`) 켜요 |
-| 끄기 | `docker compose down` | 컨테이너를 멈추고 지워요. 이미지와 통계 데이터는 남아요 |
+| 끄기 | `docker compose down` | 컨테이너를 멈추고 지워요. 이미지와 통계·활동 기록 데이터는 남아요 |
 | 잠깐 멈춤 / 다시 시작 | `docker compose stop` / `docker compose start` | 지우지 않고 멈췄다 켜요 |
-| 상태 보기 | `docker compose ps` | 둘 다 `healthy` 라고 나오면 정상이에요 |
+| 상태 보기 | `docker compose ps` | 셋 다 `healthy` 라고 나오면 정상이에요 |
 | 접속 기록 보기 | `docker compose logs -f web` | 누가 어떤 주소를 열었는지 실시간으로 보여 줘요. `Ctrl+C` 로 빠져나와요 |
 | 갱신 | `git pull` 후 `docker compose up -d --build` | 새 내용을 받아서 이미지를 다시 만들고 바꿔 끼워요 |
 
 - `restart: unless-stopped` 라서 PC 를 다시 켜도(Docker Desktop 이 뜨면) 자동으로 올라와요. `stop` 이나 `down` 으로 직접 끈 경우만 꺼진 채로 있어요.
 - 사이트 파일은 이미지 **안에** 복사돼요. 그래서 파일을 고친 뒤에는 꼭 `--build` 를 붙여 다시 만들어야 반영돼요.
-- **`docker compose down -v` 는 쓰지 마세요.** `-v` 는 통계 데이터가 든 저장 공간(볼륨)까지 지워요.
+- **`docker compose down -v` 는 쓰지 마세요.** `-v` 는 통계와 활동 기록 데이터가 든 저장 공간(볼륨)까지 지워요.
 
 ## 방문 통계
 
@@ -54,18 +55,56 @@ docker compose exec stats goatcounter db create site -vhost portfolio-stats.loca
 - `admin@portfolio.local` 은 로그인 이름일 뿐이라 실제 메일 주소가 아니어도 돼요.
 - 비밀번호 바꾸기: 통계 화면 오른쪽 위 User 메뉴에서 해요.
 
+## 방문자 활동 기록
+
+방문 통계가 "어느 주소를 몇 번 열었나"를 센다면, 이쪽은 **방문 한 건마다 안에서 무엇을 했는지**를 적어요. 고칠 곳을 찾는 데 써요.
+
+- 보는 화면: <http://localhost:8132/> (이 PC 에서만 열려요. 로그인은 없어요)
+- 맨 위: 구간별 요약. 몇 건이 그 구간까지 갔는지, 얼마나 머물렀는지, 거기서 나간 방문이 몇 건인지
+- 아래: 방문 목록. 한 줄을 누르면 그 방문의 시간순 기록이 나와요
+
+| 적는 것 | 내용 |
+| --- | --- |
+| 들어옴 | 주소, `?ref=` 값, 어디서 왔는지(사이트 이름만), 언어, 화면 크기, PC/휴대폰 |
+| 구간 | 화면 가운데에 걸려 있던 구간과 그 시간. 구간은 `id` 가 붙은 `section` 과 `article` 이에요 |
+| 누름 | 링크·버튼의 글자와 주소 |
+| 영상 | 방문자가 눌러서 재생한 영상의 파일 이름(저절로 도는 영상은 적지 않아요) |
+| 팝업, 언어 전환 | 열린 팝업의 이름, 바꾼 언어 |
+| 나감 | 화면이 보인 총 시간, 가장 멀리 내려간 위치(%) |
+
+- **적지 않는 것**: 입력 내용, 마우스 움직임, 화면 녹화, 쿠키, IP.
+  - 방문자 구분은 "그날의 임의 값 + IP + 브라우저 종류"를 섞은 짧은 글자로만 해요. 같은 날 같은 사람이 다시 온 것만 알아볼 수 있고, 날이 바뀌거나 `track` 을 다시 켜면 이어지지 않아요.
+- 탭이 가려져 있는 동안은 시간을 세지 않아요.
+- 어떻게 적나요: `web` 이 모든 페이지 끝에 스크립트 한 줄(`t.js`)을 끼워 넣고, 공개 주소의 `/portfolio/t.js` 와 `/portfolio/t` 두 주소만 `track` 으로 넘겨요. 저장소의 HTML 은 그대로예요.
+- `track` 이 꺼져 있어도 사이트는 그대로 떠요. 그동안 기록만 빠져요.
+- 데이터는 `portfolio_track-data` 볼륨의 SQLite 파일 하나예요. 통계와 같이 매일 백업돼요.
+
+### 내 방문 빼기
+
+- 이 PC 에서 `localhost` 로 연 방문은 "내 방문"으로 표시돼요. 보는 화면은 기본으로 내 방문을 숨기고, "내 방문 포함"을 켜면 보여요.
+- 공개 주소로 여는 내 브라우저(휴대폰 포함)도 빼려면: <https://iftwice.com/portfolio/?own=1> 을 그 브라우저에서 한 번 열어요. 그 브라우저에 표시가 남아요. 지우려면 `?own=0` 으로 한 번 열어요.
+
+### 코드와 테스트
+
+`tools/track/` 에 있어요. Node 하나로 돌고 따로 설치하는 라이브러리는 없어요.
+
+- `server.mjs` 받는 서버와 보는 화면의 주소, `store.mjs` 저장(SQLite), `view.mjs` 보는 화면, `client.js` 방문자 브라우저에서 도는 스크립트
+- 테스트: `node --test "tools/track/*.test.mjs"` (Node 22.13 이상)
+- 고친 뒤 반영: `docker compose up -d --build`
+
 ## 통계 백업
 
-매일 새벽 4시 30분에 통계 데이터를 통째로 한 벌 떠 둬요. 7일치를 보관해요.
+매일 새벽 4시 30분에 통계 데이터와 방문자 활동 기록을 각각 통째로 한 벌 떠 둬요. 7일치를 보관해요.
 
 | 무엇 | 어디 |
 | --- | --- |
 | 예약 작업(Windows 작업 스케줄러) | `portfolio-stats-backup`, 매일 04:30. 창이 뜨지 않게 숨겨서 돌아요 |
-| 백업 파일 | `C:\WorkSpaces\portfolio-backup\stats-날짜-시간.sqlite3` |
+| 백업 파일 | `C:\WorkSpaces\portfolio-backup\stats-날짜-시간.sqlite3` (통계), `track-날짜-시간.sqlite3` (활동 기록) |
 | 사본(외장 디스크) | `F:\portfolio-stats-backup\`. 디스크가 꽂혀 있지 않으면 건너뛰어요 |
 | 결과 기록 | `C:\WorkSpaces\portfolio-backup\backup.log`. 한 줄에 `OK` / `FAIL` / `SKIP` |
 | 설정(폴더, 보관 일수) | `tools/backup/backup.config.psd1` |
 
+- 통계와 활동 기록 중 한쪽이 실패해도 다른 쪽은 떠요. 하나라도 실패하면 `backup.log` 에 `FAIL` 이 남아요.
 - 방식: sqlite3 의 `.backup` 명령이에요. 통계 서버를 **멈추지 않고**, 기록되는 도중이어도 깨지지 않은 한 벌을 떠 줘요.
   - 돌아가는 중에 파일을 그냥 복사하면 아직 본 파일에 합쳐지지 않은 기록이 빠지거나 파일이 깨질 수 있어요.
   - GoatCounter 의 내보내기는 방문 기록만 나오고 계정·설정이 빠져요.
@@ -130,6 +169,7 @@ node tools/for/new.mjs acme "Acme" "백엔드 개발자 지원" "Application for
 | --- | --- | --- |
 | `PORTFOLIO_PORT` | `8130` | 사이트를 이 PC 에서 여는 포트 |
 | `PORTFOLIO_STATS_PORT` | `8131` | 통계 화면을 이 PC 에서 여는 포트 |
+| `PORTFOLIO_TRACK_PORT` | `8132` | 방문자 활동 기록 화면을 이 PC 에서 여는 포트 |
 | `PORTFOLIO_BASE_PATH` | `/portfolio` | 사이트를 둘 경로. `/` 로 하면 주소 맨 위(`http://localhost:8130/`)에서 열려요 |
 | `PORTFOLIO_SITE_URL` | `https://iftwice.com/portfolio` | 검색엔진·공유 미리보기에 적히는 대표 주소. 저장소 HTML 에도 이 주소가 적혀 있어서, 다른 값을 줄 때만 그 값으로 바꿔서 내보내요 |
 
@@ -138,8 +178,9 @@ node tools/for/new.mjs acme "Acme" "백엔드 개발자 지원" "Application for
 ## 파일
 
 - `Dockerfile` : 이미지 만드는 순서(파일 모으기 → nginx 에 담기)
-- `compose.yaml` : 켜는 방법(포트, 자동 재시작, 헬스체크, 통계)
+- `compose.yaml` : 켜는 방법(포트, 자동 재시작, 헬스체크, 통계, 활동 기록)
 - `docker/nginx.conf` : 웹 서버 설정
 - `.dockerignore` : 이미지에 넣지 않을 파일 목록(`.git`, `tools` 등)
 - `tools/for/` : 지원용 전용 주소를 만드는 도구와 틀
-- `tools/backup/` : 통계 백업(`backup.ps1`), 설정, 복원 시험, 예약 작업 등록
+- `tools/track/` : 방문자 활동 기록 서버와 방문자 쪽 스크립트
+- `tools/backup/` : 통계와 활동 기록 백업(`backup.ps1`), 설정, 복원 시험(통계만), 예약 작업 등록
