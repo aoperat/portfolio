@@ -5,12 +5,12 @@ Docker 묶음에는 두 가지가 들어 있어요.
 
 | 이름 | 하는 일 | 이 PC 에서 여는 주소 | 공개 주소 |
 | --- | --- | --- | --- |
-| `web` | 사이트를 내보내는 웹 서버(nginx) | <http://localhost:8130/portfolio/> (영문은 뒤에 `?lang=en`) | <https://dolparo.com/portfolio/> |
+| `web` | 사이트를 내보내는 웹 서버(nginx) | <http://localhost:8130/portfolio/> (영문은 뒤에 `?lang=en`) | <https://iftwice.com/portfolio/> |
 | `stats` | 방문 통계(GoatCounter) | <http://localhost:8131/> | 없음(이 PC 에서만) |
 
-- 사이트는 **<https://dolparo.com/portfolio/> 로 공개 중**이에요. 운영 폴더는 `C:\WorkSpaces\portfolio` 예요.
-- 컨테이너 자체는 둘 다 `127.0.0.1` 에만 묶여 있어요. 밖에서 들어오는 길은 dolparo.com 쪽에서 `web` 으로 넘겨 주는 것 하나뿐이고, 통계 화면은 밖에서 열리지 않아요.
-- 공개 주소가 `https://dolparo.com/portfolio` 라서, 사이트는 하위 경로 `/portfolio/` 아래에서 열리게 만들어져요.
+- 사이트는 **<https://iftwice.com/portfolio/> 로 공개 중**이에요. 운영 폴더는 `C:\WorkSpaces\portfolio` 예요.
+- 컨테이너 자체는 둘 다 `127.0.0.1` 에만 묶여 있어요. 밖에서 들어오는 길은 iftwice.com 쪽에서 `web` 으로 넘겨 주는 것 하나뿐이고, 통계 화면은 밖에서 열리지 않아요.
+- 공개 주소가 `https://iftwice.com/portfolio` 라서, 사이트는 하위 경로 `/portfolio/` 아래에서 열리게 만들어져요.
 - 운영 폴더에서 `web` 을 다시 만들면(`up -d --build`) 공개 사이트가 바로 바뀌어요.
 - 옛 주소인 GitHub Pages(<https://aoperat.github.io/portfolio/>)는 끄지 않고 **새 주소로 넘겨 주는 역할**로 남겨 뒀어요(아래 "옛 주소에서 넘어오기").
 
@@ -102,7 +102,7 @@ docker compose start stats
 node tools/for/new.mjs acme "Acme" "백엔드 개발자 지원" "Application for Backend Engineer"
 ```
 
-- 풀어서: `for/acme/index.html` 을 틀(`tools/for/template.html`)에서 찍어 내요. 주소는 `https://dolparo.com/portfolio/for/acme/` 가 돼요.
+- 풀어서: `for/acme/index.html` 을 틀(`tools/for/template.html`)에서 찍어 내요. 주소는 `https://iftwice.com/portfolio/for/acme/` 가 돼요.
 - 끝에 `--secret` 을 붙이면 `acme-k3x9` 처럼 무작위 글자가 붙어서, 회사 이름만으로는 주소를 짐작할 수 없어요.
 - 만든 뒤 `for/acme/index.html` 에서 "고쳐 쓰는 부분"(인사말)과 `PICKS`(먼저 보여 줄 사례)를 손봐요.
 - 반영: `git add for/acme`, `git commit`, 그다음 `docker compose up -d --build`.
@@ -113,12 +113,12 @@ node tools/for/new.mjs acme "Acme" "백엔드 개발자 지원" "Application for
 
 ## 옛 주소에서 넘어오기
 
-이력서와 지원서에 이미 돌린 `https://aoperat.github.io/portfolio/...` 주소는 같은 경로의 `https://dolparo.com/portfolio/...` 로 넘어가요.
+이력서와 지원서에 이미 돌린 `https://aoperat.github.io/portfolio/...` 주소는 같은 경로의 `https://iftwice.com/portfolio/...` 로 넘어가요. 그 전에 쓰던 `https://dolparo.com/portfolio/...` 도 같은 경로의 iftwice.com 으로 넘어가요.
 
-- 방식: 모든 페이지 `<head>` 맨 위에 한 줄짜리 스크립트가 있어요. 주소가 `aoperat.github.io` 일 때만 `https://dolparo.com` + 같은 경로 + `?lang=` 같은 꼬리 + `#` 위치로 바로 옮겨요. dolparo.com 이나 localhost 에서는 아무 일도 하지 않아요.
+- 방식: 모든 페이지 `<head>` 맨 위에 한 줄짜리 스크립트가 있어요. 주소가 `aoperat.github.io` 일 때만 `https://iftwice.com` + 같은 경로 + `?lang=` 같은 꼬리 + `#` 위치로 바로 옮겨요. iftwice.com 이나 localhost 에서는 아무 일도 하지 않아요.
   - GitHub Pages 는 서버에서 넘겨 주는 방식(301)을 지원하지 않아서 스크립트로 해요. 뒤로 가기를 눌러도 옛 주소로 돌아가지 않아요.
 - 자바스크립트가 꺼진 브라우저: 페이지 맨 위에 새 주소 링크가 보여요(`<noscript data-moved>` 한 줄). 이 안내는 옛 주소에서만 필요해서, Docker 이미지를 만들 때는 빼요.
-- 검색엔진·공유 미리보기: canonical, og:url, og:image 가 전부 dolparo.com 주소예요.
+- 검색엔진·공유 미리보기: canonical, og:url, og:image 가 전부 iftwice.com 주소예요.
 - **GitHub Pages 를 끄면 옛 주소가 404 가 돼요.** 옛 주소를 돌린 곳이 남아 있는 동안은 켜 두세요.
 - 새 HTML 파일을 만들 때는 `<head>` 바로 아래의 그 스크립트 한 줄과 `<body>` 바로 아래의 안내 한 줄을 같이 넣어요. `tools/for/new.mjs` 로 찍는 전용 페이지에는 틀에 이미 들어 있어요.
 
@@ -131,7 +131,7 @@ node tools/for/new.mjs acme "Acme" "백엔드 개발자 지원" "Application for
 | `PORTFOLIO_PORT` | `8130` | 사이트를 이 PC 에서 여는 포트 |
 | `PORTFOLIO_STATS_PORT` | `8131` | 통계 화면을 이 PC 에서 여는 포트 |
 | `PORTFOLIO_BASE_PATH` | `/portfolio` | 사이트를 둘 경로. `/` 로 하면 주소 맨 위(`http://localhost:8130/`)에서 열려요 |
-| `PORTFOLIO_SITE_URL` | `https://dolparo.com/portfolio` | 검색엔진·공유 미리보기에 적히는 대표 주소. 저장소 HTML 에도 이 주소가 적혀 있어서, 다른 값을 줄 때만 그 값으로 바꿔서 내보내요 |
+| `PORTFOLIO_SITE_URL` | `https://iftwice.com/portfolio` | 검색엔진·공유 미리보기에 적히는 대표 주소. 저장소 HTML 에도 이 주소가 적혀 있어서, 다른 값을 줄 때만 그 값으로 바꿔서 내보내요 |
 
 페이지 안의 링크는 전부 상대 경로라서, 경로를 바꿔도 화면과 영상은 그대로 나와요.
 
