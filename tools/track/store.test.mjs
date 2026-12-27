@@ -139,16 +139,22 @@ test('summary: reach, median dwell, exits, clicks', () => {
   const by = Object.fromEntries(sum.sections.map(x => [x.name, x]));
   assert.deepEqual([by.hero.reached, by.career.reached, by.projecthub.reached], [3, 2, 1]);
   assert.deepEqual([by.hero.exits, by.career.exits, by.projecthub.exits], [1, 1, 1]);
+  assert.deepEqual([by.hero.early, by.career.early, by.projecthub.early], [1, 1, 1]);   // 셋 다 90% 못 내려가고 나감
   assert.equal(by.hero.medianMs, 6000);
   assert.equal(by.career.medianMs, 17000); // (14000 + 20000) / 2
   assert.equal(by.projecthub.medianMs, 70000);
   assert.deepEqual(sum.clicks[0], { label: '코드 보기', n: 2 });
   assert.ok(sum.clicks.some(c => c.label === '▶ demo.mp4' && c.n === 1));
+  // 방문마다 본 구간 순서. 15초마다 잘려 온 같은 구간은 합치고, 다시 돌아온 구간은 따로 둔다.
+  assert.deepEqual(sum.trails.get('visit-sumA'), [['hero', 4000]]);
+  assert.deepEqual(sum.trails.get('visit-sumC'), [['hero', 6000], ['career', 10000], ['projecthub', 60000], ['career', 4000], ['projecthub', 10000]]);
+  // 영상을 튼 방문과 안 튼 방문의 머문 시간
+  assert.deepEqual(sum.video, { visits: 1, medianMs: 90000, restMedianMs: 17000 });
 });
 
 test('empty store gives an empty summary', () => {
   const s = openStore(':memory:');
-  assert.deepEqual(s.summary(q()), { visits: 0, medianMs: 0, sections: [], clicks: [], paths: [] });
+  assert.deepEqual(s.summary(q()), { visits: 0, medianMs: 0, sections: [], clicks: [], paths: [], trails: new Map(), video: { visits: 0, medianMs: 0, restMedianMs: 0 } });
 });
 
 test('a late, older leave does not shorten the visit', () => {
@@ -232,4 +238,26 @@ test('an earlier feedback post that arrives late does not erase the later one', 
   assert.deepEqual(f.tags, ['long']);
   s.saveFeedback(fb({ n: 3, rating: 'ok', text: '고침' }), meta({ now: NOW + 2000 }));
   assert.equal(s.listFeedback(q({ now: NOW + 2000 }))[0].text, '고침');
+});
+
+test('summary counts the same visits as the list when a path is chosen', () => {
+  const s = openStore(':memory:');
+  s.ingest(batch('visit-pathA', 0, [enter({ path: '/portfolio/' }), { t: 5000, k: 'sec', s: 'hero', n: 5000 }, { t: 5000, k: 'leave', d: { ms: 5000, scroll: 95 } }]), meta());
+  s.ingest(batch('visit-pathB', 0, [enter({ path: '/portfolio/projects/' }), { t: 9000, k: 'sec', s: 'work', n: 9000 }]), meta());
+  const query = q({ path: '/portfolio/' });
+  const sum = s.summary(query);
+  assert.equal(sum.visits, s.listVisits(query).length);
+  assert.deepEqual(sum.sections.map(x => x.name), ['hero']);
+  assert.equal(sum.sections[0].early, 0);                                  // 끝까지 내려간 뒤 나간 것은 early 가 아니다
+  assert.deepEqual(sum.paths, ['/portfolio/', '/portfolio/projects/']);   // 고르는 칸에는 다른 주소도 남는다
+  assert.deepEqual([...sum.trails.keys()], ['visit-pathA']);
+});
+
+test('a strip stops at its limit, and odd visit numbers are just keys', () => {
+  const s = openStore(':memory:');
+  const hops = Array.from({ length: 45 }, (_, i) => ({ t: (i + 1) * 1000, k: 'sec', s: i % 2 ? 'b' : 'a', n: 1000 }));
+  s.ingest(batch('toString', 0, [enter(), ...hops]), meta());   // 8~40자 글자면 방문 번호로 받는다
+  const trail = s.summary(q()).trails.get('toString');
+  assert.equal(trail.length, 40);
+  assert.ok(trail.every(([, ms]) => ms === 1000), 'nothing is added after the strip is full');
 });

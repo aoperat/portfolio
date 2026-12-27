@@ -11,6 +11,10 @@ export const FEEDBACK_TAGS = new Set(['clear', 'concrete', 'easy', 'long', 'uncl
 const MAX_BATCH = 50;       // 요청 하나에 받는 이벤트 수
 const MAX_VISIT = 2000;     // 방문 한 건에 받는 이벤트 수
 const DAY = 86400000;
+export const MAX_LIST = 2000;      // 화면 하나에 꺼내는 방문 수(최근 것부터)
+export const DONE_SCROLL = 90;   // 이만큼(%) 내려갔으면 끝까지 본 방문
+const MAX_TRAILS = 200;     // 구간 띠를 만들어 주는 방문 수(최근 것부터)
+const MAX_TRAIL = 40;       // 띠 하나에 담는 칸 수
 
 const str = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
 const int = (v, max) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(0, Math.round(v))) : 0);
@@ -77,11 +81,16 @@ export function openStore(path, { maxPages = 51200, maxKeys = 5000 } = {}) {
     FROM visits v`;
   const row = r => (r ? { ...r, own: !!r.own } : null);
 
-  function select({ days, path, own, now = Date.now() }, ignorePath = false) {
+  function select({ days, path, own, now = Date.now() }) {
     const where = ['v.started >= ?'], args = [now - int(days, 3650) * DAY];
     if (!own) where.push('v.own = 0');
-    if (path && !ignorePath) { where.push('v.path = ?'); args.push(String(path)); }
-    return db.prepare(`${SELECT} WHERE ${where.join(' AND ')} ORDER BY v.started DESC, v.id LIMIT 2000`).all(...args).map(row);
+    if (path) { where.push('v.path = ?'); args.push(String(path)); }
+    return db.prepare(`${SELECT} WHERE ${where.join(' AND ')} ORDER BY v.started DESC, v.id LIMIT ${MAX_LIST}`).all(...args).map(row);
+  }
+  /* 기간 안에 들어온 주소들(주소 고르는 칸에 쓴다). 주소로 거르기 전의 것. */
+  function pathsIn({ days, own, now = Date.now() }) {
+    return db.prepare(`SELECT DISTINCT path FROM visits v WHERE v.started >= ? AND v.path != ''${own ? '' : ' AND v.own = 0'} ORDER BY path LIMIT 500`)
+      .all(now - int(days, 3650) * DAY).map(r => r.path);
   }
 
   /* 묶음 하나를 넣는다. 받은 이벤트 수를 돌려준다(모양이 틀렸거나 이미 받은 묶음이면 0). */
@@ -157,17 +166,27 @@ export function openStore(path, { maxPages = 51200, maxKeys = 5000 } = {}) {
 
   /* 맨 위 요약. 구간은 방문자들이 처음 본 시점이 이른 순서(대체로 페이지 위에서 아래)로 늘어놓는다. */
   function summary(query) {
-    const all = select(query, true);
-    const paths = [...new Set(all.map(v => v.path).filter(Boolean))].sort();
-    const visits = query.path ? all.filter(v => v.path === query.path) : all;
-    const secs = new Map();     // 구간 이름 → { dwell: [방문별 합], first: [방문별 처음 본 시점], exits }
+    const visits = select(query);   // 방문 목록(listVisits)과 같은 줄들. 그래야 화면의 "몇 건 중 몇 건"이 맞는다.
+    const paths = pathsIn(query);
+    const secs = new Map();     // 구간 이름 → { dwell: [방문별 합], first: [방문별 처음 본 시점], exits, early }
     const clicks = new Map();
+    const trails = new Map();   // 방문 번호 → 본 구간 순서 [[이름, 머문 시간], ...]. 목록 위쪽 MAX_TRAILS 건만.
+    const watched = [], rest = [];   // 영상을 튼 방문 / 안 튼 방문의 머문 시간
     // 한도를 넘으면 새 이름은 더 모으지 않는다(이미 모은 이름은 계속 센다).
-    const sec = name => secs.get(name) ?? (secs.size < maxKeys ? secs.set(name, { dwell: [], first: [], exits: 0 }).get(name) : null);
+    const sec = name => secs.get(name) ?? (secs.size < maxKeys ? secs.set(name, { dwell: [], first: [], exits: 0, early: 0 }).get(name) : null);
     for (const v of visits) {
       const mine = new Map();
+      const trail = trails.size < MAX_TRAILS ? trails.set(v.id, []).get(v.id) : null;
+      let video = false, full = false;   // full: 띠가 한도까지 찼다. 그 뒤는 담지 않는다.
       for (const e of q.events.all(v.id)) {
+        if (e.k === 'video') video = true;
         if (e.k === 'sec' && e.s) {
+          if (trail && !full) {
+            const tail = trail[trail.length - 1];
+            if (tail && tail[0] === e.s) tail[1] += e.n;            // 15초마다 잘려 온 같은 구간은 한 칸으로
+            else if (trail.length < MAX_TRAIL) trail.push([e.s, e.n]);
+            else full = true;
+          }
           const m = mine.get(e.s) ?? (mine.size < maxKeys ? mine.set(e.s, { dwell: 0, first: e.t - e.n }).get(e.s) : null);
           if (m) m.dwell += e.n;
         } else if ((e.k === 'click' || e.k === 'video') && e.l) {
@@ -177,16 +196,19 @@ export function openStore(path, { maxPages = 51200, maxKeys = 5000 } = {}) {
       }
       for (const [name, m] of mine) { const s = sec(name); if (s) { s.dwell.push(m.dwell); s.first.push(m.first); } }
       const last = v.exit && secs.get(v.exit);
-      if (last) last.exits++;
+      if (last) { last.exits++; if (v.scroll < DONE_SCROLL) last.early++; }
+      if (v.ms > 0) (video ? watched : rest).push(v.ms);
     }
     const avg = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
     return {
       visits: visits.length,
-      medianMs: median(visits.map(v => v.ms)),
-      sections: [...secs].map(([name, s]) => ({ name, reached: s.dwell.length, medianMs: median(s.dwell), exits: s.exits, at: avg(s.first) }))
+      medianMs: median(visits.map(v => v.ms).filter(Boolean)),   // 0 은 시간을 재지 못한 방문이라 뺀다
+      sections: [...secs].map(([name, s]) => ({ name, reached: s.dwell.length, medianMs: median(s.dwell), exits: s.exits, early: s.early, at: avg(s.first) }))
         .sort((a, b) => a.at - b.at || a.name.localeCompare(b.name)).map(({ at, ...rest }) => rest),
       clicks: [...clicks].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n || a.label.localeCompare(b.label)).slice(0, 20),
       paths,
+      trails,
+      video: { visits: watched.length, medianMs: median(watched), restMedianMs: median(rest) },
     };
   }
 
