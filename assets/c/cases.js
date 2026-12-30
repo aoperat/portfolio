@@ -42,22 +42,6 @@ var STR = {
       hint: '항목에 마우스를 올리면 한 줄 설명이 보입니다.'
     },
     more: function(n){ return '그 밖에 ' + n + '건'; },
-    k9: {
-      kick: 'HOW IT RUNS',
-      lede: 'K9에서 보여 드리려는 것은 기능보다 운영 방식입니다. 요청, 배포, 백업이 어디를 지나가는지 세 줄로 그렸습니다.',
-      lanes: {
-        req: {t: '요청', s: '방문자가 사이트를 열 때'},
-        dep: {t: '배포', s: '개발 PC에서 명령 한 줄'},
-        bak: {t: '백업과 복구', s: 'DB는 매일 백업'}
-      },
-      visitor: ['방문자', 'HTTPS'], host: 'AWS EC2 · Docker Compose', pay: ['토스페이먼츠', '카드 결제'],
-      reqNote: '승인 전에는 도매가가 서버 응답에서 빠집니다(DB 행 단위 보안).',
-      dep: [['검사', 'lint · unit'], ['이미지 빌드·푸시', 'ECR'], ['서버에 파일 동기화', 'compose · deploy/'], ['deploy.sh', '서버에서 실행'], ['확인', '상태 확인']],
-      guards: ['커밋하지 않은 변경이 있으면 멈춤', '--tag: 이미 올린 태그를 빌드 없이 배포(되돌리기)', '같은 배포가 동시에 두 번 돌지 않게 막음'],
-      wf: ['GitHub Actions 워크플로 파일', 'main에 push', '이미지 빌드', 'GHCR 푸시', '(선택) EC2 배포'], wfTag: '파일로 정의됨',
-      bak: [['DB', ''], ['암호화', ''], ['S3 보관', 'AWS'], ['복구 스크립트', '되살림']],
-      more: 'push 한 번으로 배포 사례 보기', site: '운영 중인 사이트 열기', shots: '화면과 기록'
-    },
     back: '← 메인으로', backEnd: '메인 페이지로 돌아가기', mainTag: '메인 페이지',
     workP: function(n,s,c,p){ return '사례 ' + n + '건을 ' + p + '갈래로 나눴습니다. 길게 풀어 쓴 두 건, 영상과 화면으로 보여 주는 ' + s + '건, 카드로 정리한 ' + c + '건입니다.'; },
     partMeta: function(n,m){ return '사례 ' + n + '건 · 그 밖에 ' + m + '건'; },
@@ -100,22 +84,6 @@ var STR = {
       hint: 'Hover a project to read its one-line description.'
     },
     more: function(n){ return n + ' more'; },
-    k9: {
-      kick: 'HOW IT RUNS',
-      lede: 'For K9 the point is how it is run, more than what it does. Three lanes show where a request, a deploy and a backup travel.',
-      lanes: {
-        req: {t: 'Request', s: 'When a visitor opens the site'},
-        dep: {t: 'Deploy', s: 'One command from the dev PC'},
-        bak: {t: 'Backup and restore', s: 'The database is backed up every day'}
-      },
-      visitor: ['Visitor', 'HTTPS'], host: 'AWS EC2 · Docker Compose', pay: ['Toss Payments', 'Card payments'],
-      reqNote: 'Before approval, wholesale prices are left out of the server response (row-level security).',
-      dep: [['Check', 'lint · unit'], ['Build and push image', 'ECR'], ['Sync files to server', 'compose · deploy/'], ['deploy.sh', 'Runs on the server'], ['Verify', 'Health check']],
-      guards: ['Stops if there are uncommitted changes', '--tag: deploy a tag that is already pushed, without a build (rollback)', 'The same deploy cannot run twice at once'],
-      wf: ['GitHub Actions workflow file', 'Push to main', 'Build image', 'Push to GHCR', '(Optional) deploy to EC2'], wfTag: 'Defined as a file',
-      bak: [['Database', ''], ['Encrypt', ''], ['Keep in S3', 'AWS'], ['Restore script', 'Brings it back']],
-      more: 'See the one-push deploy case', site: 'Open the live site', shots: 'Screens and records'
-    },
     back: '← Back to main', backEnd: 'Back to the main page', mainTag: 'Main page',
     workH: 'How repeated work<br>became systems',
     workP: function(n,s,c,p){ return n + ' cases in ' + p + ' parts: two told at length, ' + s + ' shown with video and screens, ' + c + ' as cards.'; },
@@ -170,7 +138,7 @@ var N_MORE = D.parts.reduce(function(a, p){ return a + p.t.more.length; }, 0);
 var PAGE = root.getAttribute('data-page') === 'projects' ? 'projects' : 'main';
 var URL_MAIN = root.getAttribute('data-main') || './';
 var URL_PROJ = root.getAttribute('data-projects') || 'c-projects.html';
-var HAND = {harness:1, projecthub:1, centumbob:1, tagc:1, k9:1};      /* chapters on the main page, in page order (four hand-built in the HTML, k9 built here); everything else lives on the projects page */
+var HAND = {harness:1, projecthub:1, centumbob:1, tagc:1};      /* chapters on the main page, in page order (all four hand-built in the HTML); everything else lives on the projects page */
 var N_HAND = Object.keys(HAND).length, N_REST = TOTAL - N_HAND;
 function caseHref(id){ var h = !!HAND[id]; return PAGE === 'main' ? (h ? '#' + id : URL_PROJ + '#' + id) : (h ? URL_MAIN + '#' + id : '#' + id); }
 /* old deep links: the main page opened with the id (or part id) of a case that moved */
@@ -717,69 +685,6 @@ function buildOthers(){
   w.appendChild(all); sec.appendChild(w); return sec;
 }
 
-/* ======== main page: K9 chapter, about how the service is run (only facts from the case data and the deploy captures) ======== */
-function buildK9(){
-  var c = byId.k9, x = X(c), K = T.k9, p = partOf.k9.p, dep = byId.deploy;
-  var sec = el('section', 'k9ch', {id:'k9', 'data-part':c.part, 'data-case':'k9', 'aria-label':x.title}), w = el('div', 'wrap'), box = el('div', 'k9-panel pf-back');
-  var hd = el('header', 'proj-head'), tt = el('div');
-  add(tt, el('p', 'tag', {text:partTitle(p) + ' · ' + x.when}), el('h3', '', {text:x.title}));
-  add(hd, el('span', 'idx', {'aria-hidden':'true', text:pad(gidx.k9 + 1)}), tt);
-  add(box, hd, el('p', 'k9-kick', {text:K.kick}), el('p', 'k9-lede', {text:K.lede}));
-  function node(t, s, cls){ var n = el('div', 'k9-n' + (cls ? ' ' + cls : '')); add(n, el('b', '', {text:t})); if (s) n.appendChild(el('small', '', {text:s})); return n; }
-  function flow(items, extra){
-    var f = el('div', 'k9-flow');
-    items.forEach(function(n, i){ if (i){ var l = el('i', 'k9-l', {'aria-hidden':'true'}); l.style.setProperty('--i', i); f.appendChild(l); } f.appendChild(n); });
-    return f;
-  }
-  function lane(key, no, body){
-    var L = K.lanes[key], ln = el('div', 'k9-lane pf-rv', {'data-lane':key}), h = el('h4');
-    add(h, el('b', '', {text:no}), L.t, el('small', '', {text:L.s}));
-    add(ln, h); body.forEach(function(b){ ln.appendChild(b); }); return ln;
-  }
-  /* request: no arrows inside the host box, because the sources name the parts but not the wiring between them */
-  var host = el('div', 'k9-n host'), chips = el('div', 'k9-chips');
-  ['Caddy', 'Next.js 16', 'PostgREST', 'PostgreSQL 17'].forEach(function(t){ chips.appendChild(el('span', '', {text:t})); });
-  add(host, el('b', '', {text:K.host}), chips);
-  var reqF = flow([node(K.visitor[0], K.visitor[1]), host, node(K.pay[0], K.pay[1], 'ext')]);
-  /* deploy */
-  var depF = flow(K.dep.map(function(d){ return node(d[0], d[1]); }));
-  var guards = el('ul', 'k9-guards'); K.guards.forEach(function(g_){ guards.appendChild(el('li', '', {text:g_})); });
-  var wf = el('div', 'k9-wf'), wfl = el('div', 'k9-flow small');
-  wf.appendChild(el('p', '', {text:K.wf[0]})); wf.firstChild.appendChild(el('em', '', {text:K.wfTag}));
-  K.wf.slice(1).forEach(function(t, i){ if (i){ var l = el('i', 'k9-l', {'aria-hidden':'true'}); wfl.appendChild(l); } wfl.appendChild(node(t, '')); });
-  wf.appendChild(wfl);
-  var L1 = lane('req', '01', [reqF, el('p', 'k9-note', {text:K.reqNote})]), L2 = lane('dep', '02', [depF, guards, wf]), L3 = lane('bak', '03', [flow(K.bak.map(function(d){ return node(d[0], d[1]); }))]);
-  add(box, L1, L2, L3);
-  /* facts, links, a few screens and records (secondary) */
-  var foot = el('div', 'k9-foot'), fl = factsList(x), lk = el('div', 'links');
-  add(lk, el('a', '', {href:'https://k9busan.co.kr', text:K.site, rel:'noopener'}), el('a', '', {href:caseHref('deploy'), text:K.more}));
-  var thumbs = el('div', 'k9-thumbs'), tl = el('p', 'k9-tl', {text:K.shots});
-  function thumb(u, cap){ var b = el('button', '', {type:'button', 'aria-label':cap}); add(b, el('img', '', {src:u, alt:cap, loading:'lazy', decoding:'async'}), el('span', '', {text:cap})); b.addEventListener('click', function(){ openLight(u, cap, ''); }); thumbs.appendChild(b); }
-  (x.shots || []).forEach(function(s_){ thumb(CFG.shots + s_.img, s_.cap); });
-  (dep.shots || []).filter(function(s_){ return /^0[56]-/.test(s_.f); }).forEach(function(s_){ thumb(CFG.captures + 'deploy/' + s_.f, shotLabel(s_)); });
-  var shots = el('div', 'k9-shotw'); add(shots, tl, thumbs);
-  add(foot, fl, lk, shots); box.appendChild(foot);
-  /* phones: lane 1 stays open, the rest fold behind a tap (everything stays in the DOM) */
-  var folds = [L1, L2, L3, shots], mq = matchMedia('(max-width:860px)');
-  folds.forEach(function(f, i){
-    f.classList.add('k9-fold'); if (i) f.classList.add('shut');
-    var hd = f.firstChild;
-    function tog(){ if (!mq.matches) return; var sh = f.classList.toggle('shut'); hd.setAttribute('aria-expanded', sh ? 'false' : 'true'); }
-    hd.addEventListener('click', tog);
-    hd.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tog(); } });
-  });
-  function foldSync(){
-    folds.forEach(function(f){
-      var hd = f.firstChild;
-      if (mq.matches){ hd.setAttribute('role', 'button'); hd.tabIndex = 0; hd.setAttribute('aria-expanded', f.classList.contains('shut') ? 'false' : 'true'); }
-      else { hd.removeAttribute('role'); hd.removeAttribute('tabindex'); hd.removeAttribute('aria-expanded'); }
-    });
-  }
-  foldSync(); if (mq.addEventListener) mq.addEventListener('change', foldSync); else if (mq.addListener) mq.addListener(foldSync);
-  w.appendChild(box); sec.appendChild(w);
-  return sec;
-}
-
 /* ======== projects page: back links ======== */
 function buildBack(){
   var work = $('#work .wrap'); if (!work) return;
@@ -830,7 +735,7 @@ function openFromHash(scroll){
 function assemble(){
   var holder = $('#work-more'), rootEl = el('div', '', {id:'cases-root'});
   if (holder) holder.parentNode.insertBefore(rootEl, holder); else { var mm = $('main'); mm.appendChild(rootEl); }
-  var cb = $('#centumbob'), tg = $('#tagc'), ph = $('#projecthub'), hx = $('#harness'), k9old = $('#k9');
+  var cb = $('#centumbob'), tg = $('#tagc'), ph = $('#projecthub'), hx = $('#harness');
   function hold(node, c){
     /* a chapter the HTML already wraps in its panel (harness) keeps that panel: it is in its final place before this script runs */
     var w = node.closest('.pf-holdw'), b = w ? node.parentNode : el('div', 'pf-hold pf-back pf-rv');
@@ -843,8 +748,6 @@ function assemble(){
     ph.dataset.part = byId.projecthub.part; ph.dataset.case = 'projecthub'; rootEl.appendChild(ph);
     rootEl.appendChild(hold(cb, byId.centumbob));
     tg.dataset.part = byId.tagc.part; tg.dataset.case = 'tagc'; rootEl.appendChild(tg);
-    if (k9old) k9old.remove();
-    rootEl.appendChild(buildK9());
     rootEl.appendChild(buildOthers());
     if (holder) holder.remove();
     return rootEl;
