@@ -360,8 +360,10 @@ dialog#phDialog video{display:block;width:100%;max-height:78vh;background:#000}
 /* static layout (no WebGL / reduced motion) */
 html:not(.gl) .phx-screens{display:none}
 html:not(.gl) .ph-rail{display:none}
-html:not(.gl) .phx-ui{grid-template-columns:minmax(0,1fr)}
-html:not(.gl) .ph-panel{max-width:780px}
+/* effects off: the screens column is gone, so the text sits in one centred 780px column on the same 1180px frame as .wrap */
+html:not(.gl) .phx-ui{grid-template-columns:minmax(0,1fr);width:min(1180px,100% - 40px)}
+html:not(.gl) .ph-panel{width:100%;max-width:780px;margin-inline:auto}
+html:not(.gl) .ph-panel .ph-static,html:not(.gl) .ph-panel .tc-static,html:not(.gl) .ph-panel .tc-shots-static{max-width:none}
 html:not(.gl) .ph-step{padding:30px 0;border-top:1px solid var(--line)}
 .ph-static{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:20px}
 .ph-static .ps{position:relative;border:1px solid var(--line);background:#071014;overflow:hidden}
@@ -536,7 +538,7 @@ html:not(.gl) .tcx span,html:not(.gl) .tcx .note{color:var(--dim)}
 .tc-static .tc-sctl{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
 .tc-static .tc-sctl button{position:static;width:auto;height:auto;margin:0;border-radius:99px;padding:5px 12px;font-family:var(--f-mono);font-size:11px;background:rgba(5,9,13,.85)}
 .tc-shots-static{display:flex;gap:12px;align-items:flex-end;margin-top:20px}
-.tc-shots-static img{border:1px solid var(--line);border-radius:6px;min-width:0}
+.tc-shots-static img{border:1px solid var(--line);border-radius:6px;min-width:0;height:auto}
 .tc-shots-static img[data-shot="0"]{flex:1 1 0;aspect-ratio:1440/900;object-fit:cover;object-position:0 0}
 .tc-shots-static img[data-shot="1"]{flex:0 0 24%;aspect-ratio:780/1688;object-fit:cover;object-position:0 0}
 .tc-shots-static figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -611,6 +613,7 @@ html:not(.gl) .tcx .ph-step{max-width:780px}
 /* static layout: stacked steps */
 html:not(.gl) .step{padding:24px 0;border-top:1px solid var(--line)}
 html:not(.gl) .rail{display:none}
+html:not(.gl) .about-ui{width:min(1180px,100% - 40px);margin-inline:auto}
 
 /* WebGL layout: scroll-pinned chapter, text left / constellation right */
 html.gl .about-stick{position:sticky;top:0;height:100vh;height:100svh;padding:0;background:transparent;display:flex;align-items:center;overflow:hidden;pointer-events:none}
