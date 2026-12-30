@@ -48,8 +48,8 @@ var STR = {
     outro: ['흩어진 일에서 패턴을 찾아,', '시스템으로 만들었습니다.'],
     outroSmall: function(){ return '▼ CAREER'; },
     pileLabel: '반복되던 일과 만든 시스템',
-    phDemo: '아래 실제 화면은 가상 데모 데이터입니다.',
-    phStrip: '실제 화면', stripSub: '가상 데모 데이터로 띄운 ProjectHub',
+    phDemo: '실제 화면은 가상 데모 데이터입니다.',
+    phStrip: '실제 화면', stripSub: '가상 데모 데이터로 띄운 ProjectHub', phStripN: function(n){ return ' · ' + n + '개'; },
     moreCount: function(n){ return n + '건'; },
     close: '닫기', stackLabel: '기술',
     demo: {
@@ -91,8 +91,8 @@ var STR = {
     outro: ['Finding the pattern in scattered work,', 'and turning it into a system.'],
     outroSmall: function(){ return '▼ CAREER'; },
     pileLabel: 'What kept repeating, and the systems built',
-    phDemo: 'The screens below use demo data.',
-    phStrip: 'Real screens', stripSub: 'ProjectHub running on demo data',
+    phDemo: 'The real screens use demo data.',
+    phStrip: 'Real screens', stripSub: 'ProjectHub running on demo data', phStripN: function(n){ return ' · ' + n; },
     moreCount: function(n){ return n; },
     close: 'Close', stackLabel: 'Stack',
     demo: {
@@ -197,7 +197,8 @@ function vplay(v){ if (!v) return; var p = v.play(); if (p && p.catch) p.catch(f
     layer.style.setProperty('--fit', cs.objectFit); layer.style.setProperty('--pos', cs.objectPosition);
     var playing_ = !v.paused, focused = document.activeElement === v;
     cur = {v:v, ph:ph, layer:layer, t:t, why:why, moving:true, sy:pageYOffset, closing:false};
-    v.parentNode.insertBefore(ph, v); layer.appendChild(v); document.body.appendChild(layer);
+    var host = (v.closest && v.closest('dialog[open]')) || document.body;   /* a modal dialog sits in the top layer and would cover a layer put on <body> */
+    v.parentNode.insertBefore(ph, v); layer.appendChild(v); host.appendChild(layer);
     if (playing_ && v.paused) vplay(v);
     if (focused || why === 'focus'){ try { v.focus({preventScroll:true}); } catch (e) {} }
     cur.moving = false;
@@ -799,24 +800,25 @@ function syncFlagships(){
   }
 }
 
-/* ProjectHub: compact strip of real screens (after the pinned chapter, outside it) */
+/* ProjectHub: the real screens stay folded. A button beside the full-video buttons opens them in a dialog.
+   With effects off the screens column (and its buttons) is hidden, so the same button also sits in a row under the chapter. */
 function buildStrip(){
   var ph = $('#projecthub'), c = byId.projecthub; if (!ph || !c || !c.shots) return;
-  var sec = el('div', 'pf-strip', {'data-part':'ai', id:'phScreens2'}), w = el('div', 'wrap'), box = el('div', 'pf-rv');
-  var h = el('h3'); add(h, T.phStrip, el('small', '', {text:T.stripSub}));
-  var g = el('div', 'pf-grid');
+  var dlg = el('dialog', '', {id:'phShots', 'data-part':'ai', 'aria-label':T.phStrip + ', ' + T.stripSub});
+  var head = el('header'), h = el('h3'), x = el('button', '', {type:'button', text:T.close + ' ✕'});
+  add(h, T.phStrip, el('small', '', {text:T.stripSub})); add(head, h, x);
+  var g = el('div', 'pf-grid'), vids = [];
   c.shots.forEach(function(s){
     var u = CFG.captures + 'projecthub/' + s.f, cap = shotLabel(s);
     if (s.video){
       var f = el('div', 'pf-vid'), v = el('video', '', {controls:'', loop:'', muted:'', playsinline:'', preload:'none', 'aria-label':cap}); v.muted = true; v.loop = true;
       var sp = el('span', '', {text:cap}); add(sp, el('em', '', {text:T.tag.demo + ' · ' + T.recording}));
-      add(f, v, sp); f._v = v; f._u = u; g.appendChild(f);
+      add(f, v, sp); f._v = v; f._u = u; g.appendChild(f); vids.push(v);
       if (hasIO){
         var io = new IntersectionObserver(function(es){ es.forEach(function(e){
           if (e.isIntersecting && e.intersectionRatio >= .5){ if (v.getAttribute('src') !== u) v.setAttribute('src', u); vplay(v); } else v.pause();
         }); }, {threshold:[0, .5]}); io.observe(v);
-        new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting && v.getAttribute('src')){ v.pause(); v.removeAttribute('src'); v.load(); } }); }, {rootMargin:'160% 0px'}).observe(v);
-      }
+      } else v.setAttribute('src', u);
       return;
     }
     var b = el('button', '', {type:'button'});
@@ -825,7 +827,20 @@ function buildStrip(){
     b.addEventListener('click', function(){ openLight(u, cap, T.tag.demo); });
     g.appendChild(b);
   });
-  add(box, h, g); add(w, box); sec.appendChild(w); ph.appendChild(sec);
+  add(dlg, head, g); document.body.appendChild(dlg);
+  x.addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+  /* the page script pauses the scroll-driven film behind the dialog while it is open (two-video limit) */
+  function tell(open){ try { document.dispatchEvent(new CustomEvent('pf:modal', {detail:{open:open}})); } catch (e) {} }
+  dlg.addEventListener('close', function(){ vids.forEach(function(v){ v.pause(); }); tell(false); });
+  function opener(){
+    var b = el('button', '', {type:'button', 'aria-haspopup':'dialog', text:T.phStrip}); b.appendChild(el('span', '', {text:T.phStripN(c.shots.length)}));
+    b.addEventListener('click', function(){ tell(true); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); dlg.scrollTop = 0; });
+    return b;
+  }
+  var fb = $('#phScreens .fullbtns', ph); if (fb) fb.appendChild(opener());
+  var sec = el('div', 'pf-strip'), w = el('div', 'wrap'), row = el('div', 'fullbtns');
+  row.appendChild(opener()); add(w, row); sec.appendChild(w); ph.appendChild(sec);
 }
 
 /* hero: pile links, outro, document title bits that depend on counts */

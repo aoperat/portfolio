@@ -181,25 +181,31 @@ html.gl .pf-rv.in{opacity:1;transform:none}
 .pf-more .m strong{font-size:15px}
 .pf-more .m a{color:var(--ice)}
 
-/* ---- ProjectHub strip ---- */
-.pf-strip{padding:clamp(24px,4vw,56px) 0 clamp(30px,5vw,70px)}
-html.gl .pf-strip{position:relative;z-index:1}
-.pf-strip .wrap > div{background:var(--back);border:1px solid var(--line);border-left:3px solid var(--p-ai);padding:clamp(16px,2.4vw,28px)}
-.pf-strip h3{font-size:clamp(20px,2.2vw,28px)}
-.pf-strip h3 small{margin-left:10px;font-family:var(--f-mono);font-weight:400;font-size:12px;color:var(--p-ai);letter-spacing:calc(.08em*var(--trk,1))}
-.pf-strip .pf-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:14px;gap:10px}
-.pf-strip .pf-vid{position:relative;border:1px solid var(--line);background:#071014;display:block}
-.pf-strip .pf-vid video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#05090d}
-.pf-strip .pf-vid span{display:block;padding:5px 8px;font-size:11.5px;color:var(--dim)}
-.pf-strip .pf-vid em{display:block;font-style:normal;font-family:var(--f-mono);font-size:10px;color:var(--p-ai)}
+/* ---- ProjectHub real screens: opened from a button, shown in a dialog ---- */
+.pf-strip{padding:0 0 clamp(30px,5vw,70px)}
+html.gl .pf-strip{display:none}
+.pf-strip .fullbtns{max-width:780px;margin:0 auto}
+dialog#phShots{margin:auto;width:min(1180px,94vw);max-height:90vh;overflow-y:auto;overscroll-behavior:contain;background:#05090d;border:1px solid var(--line);border-left:3px solid var(--p-ai);padding:clamp(14px,2vw,24px);color:var(--ink)}
+dialog#phShots::backdrop{background:rgba(2,5,8,.86)}
+dialog#phShots header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+dialog#phShots h3{font-size:clamp(20px,2.2vw,28px)}
+dialog#phShots h3 small{display:inline-block;margin-left:10px;font-family:var(--f-mono);font-weight:400;font-size:12px;color:var(--p-ai);letter-spacing:calc(.08em*var(--trk,1))}
+dialog#phShots .pf-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:14px;gap:10px}
+dialog#phShots .pf-vid{position:relative;border:1px solid var(--line);background:#071014;display:block}
+dialog#phShots .pf-vid video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#05090d}
+dialog#phShots .pf-vid span{display:block;padding:5px 8px;font-size:11.5px;color:var(--dim)}
+dialog#phShots .pf-vid em{display:block;font-style:normal;font-family:var(--f-mono);font-size:10px;color:var(--p-ai)}
+dialog#phShots .pf-vid .pfz-btn{display:none;position:absolute;padding:7px 13px;border:1px solid rgba(200,211,255,.5);background:rgba(5,9,13,.78);color:#e8eef5;cursor:pointer;overflow:visible}
+@media (hover:none),(pointer:coarse){dialog#phShots .pf-vid .pfz-btn{display:block}}
 
 /* ---- lightbox ---- */
 dialog#pfLight{margin:auto;width:min(1200px,94vw);background:#05090d;border:1px solid var(--line);padding:12px;color:var(--ink)}
 dialog#pfLight::backdrop{background:rgba(2,5,8,.86)}
 dialog#pfLight img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#000}
 dialog#pfLight p{margin-top:10px;font-size:14px;color:var(--dim)}
-dialog#pfLight button{display:block;margin:0 0 10px auto;font-family:var(--f-mono);font-size:11.5px;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer}
-dialog#pfLight button:hover{color:#05090d;background:var(--ice);border-color:var(--ice)}
+dialog#pfLight button,dialog#phShots header button{display:block;margin:0 0 10px auto;font-family:var(--f-mono);font-size:11.5px;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer}
+dialog#pfLight button:hover,dialog#phShots header button:hover{color:#05090d;background:var(--ice);border-color:var(--ice)}
+dialog#phShots header button{flex:0 0 auto;margin:0;white-space:nowrap}
 
 /* ---- navigation: menu + rail ---- */
 nav.top-nav a#navWork{display:inline-flex;align-items:center;gap:6px}
@@ -383,11 +389,10 @@ html.gl .pf-oth{background:linear-gradient(180deg,rgba(5,9,13,0),rgba(5,9,13,.34
 /* ===== phones (<=860px): shorter main page. Desktop rules above are untouched. ===== */
 .pf-oth-tabs{display:none}
 @media (max-width:860px){
-  /* ProjectHub screens: one swipeable row */
-  .pf-strip{padding:14px 0 22px}
-  .pf-strip .wrap > div{padding:14px 14px 16px}
-  .pf-strip .pf-grid{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:10px;margin:12px -14px 0;padding:0 14px 6px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-padding:0 14px}
-  .pf-strip .pf-grid > *{flex:0 0 68%;min-width:0;scroll-snap-align:start}
+  /* ProjectHub screens dialog: two columns */
+  .pf-strip{padding:0 0 22px}
+  dialog#phShots .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  dialog#phShots h3 small{display:block;margin:4px 0 0}
   /* other work: one group at a time */
   .pf-oth{padding-top:0}
   .pf-oth-head p{font-size:14.5px;line-height:1.55}

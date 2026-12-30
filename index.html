@@ -416,6 +416,7 @@ html.gl .ph-step .flow li.lit{opacity:1}
   .phx-rig{padding-bottom:20%}
   .cap{font-size:12px;min-height:3em;margin-top:10px;padding:5px 8px}
   .fullbtns{margin-top:4px}.fullbtns button{padding:4px 10px;font-size:10.5px}
+  @media (max-width:440px){.phx-screens .fullbtns button span{display:none}}   /* three buttons stay on one row: the length/count suffix is dropped */
   .scr-bar{padding:5px 10px}
   html:not(.gl) .phx-ui{width:min(1180px,100% - 40px)}
 }
@@ -946,6 +947,172 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
   .cb-tabs button,.cb-btns button{padding:6px 9px;font-size:11px;min-height:32px}
   .cb-tabs{gap:6px}
 }
+/* ===== CENTUM BOB pinned chapter. The flow script sets #centumbob.pin (effects on, at least 1100x640); without it the layout above applies.
+   It stays inside the case panel (.pf-hold), never wider. One screen: left = title, gripe, summary; right = one stage of the flow at a time. Scroll steps 출처 → 워크플로우 → 읽기 → 결과 → 영상·기록.
+   figure.cbflow and .cbx-out become display:contents so their parts are placed straight on the .cbx-stick grid. ===== */
+.cb-tab-x,.cb-w1{display:none}
+#centumbob.pin .cb-w0{display:none}
+#centumbob.pin .cb-w1{display:inline}
+#centumbob.pin{padding:0;scroll-margin-top:0}
+#centumbob.pin .cbx-track{position:relative;height:500vh}
+#centumbob.pin .cbx-stick{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;padding:64px 0 14px;display:grid;grid-template-columns:clamp(260px,30%,330px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px clamp(20px,2.4vw,36px)}
+#centumbob.pin .cbx-stick::before{content:"";grid-area:2/2;border:1px solid var(--line);background:rgba(5,9,13,.5);pointer-events:none}
+#centumbob.pin .proj-head{grid-area:1/1;align-self:end;align-items:center;gap:14px}
+#centumbob.pin .idx{font-size:54px;-webkit-text-stroke-width:1.2px}
+#centumbob.pin .proj-head h3{font-size:clamp(24px,2.2vw,32px)}
+#centumbob.pin .proj-head .tag{font-size:12px}
+#centumbob.pin .cbx-in,#centumbob.pin .cols{grid-area:2/1;align-self:start;min-width:0;transition:opacity .4s,visibility .4s}
+#centumbob.pin .gripe-q{margin-top:12px;padding-left:18px;font-size:clamp(20px,1.85vw,27px)}
+#centumbob.pin .gripe-q small{font-size:13.5px}
+#centumbob.pin .sum{margin-top:18px;max-width:none;font-size:15.5px;line-height:1.72}
+#centumbob.pin .cbx-out{display:contents}
+#centumbob.pin .cols{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:14px}
+#centumbob.pin .points{gap:8px}
+#centumbob.pin .points li{font-size:14.5px;line-height:1.6}
+#centumbob.pin .facts{font-size:13.5px}
+#centumbob.pin .links{margin-top:16px;gap:8px}
+#centumbob.pin .links a{padding:7px 13px;font-size:12px}
+#centumbob.pin:not([data-scene="out"]) .cols,#centumbob.pin[data-scene="out"] .cbx-in{opacity:0;visibility:hidden;pointer-events:none}
+#centumbob.pin .cbflow{display:contents;container-type:normal}
+#centumbob.pin .cbflow > .cb-cap{display:none}
+#centumbob.pin .cb-ctl{grid-area:1/2;align-self:end;position:relative;top:auto;z-index:auto;background:none;margin:0;padding:0 0 10px;gap:8px 14px}
+#centumbob.pin .cb-tab-x{display:block}
+#centumbob.pin .cb-tabs{gap:6px}
+#centumbob.pin .cb-tabs button,#centumbob.pin .cb-btns button{padding:6px 11px;font-size:11.5px}
+#centumbob.pin .cb-btns{margin-left:auto}
+#centumbob.pin[data-scene="out"] .cb-btns{visibility:hidden}
+#centumbob.pin .cb-grid{grid-area:2/2;align-self:center;margin:0 14px;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;transform-origin:50% 50%}
+#centumbob.pin .cb-grid:has(> .cb-canvas.sel){grid-template-columns:auto minmax(0,1fr)}
+#centumbob.pin .cbs:not(.sel),#centumbob.pin .cb-link,#centumbob.pin .cb-canvas:not(.sel){display:none}
+#centumbob.pin .cbs{width:auto;max-width:none;margin:0;animation:cbxin .45s ease both}
+#centumbob.pin .cb-grid > .cb-canvas{grid-column:2;grid-row:1;margin:0;animation:cbxin .45s .08s ease both}
+@keyframes cbxin{from{opacity:0;transform:translateY(10px)}}
+#centumbob.pin .cb-legend{grid-area:2/1;align-self:end;margin:0;padding:0;background:none;gap:6px 16px}
+#centumbob.pin .cb-clips{grid-area:2/2;align-self:center;margin:0 14px;gap:14px;transform-origin:50% 50%}
+#centumbob.pin:not([data-scene="out"]) .cb-clips{visibility:hidden;pointer-events:none}
+#centumbob.pin[data-scene="out"] .cb-clips{animation:cbxin .45s ease both}
+#centumbob.pin[data-scene="out"] .cb-grid,#centumbob.pin[data-scene="out"] .cb-legend{visibility:hidden}
+/* one stage, laid out wide. --cbxh is the height of the stage area (set by the script) */
+#centumbob.pin .cbs.sel[data-cbstage="0"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
+#centumbob.pin .cbs.sel[data-cbstage="0"] > :not(.cbsrc){grid-column:1/-1}
+#centumbob.pin .cbs.sel[data-cbstage="1"]{--svgh:clamp(300px,var(--cbxh,640px) - 178px,560px);width:max(300px,calc(var(--svgh) * 400 / 652 + 34px))}
+#centumbob.pin .cb-svg{height:var(--svgh);width:auto;max-width:100%}
+#centumbob.pin .cb-svg .stubt{display:none}
+#centumbob.pin .cam{height:clamp(200px,var(--cbxh,640px) * .4,300px)}
+/* small box: draw the canvas smaller so several nodes are on show at once, with the node row in the middle of the box */
+#centumbob.pin .cvs{top:50%;width:1500px;transform:translate(var(--cx,0px),-52%)}
+#centumbob.pin .cb-canvas .cb-cap{margin-top:12px;padding:0;background:none;font-size:12.5px;line-height:1.62}
+#centumbob.pin .cbs.sel[data-cbstage="2"]{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:12px 14px;align-items:start}
+#centumbob.pin .cbs.sel[data-cbstage="2"] > :not(.cb-lane){grid-column:1/-1}
+#centumbob.pin .cb-photo{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+#centumbob.pin .cb-rows ol{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+#centumbob.pin .cbs.sel[data-cbstage="3"]{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:12px 14px;align-items:start}
+#centumbob.pin .cbs.sel[data-cbstage="3"] > .cbh{grid-column:1/-1}
+#centumbob.pin .cbs.sel[data-cbstage="3"] > .cb-out:first-of-type{grid-row:2 / span 2;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+#centumbob.pin .cbs.sel[data-cbstage="3"] > .cb-out:first-of-type > :not(.crop):not(.cap2){grid-column:1/-1}
+#centumbob.pin .crop.desk,#centumbob.pin .crop.desk ~ .cap2{grid-column:1}
+#centumbob.pin .crop.mob,#centumbob.pin .crop.mob ~ .cap2{grid-column:2}
+#centumbob.pin .crop{grid-row:2}
+#centumbob.pin .cap2{grid-row:3;margin-top:0}
+@media (min-height:800px){
+  #centumbob.pin .cbs.sel[data-cbstage="3"] > .cb-out:first-of-type{grid-template-columns:minmax(0,1fr)}
+  #centumbob.pin .crop,#centumbob.pin .cap2{grid-row:auto}
+  #centumbob.pin .crop{width:min(100%,calc((var(--cbxh,640px) - 310px) / 2 * var(--ar,1.8)))}
+  #centumbob.pin .crop.mob,#centumbob.pin .crop.mob ~ .cap2{grid-column:1}
+  #centumbob.pin .cap2{margin-top:-4px}
+  /* closing scene: the two videos stack so each can be larger */
+  #centumbob.pin .cb-clips{grid-template-columns:minmax(0,1fr);justify-items:center}
+  #centumbob.pin .cb-clip{width:min(100%,calc((var(--cbxh,640px) - 84px) / 2 * 16 / 9))}
+}
+
+/* ===== One-screen chapters (career, migration orchestration). The pin script sets .pin on the chapter (effects on, wide and tall enough);
+   without it the normal layout above applies. .pinx-stick holds one screen; .pinx-scene blocks share its second row and scroll picks the one on show. ===== */
+.pinx-tabs{display:none}
+html.gl .pin .pinx-track{position:relative;height:calc(100vh + var(--pinx-n,2) * 70vh)}
+html.gl .pin .pinx-stick{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;padding:70px 0 14px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px clamp(22px,2.8vw,44px)}
+html.gl .pin .pinx-tabs{display:flex;flex-wrap:wrap;gap:6px;align-self:end;padding-bottom:10px;border-bottom:1px solid var(--line)}
+html.gl .pin .pinx-tabs button{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.02em;padding:6px 12px;min-height:32px;border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:99px;cursor:pointer;transition:all .2s}
+html.gl .pin .pinx-tabs button:hover{border-color:var(--ice);color:var(--ink)}
+html.gl .pin .pinx-tabs button.cur{border-color:var(--ice);color:#05090d;background:var(--ice)}
+html.gl .pin .pinx-scene{min-width:0;transform-origin:50% 50%}
+html.gl .pin .pinx-scene:not(.cur){visibility:hidden;pointer-events:none}
+html.gl .pin .pinx-scene.cur{animation:cbxin .45s ease both}
+/* migration orchestration: scene 1 = gripe and summary beside the role/before/after boxes, the flow under them; scene 2 = video and points */
+html.gl #harness.pin{padding:0;scroll-margin-top:0}
+html.gl #harness.pin .proj-head{grid-area:1/1;align-self:end;align-items:center;gap:14px;padding-bottom:10px}
+html.gl #harness.pin .idx{font-size:54px;-webkit-text-stroke-width:1.2px}
+html.gl #harness.pin .proj-head h3{font-size:clamp(24px,2.2vw,32px)}
+html.gl #harness.pin .proj-head .tag{font-size:12px}
+html.gl #harness.pin .pinx-tabs{grid-area:1/1;justify-self:end;border-bottom:0}
+html.gl #harness.pin .pinx-scene{grid-area:2/1;align-self:center}
+html.gl #harness.pin .hx-a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 clamp(24px,3vw,44px);align-items:start}
+html.gl #harness.pin .hx-brief{grid-column:2;grid-row:1 / span 2;margin:0;grid-template-columns:minmax(0,1fr)}
+html.gl #harness.pin .hx-brief > div{padding:11px 18px 13px}
+html.gl #harness.pin .hx-brief > div + div{border-left:0}
+html.gl #harness.pin .hx-brief dd b{margin-top:5px;font-size:18px}
+html.gl #harness.pin .hx-brief dd span{margin-top:4px;font-size:14px;line-height:1.55}
+html.gl #harness.pin .gripe-q{grid-column:1;grid-row:1;margin-top:2px;font-size:clamp(22px,2.3vw,32px)}
+html.gl #harness.pin .sum{grid-column:1;grid-row:2;margin-top:16px;max-width:none;font-size:16px;line-height:1.72}
+html.gl #harness.pin .hxflow{grid-column:1/-1;grid-row:3;margin-top:20px}
+html.gl #harness.pin .hx-steps li{padding:12px 11px 13px}
+html.gl #harness.pin .hx-steps strong{margin-top:6px;font-size:15px}
+html.gl #harness.pin .hx-gate{margin-top:9px;padding-top:8px;font-size:12.5px}
+html.gl #harness.pin .hx-gate::before{top:13px}
+html.gl #harness.pin .hxflow figcaption{margin-top:10px;max-width:none;font-size:13.5px;line-height:1.6}
+html.gl #harness.pin .cols{margin-top:0}
+html.gl #harness.pin .points li{font-size:15px;line-height:1.6}
+/* career: left = heading, lead, four numbers; right = titles and roles, then key work */
+html.gl #career.pin{padding:0;scroll-margin-top:0}
+html.gl #career.pin .pinx-stick{grid-template-columns:clamp(290px,31%,370px) minmax(0,1fr)}
+html.gl #career.pin .cr-side{grid-area:1/1/3/2;align-self:start;min-width:0;transform-origin:0 0}
+html.gl #career.pin .ch-head{grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;margin:0 0 18px;padding-bottom:18px}
+html.gl #career.pin .ch-head h2{font-size:clamp(34px,3.5vw,50px)}
+html.gl #career.pin .ch-head small{margin-bottom:10px;font-size:12px}
+html.gl #career.pin .ch-head p{max-width:none;font-size:15px;line-height:1.7}
+html.gl #career.pin .cr-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0;margin:0}
+html.gl #career.pin .cr-stats li{gap:6px;padding:2px 14px}
+html.gl #career.pin .cr-stats li:nth-child(odd){border-left:0;padding-left:0}
+html.gl #career.pin .cr-stats b{font-size:clamp(28px,2.6vw,36px)}
+html.gl #career.pin .cr-stats span{font-size:13.5px}
+html.gl #career.pin .cr-stats small{margin-top:2px;font-size:11.5px}
+html.gl #career.pin .cr-cta{grid-area:2/1;align-self:end;flex-direction:column;align-items:flex-start;gap:10px;margin:0;padding-top:14px}
+html.gl #career.pin .cr-cta p{font-size:13.5px}
+html.gl #career.pin .cr-cta-btns{gap:8px}
+html.gl #career.pin .cr-cta-btns a{padding:8px 14px;font-size:12px}
+html.gl #career.pin .pinx-tabs{grid-area:1/2;border-bottom:0;padding-bottom:0}
+html.gl #career.pin .cr-cols{grid-area:2/2;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:0;padding:16px clamp(16px,2vw,26px);border:1px solid var(--line);background:rgba(5,9,13,.5)}
+html.gl #career.pin .cr-cols > .pinx-scene{grid-area:1/1}
+html.gl #career.pin .cr-cols h3{display:none}
+html.gl #career.pin .cr-work li{grid-template-columns:124px minmax(0,1fr);gap:14px;padding:12px 0}
+html.gl #career.pin .cr-work li:first-child{padding-top:0}
+html.gl #career.pin .cr-work p{font-size:14.5px;line-height:1.6}
+html.gl #career.pin .cr-note{margin-top:12px;font-size:13.5px}
+/* short windows: tighter type so the scenes need little or no shrinking */
+@media (max-height:800px){
+  html.gl #career.pin .ch-head{gap:10px;margin-bottom:12px;padding-bottom:12px}
+  html.gl #career.pin .ch-head h2{font-size:clamp(30px,2.9vw,40px)}
+  html.gl #career.pin .ch-head p{font-size:14px;line-height:1.6}
+  html.gl #career.pin .cr-stats{gap:10px 0}
+  html.gl #career.pin .cr-stats b{font-size:26px}
+  html.gl #career.pin .cr-stats span{font-size:12.5px;line-height:1.4}
+  html.gl #career.pin .cr-cta{gap:8px;padding-top:10px}
+  html.gl #career.pin .cr-cta p{display:none}
+  html.gl #career.pin .cr-cols{padding:12px clamp(14px,1.8vw,22px)}
+  html.gl #career.pin .cr-path li{padding-bottom:12px}
+  html.gl #career.pin .cr-work li{padding:9px 0}
+  html.gl #career.pin .cr-work li:first-child{padding-top:0}
+  html.gl #career.pin .cr-work b{font-size:16.5px}
+  html.gl #career.pin .cr-work p{margin-top:2px;font-size:14.5px;line-height:1.55}
+  html.gl #career.pin .cr-note{margin-top:10px;font-size:13.5px}
+  html.gl #harness.pin .hx-brief > div{padding:8px 16px 10px}
+  html.gl #harness.pin .hx-brief dd b{font-size:16.5px}
+  html.gl #harness.pin .hx-brief dd span{font-size:13.5px;line-height:1.5}
+  html.gl #harness.pin .sum{margin-top:12px;font-size:15px;line-height:1.62}
+  html.gl #harness.pin .hxflow{margin-top:14px}
+  html.gl #harness.pin .hx-steps li{padding:9px 10px 10px}
+  html.gl #harness.pin .hxflow figcaption{margin-top:8px;font-size:13px;line-height:1.5}
+}
+
 /* phones: the four stages become one stage at a time (tabs + swipe); the clock loops inside the chosen stage */
 .m-fold{display:none}
 @media (max-width:860px){
@@ -954,6 +1121,7 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
   .cbflow.tabbed .cbs:not(.sel),.cbflow.tabbed .cb-link,.cbflow.tabbed .cb-canvas:not(.sel){display:none}
   .cbflow.tabbed .cbs{max-width:none}
   .cbflow.tabbed .cb-canvas{margin-top:10px}
+  .cbflow.anim.tabbed .cvs{top:50%;width:1500px;transform:translate(var(--cx,0px),-52%)}
   .cbflow.tabbed .cb-tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .cbflow.tabbed .cb-tabs button{width:100%;padding:6px 2px;font-size:11px;white-space:nowrap}
   .cbflow.tabbed .cb-btns{margin-top:6px}
@@ -1012,7 +1180,7 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 }
 html.still *{animation:none!important;transition:none!important}
 </style>
-<link rel="stylesheet" href="./assets/c/cases.css?v=96d22acb">
+<link rel="stylesheet" href="./assets/c/cases.css?v=ab37b82c">
 <link rel="stylesheet" href="./assets/c/en.css">
 </head>
 <body>
@@ -1069,6 +1237,8 @@ html.still *{animation:none!important;transition:none!important}
 <!-- ===== CAREER ===== -->
 <section class="chapter career" id="career" aria-label="경력" data-la data-en-aria-label="Career">
   <div class="wrap">
+    <div class="pinx-track"><div class="pinx-stick">
+    <div class="cr-side" data-pinx-fit=".cr-cta">
     <div class="ch-head" data-r>
       <h2 data-l="ko"><small>CAREER / 2020.03 ~ 재직 중</small>대학 시스템<br>6년 9개월</h2>
       <h2 data-l="en"><small>CAREER / 2020.03 – PRESENT</small>University systems,<br>since 2020</h2>
@@ -1081,8 +1251,13 @@ html.still *{animation:none!important;transition:none!important}
       <li><b data-l="ko">2.5~7<em>배</em></b><b data-l="en">2.5–7<em>×</em></b><span data-l="ko">느린 화면의 응답 단축<small>교체 전후 실측</small></span><span data-l="en">Faster response on slow screens<small>Measured before and after</small></span></li>
       <li><b data-l="ko">2<em>개</em></b><b data-l="en">2</b><span data-l="ko">AI로 새 구조로 옮긴 기존 시스템<small>2026</small></span><span data-l="en">Legacy systems moved to a new stack with AI<small>2026</small></span></li>
     </ul>
+    </div>
+    <ol class="pinx-tabs" aria-label="장면 이동" data-la data-en-aria-label="Go to scene">
+      <li><button data-l="ko" type="button" data-go="0">1 직급과 역할</button><button data-l="en" type="button" data-go="0">1 Titles and roles</button></li>
+      <li><button data-l="ko" type="button" data-go="1">2 주요 업무</button><button data-l="en" type="button" data-go="1">2 Key work</button></li>
+    </ol>
     <div class="cr-cols">
-      <div class="cr-path" data-r>
+      <div class="pinx-scene"><div class="cr-path" data-r>
         <h3 data-l="ko">직급과 역할</h3>
         <h3 data-l="en">TITLES AND ROLES</h3>
         <ol>
@@ -1095,8 +1270,8 @@ html.still *{animation:none!important;transition:none!important}
           <li class="up"><time>2026.03</time><span data-l="ko">책임 (직제 개편), 플랫폼사업팀</span><span data-l="en">Senior Engineer (title restructuring), platform business team</span></li>
           <li><time>2026.10</time><span data-l="ko">사내 팀장·임원 대상 AI 에이전트 실습 교육, 신규 사업 PM 대행</span><span data-l="en">Internal hands-on AI agent training for team leads and executives; acting PM for a new business</span></li>
         </ol>
-      </div>
-      <div class="cr-work" data-r>
+      </div></div>
+      <div class="pinx-scene"><div class="cr-work" data-r>
         <h3 data-l="ko">주요 업무</h3>
         <h3 data-l="en">KEY WORK</h3>
         <ul>
@@ -1108,7 +1283,7 @@ html.still *{animation:none!important;transition:none!important}
         </ul>
         <p data-l="ko" class="cr-note">회사에서 만든 ProjectHub는 <a href="#projecthub">아래 대표 사례</a>에서 자세히 보여 드립니다.</p>
         <p data-l="en" class="cr-note">ProjectHub, built at the company, is shown in detail in <a href="#projecthub">the flagship cases below</a>.</p>
-      </div>
+      </div></div>
     </div>
     <div class="cr-cta" data-r>
       <p data-l="ko">경력은 여기까지입니다. 아래로는 직접 만든 프로젝트가 이어집니다.</p>
@@ -1120,6 +1295,7 @@ html.still *{animation:none!important;transition:none!important}
         <a data-l="en" href="#work">Keep reading: projects ↓</a>
       </div>
     </div>
+    </div></div>
   </div>
 </section>
 
@@ -1139,10 +1315,16 @@ html.still *{animation:none!important;transition:none!important}
      so nothing changes place when cases.js loads (it used to be moved up from #work-more after the first paint). ===== -->
 <div class="wrap pf-holdw"><div class="pf-hold pf-back pf-rv" data-part="ai">
     <article class="proj" id="harness">
+      <div class="pinx-track"><div class="pinx-stick">
       <header class="proj-head" data-r>
         <span class="idx" aria-hidden="true">06</span>
         <div><p data-l="ko" class="tag">AI · 2026-12 공개 · 저장소 migration-harness</p><p data-l="en" class="tag">AI · Public since 2026-12 · repo migration-harness</p><h3 data-l="ko">마이그레이션 오케스트레이션</h3><h3 data-l="en">Migration orchestration</h3></div>
       </header>
+      <ol class="pinx-tabs" aria-label="장면 이동" data-la data-en-aria-label="Go to scene">
+        <li><button data-l="ko" type="button" data-go="0">1 개요</button><button data-l="en" type="button" data-go="0">1 Overview</button></li>
+        <li><button data-l="ko" type="button" data-go="1">2 영상·기록</button><button data-l="en" type="button" data-go="1">2 Video, facts</button></li>
+      </ol>
+      <div class="pinx-scene hx-a">
       <dl class="hx-brief" data-r>
         <div data-k="role"><dt data-l="ko">내 역할</dt><dt data-l="en">My role</dt><dd><b data-l="ko">파이프라인 설계 · 리드</b><b data-l="en">Pipeline design · lead</b><span data-l="ko">2026.02부터. LangGraph 오케스트레이터와 생성·검증 에이전트로 이관 파이프라인을 설계하고 이관을 이끌었습니다.</span><span data-l="en">Since 2026.02. Designed the migration pipeline, a LangGraph orchestrator with generation and verification agents, and led the migration.</span></dd></div>
         <div data-k="before"><dt data-l="ko">이전</dt><dt data-l="en">Before</dt><dd><b data-l="ko">화면마다 사람이 손으로 이관</b><b data-l="en">A person migrated each screen by hand</b><span data-l="ko">옛 화면과 SP를 읽고, 새 SP·백엔드 4개 파일·프론트 2개 파일을 만들고, 규칙 위반과 빠뜨린 동작을 직접 확인했습니다.</span><span data-l="en">Read the old screen and its SPs, wrote the new SP, 4 backend files and 2 frontend files, then checked by hand for rule violations and missing behavior.</span></dd></div>
@@ -1165,7 +1347,8 @@ html.still *{animation:none!important;transition:none!important}
         <figcaption data-l="ko">사람이 하는 일은 양 끝의 두 칸뿐입니다. 가운데 다섯 단계는 위임한 구간으로, 오케스트레이터가 순서대로 진행하고 합격 판정은 코드(게이트)가 합니다. 게이트에서 실패하면 수정 에이전트가 고친 뒤 다시 검사하고(횟수 제한), 치명적인 문제는 멈춰서 사람 판단을 기다립니다. 저장소 README의 구조도를 묶어 그렸습니다.</figcaption>
         <figcaption data-l="en">A person does only the two boxes at the ends. The five steps in between are the delegated part: the orchestrator runs them in order, and code (the gates) decides what passes. When a gate fails, a repair agent fixes it and the check runs again, a bounded number of times. Fatal issues pause for a human decision. This groups the diagram in the repository README.</figcaption>
       </figure>
-      <div class="cols">
+      </div>
+      <div class="cols pinx-scene">
         <figure class="cb-clip" data-r><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-ko.jpg" aria-label="마이그레이션 오케스트레이션 소개 영상"><source src="./assets/video/harness-intro-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/harness-intro-en.jpg" aria-label="Migration orchestration intro video"><source src="./assets/video/harness-intro-en.mp4" type="video/mp4"></video><figcaption data-l="ko">소개 영상 56초 · 운영에서는 채팅방으로 요청을 받고 결과를 알렸습니다. 영상은 그 흐름을 재현한 것이고, 메신저 연동 도구는 공개 저장소에 없어 공개판은 명령 한 줄로 시작합니다</figcaption><figcaption data-l="en">Intro, 56 s · in production the request came in and the result went out through a chat room. The video re-creates that flow. The messenger integration is not in the public repository, which starts from one command line</figcaption></figure>
         <div>
           <ul class="points" data-r>
@@ -1188,6 +1371,7 @@ html.still *{animation:none!important;transition:none!important}
           </div>
         </div>
       </div>
+      </div></div>
     </article>
 </div></div>
 
@@ -1337,10 +1521,10 @@ html.still *{animation:none!important;transition:none!important}
           </div>
           <p class="cap" id="phCap" aria-live="off"><b data-l="ko">실제 화면</b><b data-l="en">Real screens</b><span id="phCapText"></span></p>
           <div class="fullbtns">
-            <button data-l="ko" type="button" data-full="ex">전체 영상 보기 · 해설 78초</button>
-            <button data-l="en" type="button" data-full="ex">Full explainer · 78 s</button>
-            <button data-l="ko" type="button" data-full="demo">시연 화면 전체 · 60초</button>
-            <button data-l="en" type="button" data-full="demo">Full demo · 64 s</button>
+            <button data-l="ko" type="button" data-full="ex">전체 영상 보기<span> · 해설 78초</span></button>
+            <button data-l="en" type="button" data-full="ex">Full explainer<span> · 78 s</span></button>
+            <button data-l="ko" type="button" data-full="demo">시연 화면 전체<span> · 60초</span></button>
+            <button data-l="en" type="button" data-full="demo">Full demo<span> · 64 s</span></button>
           </div>
         </div>
 
@@ -1358,14 +1542,17 @@ html.still *{animation:none!important;transition:none!important}
 <section class="chapter" id="work-more">
   <div class="wrap">
     <article class="proj" id="centumbob">
+      <div class="cbx-track" id="cbTrack"><div class="cbx-stick" id="cbStick">
       <header class="proj-head" data-r>
         <span class="idx" aria-hidden="true">08</span>
         <div><p data-l="ko" class="tag">자동화 · 2026-01 ~ 02</p><p data-l="en" class="tag">Automation · 2026-01 to 02</p><h3 data-l="ko">센텀밥집</h3><h3 data-l="en">Centum Bob</h3></div>
       </header>
+      <div class="cbx-in">
       <blockquote data-l="ko" class="gripe-q" data-r><i>반복되던 일</i>식당마다 식단표 올리는 곳이 다르다<small>블로그, 카카오톡 채널, 게시판을 월요일마다 하나씩</small></blockquote>
       <blockquote data-l="en" class="gripe-q" data-r><i>What kept repeating</i>Every restaurant posts its menu somewhere else<small>Blogs, KakaoTalk channels and a notice board, every Monday</small></blockquote>
       <p data-l="ko" class="sum" data-r>센텀시티 식당 일곱 곳이 블로그와 카카오톡 채널에 올리는 주간 식단표를 n8n 워크플로우가 대신 확인합니다. 새 글이 올라오면 메뉴를 뽑아 한 사이트에 모으고 텔레그램으로 알립니다. 비교 사이트는 지금 점검 중입니다.</p>
       <p data-l="en" class="sum" data-r>Seven restaurants in Centum City, Busan post their weekly menus on blogs and KakaoTalk channels. An n8n workflow checks them for me. When a new post appears, it extracts the menu, gathers it on one site and sends a Telegram alert. The comparison site is under maintenance right now.</p>
+      </div>
       <figure class="cbflow" id="cbflow" aria-label="센텀밥집 자동화 흐름: 식당 글에서 메뉴 게시와 텔레그램 알림까지" data-la data-en-aria-label="Centum Bob automation flow: from a restaurant's post to a published menu and a Telegram alert">
         <div class="cb-ctl" hidden>
           <ol class="cb-tabs" aria-label="단계 이동" data-la data-en-aria-label="Go to stage">
@@ -1373,6 +1560,7 @@ html.still *{animation:none!important;transition:none!important}
             <li><button data-l="ko" type="button" data-go="1">2 워크플로우</button><button data-l="en" type="button" data-go="1">2 Workflow</button></li>
             <li><button data-l="ko" type="button" data-go="2">3 읽기</button><button data-l="en" type="button" data-go="2">3 Reading</button></li>
             <li><button data-l="ko" type="button" data-go="3">4 결과</button><button data-l="en" type="button" data-go="3">4 Output</button></li>
+            <li class="cb-tab-x"><button data-l="ko" type="button" data-go="4">5 영상·기록</button><button data-l="en" type="button" data-go="4">5 Videos, facts</button></li>
           </ol>
           <div class="cb-btns">
             <button data-l="ko" type="button" id="cbPlay" aria-pressed="false">일시정지</button>
@@ -1429,8 +1617,8 @@ html.still *{animation:none!important;transition:none!important}
           <!-- 2. N8N GRAPH -->
           <section class="cbs" data-cbstage="1" aria-labelledby="cbh2">
             <header class="cbh"><span class="n">02</span><h4 data-l="ko" id="cbh2">n8n 워크플로우</h4><h4 data-l="en" id="cbh2">n8n workflow</h4><b data-l="ko" class="kd" data-kind="code">코드</b><b data-l="en" class="kd" data-kind="code">Code</b></header>
-            <p data-l="ko" class="cb-note">저장소 워크플로우 JSON을 9칸으로 묶은 그래프입니다. 새 글이 아니면 여기서 멈춥니다. 아래에 n8n 원본 화면이 있습니다.</p>
-            <p data-l="en" class="cb-note">The repository's workflow JSON, grouped into nine boxes. Anything that is not a new post stops here. The original n8n canvas is below.</p>
+            <p data-l="ko" class="cb-note">저장소 워크플로우 JSON을 9칸으로 묶은 그래프입니다. 새 글이 아니면 여기서 멈춥니다. <span class="cb-w0">아래에</span><span class="cb-w1">오른쪽에</span> n8n 원본 화면이 있습니다.</p>
+            <p data-l="en" class="cb-note">The repository's workflow JSON, grouped into nine boxes. Anything that is not a new post stops here. The original n8n canvas is <span class="cb-w0">below</span><span class="cb-w1">on the right</span>.</p>
             <svg class="cb-svg" viewBox="0 0 400 652" role="img" aria-labelledby="cbsvgT cbsvgD" focusable="false">
               <title data-l="ko" id="cbsvgT">n8n 워크플로우 노드 그래프</title>
               <title data-l="en" id="cbsvgT">n8n workflow node graph</title>
@@ -1636,6 +1824,7 @@ html.still *{animation:none!important;transition:none!important}
           This graph draws two JSON files from the repository folder <a href="https://github.com/aoperat/centumbob/tree/HEAD/n8n-workflows">n8n-workflows</a> (Ace Hightech and Cubi E-Centum, 14 nodes each) as nine boxes. Grouped together are the 4 fetch nodes (blog page, post URL, post HTML, title extraction), the 2 title comparison nodes (Merge, Set) and the 2 Telegram nodes (set message, Send Telegram Msg). Photo menus are not in these two JSON files; stage 3 shows the path where the backend takes an image and reads it with Tesseract OCR and GPT-4o Vision (<code>N8N_INTEGRATION.md</code>).
         </figcaption>
       </figure>
+      <div class="cbx-out">
       <div class="cb-clips" data-r>
         <figure class="cb-clip"><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-intro-ko.jpg" aria-label="센텀밥집 소개 영상"><source src="./assets/video/centumbob-intro-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-intro-en.jpg" aria-label="Centum Bob intro video"><source src="./assets/video/centumbob-intro-en.mp4" type="video/mp4"></video><figcaption data-l="ko">소개 영상 26초</figcaption><figcaption data-l="en">Intro, 26 s</figcaption></figure>
         <figure class="cb-clip"><video data-l="ko" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-process-ko.jpg" aria-label="센텀밥집 동작 설명 영상"><source src="./assets/video/centumbob-process-ko.mp4" type="video/mp4"></video><video data-l="en" class="cbvid" muted loop playsinline preload="none" controls width="1920" height="1080" poster="./assets/video/centumbob-process-en.jpg" aria-label="Centum Bob how-it-works video"><source src="./assets/video/centumbob-process-en.mp4" type="video/mp4"></video><figcaption data-l="ko">동작 설명 30초</figcaption><figcaption data-l="en">How it works, 30 s</figcaption></figure>
@@ -1666,6 +1855,8 @@ html.still *{animation:none!important;transition:none!important}
           </div>
         </div>
       </div>
+      </div>
+      </div></div>
     </article>
 
     <!-- ===== FLAGSHIP: 택씨 tag-c — pinned chapter. The footage is two HTML/CSS motion pieces (./assets/tagc/) in a sandboxed iframe.
@@ -1951,7 +2142,7 @@ html.still *{animation:none!important;transition:none!important}
 
 <script src="./assets/c/lang.js?v=4e23038c"></script>
 <script>document.write('<script src="' + (PF_LANG === 'en' ? './assets/c/data-en.js?v=f91c4c0d' : './assets/c/data-ko.js?v=4c54a54e') + '"><\/script>')</script>
-<script src="./assets/c/cases.js?v=6f8410c6" data-base="./"></script>
+<script src="./assets/c/cases.js?v=05768670" data-base="./"></script>
 <script src="./assets/vendor/gsap/gsap.min.js?v=2d26f4c0"></script>
 <script src="./assets/vendor/gsap/ScrollTrigger.min.js?v=489bcf6d"></script>
 
@@ -2264,7 +2455,7 @@ html.still *{animation:none!important;transition:none!important}
   var cellH = function(i){ return (i < 6 ? 43 : 25) / 793 * 100; };
   /* camera over the real n8n canvas: [time, x, y] as fractions of the image, following the data node by node */
   var CAM = [[2.4,.101,.483],[3.0,.101,.483],[3.3,.176,.483],[3.6,.246,.483],[3.9,.321,.483],[4.4,.391,.483],[5.1,.391,.554],[5.5,.466,.554],[6.2,.535,.554],[7.4,.610,.554],[13.2,.610,.554],[13.5,.680,.554],[13.9,.755,.554],[14.3,.824,.554],[14.7,.900,.554]];
-  var cam = fig.querySelector('.cam'), cvs = fig.querySelector('.cvs'), CW = 2600;
+  var cam = fig.querySelector('.cam'), cvs = fig.querySelector('.cvs');
   var zooms = $('[data-zoom]').map(function(el){ var w = nums(el.dataset.zoom), f = nums(el.dataset.focus); return { el: el, a: w[0], b: w[1], f: f }; });
   function camAt(t){
     if (t <= CAM[0][0]) return [CAM[0][1], CAM[0][2]];
@@ -2325,7 +2516,7 @@ html.still *{animation:none!important;transition:none!important}
     }
     /* n8n canvas camera + lens */
     if (cam){
-      var c = camAt(t), camW = cam.clientWidth, cx = Math.max(0, Math.min(CW - camW, c[0] * CW - camW / 2));
+      var c = camAt(t), camW = cam.clientWidth, CW = cvs.offsetWidth || 2600, cx = Math.max(0, Math.min(CW - camW, c[0] * CW - camW / 2));
       cvs.style.setProperty('--cx', (-cx).toFixed(1) + 'px');
       cvs.style.setProperty('--lx', (c[0] * 100).toFixed(2) + '%'); cvs.style.setProperty('--ly', (c[1] * 100).toFixed(2) + '%');
       cvs.style.setProperty('--lo', t >= CAM[0][0] ? 1 : 0);
@@ -2351,13 +2542,24 @@ html.still *{animation:none!important;transition:none!important}
   var st = { t: 0 };
   /* phones: one stage at a time. SEG = the clock window each stage loops in (includes a short hold on the finished state) */
   var mqT = matchMedia('(max-width:860px)'), sel = -1, canvas = fig.querySelector('.cb-canvas');
-  var SEG = [[0, 5.6], [2.4, 9.0], [8.2, 14.0], [14.4, 20]];
+  var SEG = [[0, 5.6], [2.4, 16.6], [8.2, 14.0], [14.4, 20]];
+  /* the workflow pauses at "parse menu data" while stage 3 reads the post (8.4 ~ 13.0). Shown on its own, stage 2 skips that wait
+     and runs on through upload, title update and the Telegram alert. */
+  var SKIP = { 1: [8.4, 13.0] };
   var tw = gsap.to(st, { t: T, duration: T, ease: 'none', repeat: -1, paused: true, onUpdate: function(){
     if (sel >= 0 && (st.t >= SEG[sel][1] || st.t < SEG[sel][0] - .01)){ seek(SEG[sel][0], true); return; }
+    if (sel >= 0 && SKIP[sel] && st.t >= SKIP[sel][0] && st.t < SKIP[sel][1]){ seek(SKIP[sel][1], true); return; }
     render(st.t);
   } });
   var userPaused = false, inView = false;
   var playBtn = document.getElementById('cbPlay'), replayBtn = document.getElementById('cbReplay');
+  /* wide screens: the chapter is pinned to one screen and scroll steps through the four stages plus a closing scene (videos, points, facts).
+     pinned = that layout is on; scene = 0..3 a stage, 4 the closing scene (outro) */
+  var art = document.getElementById('centumbob'), track = document.getElementById('cbTrack'), stick = document.getElementById('cbStick');
+  var mqP = matchMedia('(min-width:1100px) and (min-height:640px)'), pinned = false, scene = -1, outro = false, NSC = 5;
+  var caps = $('.cb-cap'), clips = art ? art.querySelector('.cb-clips') : null;
+  var cbvids = Array.prototype.slice.call(document.querySelectorAll('video.cbvid'));
+  var ownvids = cbvids.filter(function(v){ return art && art.contains(v); });
 
   function setPlayLabel(){
     if (PF_LANG === 'ko') {
@@ -2369,16 +2571,16 @@ html.still *{animation:none!important;transition:none!important}
   }
   function seek(t, play){
     tw.time(t); st.t = t; render(t);
-    if (play && inView && !userPaused) tw.play();
+    if (play && inView && !userPaused && !outro) tw.play();
   }
   function narrow(){ return matchMedia('(max-width:1280px)').matches; }
   function stageStart(i){ return (narrow() ? STAGE_AT_NARROW : STAGE_AT)[i]; }
 
   playBtn.addEventListener('click', function(){
     userPaused = !userPaused; setPlayLabel();
-    if (userPaused) tw.pause(); else if (inView) tw.play();
+    if (userPaused) tw.pause(); else if (inView && !outro) tw.play();
   });
-  replayBtn.addEventListener('click', function(){ userPaused = false; setPlayLabel(); inView = true; seek(sel >= 0 ? SEG[sel][0] : 0, true); tw.play(); });
+  replayBtn.addEventListener('click', function(){ if (outro) return; userPaused = false; setPlayLabel(); inView = true; seek(sel >= 0 ? SEG[sel][0] : 0, true); tw.play(); });
   function keepView(){
     var r = fig.querySelector('.cb-grid').getBoundingClientRect();
     if (r.top < 130) window.scrollTo(0, window.scrollY + r.top - 140);
@@ -2389,7 +2591,56 @@ html.still *{animation:none!important;transition:none!important}
     if (canvas) canvas.classList.toggle('sel', i === 1);
     seek(SEG[i][0], true);
   }
+  /* pinned layout: make the stage area's height known to the CSS, and shrink a stage that still does not fit it */
+  function fit(){
+    if (!pinned) return;
+    var h = parseFloat((getComputedStyle(stick).gridTemplateRows || '').split(' ')[1]) || 0;
+    if (!h) return;
+    h -= 32;   /* inset inside the frame */
+    art.style.setProperty('--cbxh', Math.round(h) + 'px');
+    [grid, clips].forEach(function(el){
+      if (!el) return;
+      el.style.transform = 'none'; var n = el.offsetHeight;
+      el.style.transform = n > h + 1 ? 'scale(' + (h / n).toFixed(4) + ')' : '';
+    });
+  }
+  function clipsPlay(on){
+    ownvids.forEach(function(v){
+      if (on && v.getClientRects().length){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } else v.pause();
+    });
+  }
+  function setScene(n){
+    if (n === scene) return;
+    scene = n; outro = n >= SEG.length;
+    art.setAttribute('data-scene', outro ? 'out' : String(n));
+    if (outro){
+      tw.pause();
+      stages.forEach(function(s){ s.classList.remove('sel'); }); if (canvas) canvas.classList.remove('sel');
+      tabs.forEach(function(b, k){ b.classList.toggle('cur', k === n); if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    } else applyTab(n);
+    clipsPlay(outro && inView);
+    fit();
+  }
+  function sceneAt(p){ return Math.max(0, Math.min(NSC - 1, Math.floor(p * NSC))); }
   function modeSync(){
+    var was = pinned; pinned = !!(art && track && stick && mqP.matches);
+    if (art) art.classList.toggle('pin', pinned);
+    if (pinned !== was){
+      /* the "how the graph was drawn" caption sits under the n8n canvas in the pinned layout, under the legend otherwise */
+      caps.forEach(function(c){ (pinned && canvas ? canvas : fig).appendChild(c); });
+      if (!pinned){
+        art.removeAttribute('data-scene'); art.style.removeProperty('--cbxh'); scene = -1; outro = false;
+        grid.style.transform = ''; if (clips) clips.style.transform = '';
+      }
+    }
+    if (pinned){
+      fig.classList.remove('tabbed');
+      ScrollTrigger.refresh();
+      inView = stView.isActive;
+      scene = -1; setScene(sceneAt(stPin.progress));
+      if (inView && !userPaused && !outro) tw.play(); else tw.pause();
+      return;
+    }
     if (mqT.matches){ fig.classList.add('tabbed'); applyTab(sel >= 0 ? sel : 0); }
     else {
       fig.classList.remove('tabbed'); sel = -1;
@@ -2411,6 +2662,12 @@ html.still *{animation:none!important;transition:none!important}
   tabs.forEach(function(b){
     b.addEventListener('click', function(){
       var i = +b.dataset.go;
+      if (pinned){   /* the page scrolls to that scene; the scroll position then selects it */
+        var span = track.offsetHeight - innerHeight;
+        window.scrollTo({ top: window.scrollY + track.getBoundingClientRect().top + span * ((i + .1) / NSC) + 2, behavior: 'smooth' });
+        return;
+      }
+      if (i >= SEG.length) return;
       if (mqT.matches){ applyTab(i); keepView(); ScrollTrigger.refresh(); return; }
       seek(stageStart(i), true);
       if (narrow()) stages[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -2419,15 +2676,30 @@ html.still *{animation:none!important;transition:none!important}
 
   ScrollTrigger.create({
     trigger: fig, start: 'top 80%', end: 'bottom 12%',
-    onToggle: function(s){ inView = s.isActive; if (inView && !userPaused) tw.play(); else tw.pause(); }
+    onToggle: function(s){ if (pinned) return; inView = s.isActive; if (inView && !userPaused) tw.play(); else tw.pause(); }
   });
+  /* pinned layout: scroll progress through the track picks the scene; the clock runs while the pinned screen is on view */
+  var stPin = ScrollTrigger.create({
+    trigger: track, start: 'top top', end: 'bottom bottom',
+    onUpdate: function(s){ if (pinned) setScene(sceneAt(s.progress)); }
+  });
+  var stView = ScrollTrigger.create({
+    trigger: track, start: 'top 70%', end: 'bottom 30%',
+    onToggle: function(s){
+      if (!pinned) return;
+      inView = s.isActive;
+      if (inView && !userPaused && !outro) tw.play(); else tw.pause();
+      clipsPlay(outro && inView);
+    }
+  });
+  ScrollTrigger.addEventListener('refresh', fit);
   /* stacked layout: restart the clock at the stage that scrolls into view */
   gsap.matchMedia().add('(min-width:861px) and (max-width:1280px)', function(){
     stages.forEach(function(el, i){
       ScrollTrigger.create({
         trigger: el, start: 'top 62%', end: 'bottom 38%',
-        onEnter: function(){ seek(stageStart(i), true); },
-        onEnterBack: function(){ seek(stageStart(i), true); }
+        onEnter: function(){ if (!pinned) seek(stageStart(i), true); },
+        onEnterBack: function(){ if (!pinned) seek(stageStart(i), true); }
       });
     });
   });
@@ -2436,17 +2708,110 @@ html.still *{animation:none!important;transition:none!important}
     var vio = new IntersectionObserver(function(es){
       es.forEach(function(e){
         var v = e.target;
+        if (pinned && art.contains(v)){ if (!(outro && inView)) v.pause(); return; }   /* pinned: the closing scene starts and stops the clips */
+        if (v.closest('.pin .pinx-scene:not(.cur)')){ v.pause(); return; }           /* a one-screen chapter that has this clip in a scene not on show */
         if (e.isIntersecting && e.intersectionRatio >= .5){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
         else v.pause();
       });
     }, { threshold: [0, .5] });
-    Array.prototype.slice.call(document.querySelectorAll('video.cbvid')).forEach(function(v){ vio.observe(v); });
+    cbvids.forEach(function(v){ vio.observe(v); });
   }
   $('img').forEach(function(im){ im.addEventListener('load', function(){ ScrollTrigger.refresh(); }); });
 
   render(0);
-  modeSync(); if (mqT.addEventListener) mqT.addEventListener('change', modeSync);
+  modeSync(); if (mqT.addEventListener){ mqT.addEventListener('change', modeSync); mqP.addEventListener('change', modeSync); }
   window.__cb = { paused: function(){ return tw.paused(); }, now: function(){ return st.t; }, seek: function(t){ userPaused = true; tw.pause(); setPlayLabel(); seek(t, false); }, T: T };
+})();
+</script>
+
+<script>
+/* ---- one-screen chapters (career, migration orchestration): the chapter is pinned to the viewport and scroll steps through its scenes.
+   Effects on only, and only when the window is wide and tall enough; otherwise the chapter keeps its normal layout.
+   Markup: .pinx-track > .pinx-stick > (.pinx-tabs, .pinx-scene ...). The script adds .pin to the host and .cur to the scene on show,
+   and shrinks a scene that is still taller than its area. ---- */
+(function(){
+  var root = document.documentElement;
+  if (!root.classList.contains('gl')) return;
+  var all = [];
+  function setup(host, query){
+    if (!host) return;
+    var track = host.querySelector('.pinx-track'), stick = host.querySelector('.pinx-stick'); if (!track || !stick) return;
+    var scenes = Array.prototype.slice.call(host.querySelectorAll('.pinx-scene')), N = scenes.length; if (!N) return;
+    var mq = matchMedia(query), pinned = false, scene = -1;
+    host.style.setProperty('--pinx-n', N);
+    function area(sc){
+      var box = sc.parentNode;
+      if (box === stick) return parseFloat((getComputedStyle(stick).gridTemplateRows || '').split(' ')[1]) || 0;
+      var cs = getComputedStyle(box); return box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    }
+    function fit(){
+      if (!pinned) return;
+      scenes.forEach(function(sc){
+        sc.style.transform = 'none'; var h = area(sc), n = sc.offsetHeight;
+        sc.style.transform = h > 0 && n > h + 1 ? 'scale(' + (h / n).toFixed(4) + ')' : '';
+      });
+      /* a block outside the scenes that has to fit the screen height, less the block named in data-pinx-fit */
+      Array.prototype.forEach.call(host.querySelectorAll('[data-pinx-fit]'), function(el){
+        el.style.transform = 'none';
+        var cs = getComputedStyle(stick), h = stick.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        var less = el.dataset.pinxFit && host.querySelector(el.dataset.pinxFit); if (less) h -= less.offsetHeight + 10;
+        var n = el.offsetHeight;
+        el.style.transform = h > 0 && n > h + 1 ? 'scale(' + (h / n).toFixed(4) + ')' : '';
+      });
+    }
+    function onView(){ var r = track.getBoundingClientRect(); return r.top < innerHeight * .7 && r.bottom > innerHeight * .3; }
+    function clips(){
+      scenes.forEach(function(sc, k){
+        Array.prototype.forEach.call(sc.querySelectorAll('video'), function(v){
+          if (!v.getClientRects().length) return;
+          if (k === scene && onView()){ if (v.paused && v.muted){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } }
+          else if (!v.paused) v.pause();
+        });
+      });
+    }
+    function show(n){
+      scene = n;
+      scenes.forEach(function(sc, k){ sc.classList.toggle('cur', k === n); });
+      Array.prototype.forEach.call(host.querySelectorAll('.pinx-tabs button'), function(b){
+        var on = +b.dataset.go === n; b.classList.toggle('cur', on);
+        if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+      fit();
+    }
+    function update(resized){
+      var want = mq.matches && root.classList.contains('gl');
+      if (want !== pinned){
+        pinned = want; host.classList.toggle('pin', pinned); scene = -1;
+        if (!pinned){
+          scenes.forEach(function(sc){ sc.classList.remove('cur'); sc.style.transform = ''; });
+          Array.prototype.forEach.call(host.querySelectorAll('[data-pinx-fit]'), function(el){ el.style.transform = ''; });
+        }
+        if (resized){   /* the chapter changed height: let the other scroll-driven parts measure again */
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+          setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 0);
+        }
+      }
+      if (!pinned) return;
+      var span = track.offsetHeight - innerHeight, p = span > 0 ? -track.getBoundingClientRect().top / span : 0;
+      var n = Math.max(0, Math.min(N - 1, Math.floor(p * N)));
+      if (n !== scene) show(n); else if (resized) fit();
+      clips();
+    }
+    host.addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('.pinx-tabs button'); if (!b || !pinned) return;
+      var span = track.offsetHeight - innerHeight;
+      window.scrollTo({ top: window.scrollY + track.getBoundingClientRect().top + span * ((+b.dataset.go + .1) / N) + 2, behavior: 'smooth' });
+    });
+    all.push(update); update(false);
+  }
+  setup(document.getElementById('career'), '(min-width:1100px) and (min-height:640px)');
+  setup(document.getElementById('harness'), '(min-width:1101px) and (min-height:640px)');   /* at 1100px and under the seven steps stack */
+  if (!all.length) return;
+  var tick = 0;
+  addEventListener('scroll', function(){ if (tick) return; tick = requestAnimationFrame(function(){ tick = 0; all.forEach(function(u){ u(false); }); }); }, { passive: true });
+  var again = function(){ all.forEach(function(u){ u(true); }); };
+  addEventListener('resize', again); addEventListener('load', again);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
 })();
 </script>
 
@@ -3461,6 +3826,8 @@ async function boot(){
   document.getElementById('phClose').addEventListener('click', closeFull);
   phDlg.addEventListener('close', ()=>{ modalOpen = false; vFull.pause(); vFull.removeAttribute('src'); vFull.load(); });
   phDlg.addEventListener('click', e=>{ if (e.target === phDlg) closeFull(); });
+  // the real-screens dialog (built in cases.js) reports open/close: hold the film while it covers the chapter
+  document.addEventListener('pf:modal', e=>{ modalOpen = !!(e.detail && e.detail.open); if (modalOpen){ vEx.pause(); vDemo.pause(); } });
 
   function phUpdate(sy,dt){
     const q = clamp((sy-phTop)/phSpan,0,1);
