@@ -739,6 +739,8 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 .cbsrc{position:relative;padding:12px 12px 12px;border:1px solid var(--line);background:rgba(10,18,22,.7);transition:border-color .5s,background .5s}
 .cbflow:not(.anim) .cbsrc,.cbsrc.on{border-color:rgba(127,214,204,.4);background:rgba(18,40,44,.45)}
 .cbsrc h5{font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:calc(.12em*var(--trk,1));color:var(--ice);margin-bottom:6px}
+html[lang="en"] .cbsrc h5{padding-right:80px}   /* English titles are long enough to run under the "New post" chip */
+html[lang="en"] #centumbob.pin .cbsrc h5{letter-spacing:0}
 .cb-chips{display:grid;gap:2px;margin-bottom:8px}
 .cb-chips li{font-size:13.5px;line-height:1.4;color:var(--ink)}
 .cb-chips small{color:var(--dim);font-size:12px}
