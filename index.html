@@ -947,32 +947,37 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
   .cb-tabs button,.cb-btns button{padding:6px 9px;font-size:11px;min-height:32px}
   .cb-tabs{gap:6px}
 }
-/* ===== CENTUM BOB pinned chapter. The flow script sets #centumbob.pin (effects on, at least 1100x640); without it the layout above applies.
-   It stays inside the case panel (.pf-hold), never wider. One screen: left = title, gripe, summary; right = one stage of the flow at a time. Scroll steps 출처 → 워크플로우 → 읽기 → 결과 → 영상·기록.
+/* ===== CENTUM BOB pinned chapter. The flow script sets #centumbob.pin (effects on, at least 1200x700: smaller than that the four stages
+   would be too small to read); without it the layout above applies.
+   It stays inside the case panel (.pf-hold), never wider. Scroll steps through two scenes (data-scene on the article):
+   0   = the four stages side by side on one clock, as on wide screens without the pin, with the real n8n canvas as a strip under them.
+         The stages are laid out at a design width (--cbdw) and shrunk by the script to fit the screen, so all four are on show at once;
+   out = left: gripe, summary, points, facts; right: videos. (The script moves the gripe and summary into the left column.)
    figure.cbflow and .cbx-out become display:contents so their parts are placed straight on the .cbx-stick grid. ===== */
 .cb-tab-x,.cb-w1{display:none}
 #centumbob.pin .cb-w0{display:none}
 #centumbob.pin .cb-w1{display:inline}
 #centumbob.pin{padding:0;scroll-margin-top:0}
-#centumbob.pin .cbx-track{position:relative;height:500vh}
-#centumbob.pin .cbx-stick{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;padding:64px 0 14px;display:grid;grid-template-columns:clamp(260px,30%,330px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px clamp(20px,2.4vw,36px)}
-#centumbob.pin .cbx-stick::before{content:"";grid-area:2/2;border:1px solid var(--line);background:rgba(5,9,13,.5);pointer-events:none}
+#centumbob.pin .cbx-track{position:relative;height:270vh}
+#centumbob.pin .cbx-stick{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;padding:64px 0 14px;display:grid;grid-template-columns:clamp(260px,30%,330px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:10px clamp(20px,2.4vw,36px)}
+#centumbob.pin .cbx-stick::before{content:"";grid-area:2/2;border:1px solid var(--line);background:rgba(5,9,13,.5);pointer-events:none;transition:opacity .4s}
+#centumbob.pin[data-scene="0"] .cbx-stick::before{opacity:0}
 #centumbob.pin .proj-head{grid-area:1/1;align-self:end;align-items:center;gap:14px}
 #centumbob.pin .idx{font-size:54px;-webkit-text-stroke-width:1.2px}
 #centumbob.pin .proj-head h3{font-size:clamp(24px,2.2vw,32px)}
 #centumbob.pin .proj-head .tag{font-size:12px}
-#centumbob.pin .cbx-in,#centumbob.pin .cols{grid-area:2/1;align-self:start;min-width:0;transition:opacity .4s,visibility .4s}
-#centumbob.pin .gripe-q{margin-top:12px;padding-left:18px;font-size:clamp(20px,1.85vw,27px)}
+#centumbob.pin .cols{grid-area:2/1;align-self:start;min-width:0;transform-origin:0 0;transition:opacity .4s,visibility .4s}
+#centumbob.pin .gripe-q{margin-top:2px;padding-left:18px;font-size:clamp(19px,1.7vw,25px)}
 #centumbob.pin .gripe-q small{font-size:13.5px}
-#centumbob.pin .sum{margin-top:18px;max-width:none;font-size:15.5px;line-height:1.72}
+#centumbob.pin .sum{margin-top:14px;max-width:none;font-size:15px;line-height:1.7}
 #centumbob.pin .cbx-out{display:contents}
-#centumbob.pin .cols{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:14px}
+#centumbob.pin .cols{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:0}
 #centumbob.pin .points{gap:8px}
 #centumbob.pin .points li{font-size:14.5px;line-height:1.6}
 #centumbob.pin .facts{font-size:13.5px}
 #centumbob.pin .links{margin-top:16px;gap:8px}
 #centumbob.pin .links a{padding:7px 13px;font-size:12px}
-#centumbob.pin:not([data-scene="out"]) .cols,#centumbob.pin[data-scene="out"] .cbx-in{opacity:0;visibility:hidden;pointer-events:none}
+#centumbob.pin:not([data-scene="out"]) .cols{opacity:0;visibility:hidden;pointer-events:none}
 #centumbob.pin .cbflow{display:contents;container-type:normal}
 #centumbob.pin .cbflow > .cb-cap{display:none}
 #centumbob.pin .cb-ctl{grid-area:1/2;align-self:end;position:relative;top:auto;z-index:auto;background:none;margin:0;padding:0 0 10px;gap:8px 14px}
@@ -981,46 +986,54 @@ footer a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 #centumbob.pin .cb-tabs button,#centumbob.pin .cb-btns button{padding:6px 11px;font-size:11.5px}
 #centumbob.pin .cb-btns{margin-left:auto}
 #centumbob.pin[data-scene="out"] .cb-btns{visibility:hidden}
-#centumbob.pin .cb-grid{grid-area:2/2;align-self:center;margin:0 14px;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;transform-origin:50% 50%}
-#centumbob.pin .cb-grid:has(> .cb-canvas.sel){grid-template-columns:auto minmax(0,1fr)}
-#centumbob.pin .cbs:not(.sel),#centumbob.pin .cb-link,#centumbob.pin .cb-canvas:not(.sel){display:none}
-#centumbob.pin .cbs{width:auto;max-width:none;margin:0;animation:cbxin .45s ease both}
-#centumbob.pin .cb-grid > .cb-canvas{grid-column:2;grid-row:1;margin:0;animation:cbxin .45s .08s ease both}
 @keyframes cbxin{from{opacity:0;transform:translateY(10px)}}
-#centumbob.pin .cb-legend{grid-area:2/1;align-self:end;margin:0;padding:0;background:none;gap:6px 16px}
-#centumbob.pin .cb-clips{grid-area:2/2;align-self:center;margin:0 14px;gap:14px;transform-origin:50% 50%}
-#centumbob.pin:not([data-scene="out"]) .cb-clips{visibility:hidden;pointer-events:none}
-#centumbob.pin[data-scene="out"] .cb-clips{animation:cbxin .45s ease both}
-#centumbob.pin[data-scene="out"] .cb-grid,#centumbob.pin[data-scene="out"] .cb-legend{visibility:hidden}
-/* one stage, laid out wide. --cbxh is the height of the stage area (set by the script) */
-#centumbob.pin .cbs.sel[data-cbstage="0"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
-#centumbob.pin .cbs.sel[data-cbstage="0"] > :not(.cbsrc){grid-column:1/-1}
-#centumbob.pin .cbs.sel[data-cbstage="1"]{--svgh:clamp(300px,var(--cbxh,640px) - 178px,560px);width:max(300px,calc(var(--svgh) * 400 / 652 + 34px))}
-#centumbob.pin .cb-svg{height:var(--svgh);width:auto;max-width:100%}
-#centumbob.pin .cb-svg .stubt{display:none}
-#centumbob.pin .cam{height:clamp(200px,var(--cbxh,640px) * .4,300px)}
-/* small box: draw the canvas smaller so several nodes are on show at once, with the node row in the middle of the box */
-#centumbob.pin .cvs{top:50%;width:1500px;transform:translate(var(--cx,0px),-52%)}
-#centumbob.pin .cb-canvas .cb-cap{margin-top:12px;padding:0;background:none;font-size:12.5px;line-height:1.62}
-#centumbob.pin .cbs.sel[data-cbstage="2"]{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:12px 14px;align-items:start}
-#centumbob.pin .cbs.sel[data-cbstage="2"] > :not(.cb-lane){grid-column:1/-1}
-#centumbob.pin .cb-photo{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@keyframes cbxfade{from{opacity:0}}
+/* scene 0: four stages across both columns. The rules after the first undo the stacked layout that narrower windows use. */
+#centumbob.pin .cb-grid{grid-area:2/1/3/3;align-self:start;justify-self:start;width:var(--cbdw,1380px);margin:0;grid-template-columns:minmax(0,1.3fr) 22px minmax(0,1.3fr) 22px minmax(0,1.7fr) 22px minmax(0,.95fr);transform-origin:0 0}
+#centumbob.pin:not([data-scene="0"]) .cb-grid{visibility:hidden;pointer-events:none}
+#centumbob.pin[data-scene="0"] .cb-grid{animation:cbxfade .45s ease both}
+#centumbob.pin .cb-grid > *{grid-row:1}
+#centumbob.pin .cbs{width:auto;max-width:none;margin:0;gap:9px;padding:13px 14px 14px}
+#centumbob.pin .cbsrc,#centumbob.pin .cb-lane,#centumbob.pin .cb-out{padding:9px 11px}
+#centumbob.pin .cb-link{height:auto}
+#centumbob.pin .cb-link::before{left:0;right:0;top:50%;bottom:auto;width:auto;height:2px;margin:-1px 0 0}
+#centumbob.pin .cb-link::after{left:auto;right:1px;top:50%;bottom:auto;margin:-4px 0 0;transform:rotate(45deg)}
+#centumbob.pin .cb-link.on::before{background:linear-gradient(90deg,var(--mint),var(--ice))}
+#centumbob.pin .cb-link .dot{left:calc(var(--p,0) * 100%);top:50%;margin:-5px 0 0 -5px}
+#centumbob.pin .cb-svg .stubt{display:inline}
+/* pictures keep a fixed share of each stage, so a wider design width makes the row shorter (the script relies on that) */
+#centumbob.pin .cb-svg{max-width:420px}
+#centumbob.pin .cb-photo{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
 #centumbob.pin .cb-rows ol{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
-#centumbob.pin .cbs.sel[data-cbstage="3"]{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:12px 14px;align-items:start}
-#centumbob.pin .cbs.sel[data-cbstage="3"] > .cbh{grid-column:1/-1}
-#centumbob.pin .cbs.sel[data-cbstage="3"] > .cb-out:first-of-type{grid-row:2 / span 2;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
-#centumbob.pin .cbs.sel[data-cbstage="3"] > .cb-out:first-of-type > :not(.crop):not(.cap2){grid-column:1/-1}
+#centumbob.pin .cbs[data-cbstage="3"] > .cb-out:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+#centumbob.pin .cbs[data-cbstage="3"] > .cb-out:first-of-type > :not(.crop):not(.cap2){grid-column:1/-1}
 #centumbob.pin .crop.desk,#centumbob.pin .crop.desk ~ .cap2{grid-column:1}
 #centumbob.pin .crop.mob,#centumbob.pin .crop.mob ~ .cap2{grid-column:2}
 #centumbob.pin .crop{grid-row:2}
 #centumbob.pin .cap2{grid-row:3;margin-top:0}
+/* under the stages: the n8n canvas as a strip (the script moves it out of the stage grid), with the colour legend in its lower left corner */
+#centumbob.pin .cb-canvas{grid-area:3/1/4/3;position:relative;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:0 18px;align-items:start;margin:0;padding:8px 14px}
+#centumbob.pin .cb-canvas-h{display:block;margin:0}
+#centumbob.pin .cb-canvas-h .kd{vertical-align:2px;margin-right:8px}
+#centumbob.pin .cb-canvas-h h4{display:inline;font-size:15px}
+#centumbob.pin .cb-canvas-h small{display:block;margin-top:3px;font-size:11.5px;line-height:1.4}
+html[lang="en"] #centumbob.pin .cb-canvas{grid-template-columns:minmax(0,440px) minmax(0,1fr)}
+html[lang="en"] #centumbob.pin .cb-capbtn{right:calc(100% - 454px)}
+#centumbob.pin .cam{height:90px}
+#centumbob.pin .cvs{top:50%;width:940px;transform:translate(var(--cx,0px),-53.2%)}
+#centumbob.pin .cb-legend{grid-area:3/1/4/3;align-self:end;justify-self:start;position:relative;z-index:1;margin:0 0 9px 14px;padding:0;background:none;gap:4px 12px;font-size:11px}
+#centumbob.pin[data-scene="out"] .cb-canvas,#centumbob.pin[data-scene="out"] .cb-legend{display:none}
+/* how the graph was drawn: a note that opens over the strip */
+.cb-capbtn{display:none}
+#centumbob.pin .cb-capbtn{display:block;position:absolute;z-index:2;right:calc(100% - 354px);bottom:8px;padding:0;border:0;border-bottom:1px solid rgba(127,214,204,.4);background:none;color:var(--ice);font-family:var(--f-mono);font-size:11px;cursor:pointer}
+#centumbob.pin .cb-canvas .cb-cap{display:none;position:absolute;z-index:3;left:0;bottom:calc(100% + 8px);width:min(620px,100%);margin:0;padding:12px 14px;border:1px solid rgba(127,214,204,.4);background:rgba(5,9,13,.97);font-size:12.5px;line-height:1.62}
+#centumbob.pin .cb-canvas.capon .cb-cap{display:block}
+/* closing scene */
+#centumbob.pin .cb-clips{grid-area:2/2;align-self:center;margin:0 14px;gap:14px;transform-origin:50% 50%}
+#centumbob.pin:not([data-scene="out"]) .cb-clips{visibility:hidden;pointer-events:none}
+#centumbob.pin[data-scene="out"] .cb-clips{animation:cbxfade .45s ease both}
 @media (min-height:800px){
-  #centumbob.pin .cbs.sel[data-cbstage="3"] > .cb-out:first-of-type{grid-template-columns:minmax(0,1fr)}
-  #centumbob.pin .crop,#centumbob.pin .cap2{grid-row:auto}
-  #centumbob.pin .crop{width:min(100%,calc((var(--cbxh,640px) - 310px) / 2 * var(--ar,1.8)))}
-  #centumbob.pin .crop.mob,#centumbob.pin .crop.mob ~ .cap2{grid-column:1}
-  #centumbob.pin .cap2{margin-top:-4px}
-  /* closing scene: the two videos stack so each can be larger */
+  /* the two videos stack so each can be larger */
   #centumbob.pin .cb-clips{grid-template-columns:minmax(0,1fr);justify-items:center}
   #centumbob.pin .cb-clip{width:min(100%,calc((var(--cbxh,640px) - 84px) / 2 * 16 / 9))}
 }
@@ -1617,8 +1630,8 @@ html.still *{animation:none!important;transition:none!important}
           <!-- 2. N8N GRAPH -->
           <section class="cbs" data-cbstage="1" aria-labelledby="cbh2">
             <header class="cbh"><span class="n">02</span><h4 data-l="ko" id="cbh2">n8n 워크플로우</h4><h4 data-l="en" id="cbh2">n8n workflow</h4><b data-l="ko" class="kd" data-kind="code">코드</b><b data-l="en" class="kd" data-kind="code">Code</b></header>
-            <p data-l="ko" class="cb-note">저장소 워크플로우 JSON을 9칸으로 묶은 그래프입니다. 새 글이 아니면 여기서 멈춥니다. <span class="cb-w0">아래에</span><span class="cb-w1">오른쪽에</span> n8n 원본 화면이 있습니다.</p>
-            <p data-l="en" class="cb-note">The repository's workflow JSON, grouped into nine boxes. Anything that is not a new post stops here. The original n8n canvas is <span class="cb-w0">below</span><span class="cb-w1">on the right</span>.</p>
+            <p data-l="ko" class="cb-note">저장소 워크플로우 JSON을 9칸으로 묶은 그래프입니다. 새 글이 아니면 여기서 멈춥니다. <span class="cb-w0">아래에</span><span class="cb-w1">아래에</span> n8n 원본 화면이 있습니다.</p>
+            <p data-l="en" class="cb-note">The repository's workflow JSON, grouped into nine boxes. Anything that is not a new post stops here. The original n8n canvas is <span class="cb-w0">below</span><span class="cb-w1">below</span>.</p>
             <svg class="cb-svg" viewBox="0 0 400 652" role="img" aria-labelledby="cbsvgT cbsvgD" focusable="false">
               <title data-l="ko" id="cbsvgT">n8n 워크플로우 노드 그래프</title>
               <title data-l="en" id="cbsvgT">n8n workflow node graph</title>
@@ -2415,6 +2428,14 @@ html.still *{animation:none!important;transition:none!important}
   if (!fig) return;
   if (!root.classList.contains('gl') || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
+  /* pinned layout: the note on how the graph was drawn opens over the canvas strip from this button */
+  (function(){
+    var h = fig.querySelector('.cb-canvas-h'); if (!h) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cb-capbtn'; b.setAttribute('aria-expanded', 'false');
+    b.textContent = (typeof PF_LANG !== 'undefined' && PF_LANG === 'en') ? 'How it was drawn' : '그래프를 그린 방법';
+    b.addEventListener('click', function(){ var on = h.parentNode.classList.toggle('capon'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+    h.appendChild(b);
+  })();
 
   var T = 20;                         /* loop length (s); the last ~3 s hold the finished state */
   var STAGE_AT = [0, 2.4, 8.2, 14.8]; /* where each stage starts */
@@ -2532,8 +2553,9 @@ html.still *{animation:none!important;transition:none!important}
     var cur = sel >= 0 ? sel : t < STAGE_AT[1] ? 0 : t < STAGE_AT[2] ? 1 : t < 13.2 ? 2 : t < STAGE_AT[3] ? 1 : 3;
     for (i = 0; i < stages.length; i++) stages[i].classList.toggle('act', i === cur);
     for (i = 0; i < tabs.length; i++){
-      tabs[i].classList.toggle('cur', i === cur);
-      if (i === cur) tabs[i].setAttribute('aria-current', 'step'); else tabs[i].removeAttribute('aria-current');
+      var tcur = +tabs[i].dataset.go === cur;
+      tabs[i].classList.toggle('cur', tcur);
+      if (tcur) tabs[i].setAttribute('aria-current', 'step'); else tabs[i].removeAttribute('aria-current');
     }
     fig.style.setProperty('--prog', (t / T).toFixed(4));
     fig.style.setProperty('--seam', Math.min(1, .3 + seg(t, 0, .6) * .7, 1 - seg(t, T - .45, T) * .7).toFixed(2));
@@ -2546,6 +2568,7 @@ html.still *{animation:none!important;transition:none!important}
   /* the workflow pauses at "parse menu data" while stage 3 reads the post (8.4 ~ 13.0). Shown on its own, stage 2 skips that wait
      and runs on through upload, title update and the Telegram alert. */
   var SKIP = { 1: [8.4, 13.0] };
+  var pending = null;   /* pinned layout: a clock time to start the four-stage scene at (a stage tab was pressed on the closing scene) */
   var tw = gsap.to(st, { t: T, duration: T, ease: 'none', repeat: -1, paused: true, onUpdate: function(){
     if (sel >= 0 && (st.t >= SEG[sel][1] || st.t < SEG[sel][0] - .01)){ seek(SEG[sel][0], true); return; }
     if (sel >= 0 && SKIP[sel] && st.t >= SKIP[sel][0] && st.t < SKIP[sel][1]){ seek(SKIP[sel][1], true); return; }
@@ -2556,8 +2579,8 @@ html.still *{animation:none!important;transition:none!important}
   /* wide screens: the chapter is pinned to one screen and scroll steps through the four stages plus a closing scene (videos, points, facts).
      pinned = that layout is on; scene = 0..3 a stage, 4 the closing scene (outro) */
   var art = document.getElementById('centumbob'), track = document.getElementById('cbTrack'), stick = document.getElementById('cbStick');
-  var mqP = matchMedia('(min-width:1100px) and (min-height:640px)'), pinned = false, scene = -1, outro = false, NSC = 5;
-  var caps = $('.cb-cap'), clips = art ? art.querySelector('.cb-clips') : null;
+  var mqP = matchMedia('(min-width:1200px) and (min-height:700px)'), pinned = false, scene = -1, outro = false, NSC = 2;
+  var caps = $('.cb-cap'), clips = art ? art.querySelector('.cb-clips') : null, side = art ? art.querySelector('.cbx-out > .cols') : null, intro = art ? art.querySelector('.cbx-in') : null;
   var cbvids = Array.prototype.slice.call(document.querySelectorAll('video.cbvid'));
   var ownvids = cbvids.filter(function(v){ return art && art.contains(v); });
 
@@ -2591,18 +2614,34 @@ html.still *{animation:none!important;transition:none!important}
     if (canvas) canvas.classList.toggle('sel', i === 1);
     seek(SEG[i][0], true);
   }
-  /* pinned layout: make the stage area's height known to the CSS, and shrink a stage that still does not fit it */
+  /* pinned layout: make the frame's height known to the CSS, shrink what is taller than it, and size the four stages to the room above the canvas strip */
   function fit(){
     if (!pinned) return;
-    var h = parseFloat((getComputedStyle(stick).gridTemplateRows || '').split(' ')[1]) || 0;
-    if (!h) return;
-    h -= 32;   /* inset inside the frame */
+    var rowH = parseFloat((getComputedStyle(stick).gridTemplateRows || '').split(' ')[1]) || 0;
+    if (!rowH) return;
+    var h = rowH - 32;   /* inset inside the frame */
     art.style.setProperty('--cbxh', Math.round(h) + 'px');
-    [grid, clips].forEach(function(el){
-      if (!el) return;
-      el.style.transform = 'none'; var n = el.offsetHeight;
-      el.style.transform = n > h + 1 ? 'scale(' + (h / n).toFixed(4) + ')' : '';
-    });
+    if (clips){
+      clips.style.transform = 'none'; var n = clips.offsetHeight;
+      clips.style.transform = n > h + 1 ? 'scale(' + (h / n).toFixed(4) + ')' : '';
+    }
+    if (side){   /* closing scene: the left column (gripe, summary, points, facts, links) has to fit the same height */
+      side.style.transform = 'none'; var sh = rowH, sn = side.offsetHeight;
+      side.style.transform = sn > sh + 1 ? 'scale(' + (sh / sn).toFixed(4) + ')' : '';
+    }
+    /* four stages: a wider design width makes them shorter, a narrower one taller. Find the width whose shape matches the room
+       (aw x ah: 20px into the panel's padding on each side), so the text comes out as large as the screen allows. */
+    if (outro) return;   /* the strip under the stages is not laid out on the closing scene, so the row is taller there */
+    var aw = stick.clientWidth + 40, ah = rowH - 2, W = aw, H = 0, sc = 0;
+    var tryW = function(w){
+      art.style.setProperty('--cbdw', w + 'px'); var hh = grid.offsetHeight, k = Math.min(1, aw / w, ah / hh);
+      if (k > sc){ sc = k; W = w; H = hh; }
+    };
+    grid.style.transform = 'none';
+    for (var w0 = aw; w0 <= 2300; w0 += 90) tryW(Math.round(w0));          /* coarse pass */
+    var mid = W; [-60, -30, 30, 60].forEach(function(dw){ if (mid + dw >= aw) tryW(mid + dw); });   /* then around the best */
+    art.style.setProperty('--cbdw', W + 'px');
+    grid.style.transform = 'translate(' + ((aw - W * sc) / 2 - 20).toFixed(1) + 'px,' + Math.max(0, (ah - H * sc) / 2).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
   }
   function clipsPlay(on){
     ownvids.forEach(function(v){
@@ -2611,13 +2650,12 @@ html.still *{animation:none!important;transition:none!important}
   }
   function setScene(n){
     if (n === scene) return;
-    scene = n; outro = n >= SEG.length;
+    scene = n; outro = n >= NSC - 1;
     art.setAttribute('data-scene', outro ? 'out' : String(n));
     if (outro){
       tw.pause();
-      stages.forEach(function(s){ s.classList.remove('sel'); }); if (canvas) canvas.classList.remove('sel');
-      tabs.forEach(function(b, k){ b.classList.toggle('cur', k === n); if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    } else applyTab(n);
+      tabs.forEach(function(b){ var on = +b.dataset.go === 4; b.classList.toggle('cur', on); if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    } else { seek(pending != null ? pending : 0, true); pending = null; }   /* the four stages, whole clock */
     clipsPlay(outro && inView);
     fit();
   }
@@ -2628,13 +2666,18 @@ html.still *{animation:none!important;transition:none!important}
     if (pinned !== was){
       /* the "how the graph was drawn" caption sits under the n8n canvas in the pinned layout, under the legend otherwise */
       caps.forEach(function(c){ (pinned && canvas ? canvas : fig).appendChild(c); });
+      /* pinned: the n8n canvas is a strip under the stage grid, so it leaves the grid; otherwise it sits after the workflow stage */
+      if (canvas){ if (pinned) fig.insertBefore(canvas, grid); else grid.insertBefore(canvas, stages[1].nextElementSibling); canvas.classList.remove('capon'); }
+      /* pinned: gripe and summary open the closing scene's left column; otherwise they come before the flow */
+      if (intro && side){ if (pinned) side.insertBefore(intro, side.firstChild); else stick.insertBefore(intro, fig); }
       if (!pinned){
-        art.removeAttribute('data-scene'); art.style.removeProperty('--cbxh'); scene = -1; outro = false;
-        grid.style.transform = ''; if (clips) clips.style.transform = '';
+        art.removeAttribute('data-scene'); art.style.removeProperty('--cbxh'); art.style.removeProperty('--cbdw'); scene = -1; outro = false; pending = null;
+        grid.style.transform = ''; if (clips) clips.style.transform = ''; if (side) side.style.transform = '';
       }
     }
     if (pinned){
-      fig.classList.remove('tabbed');
+      fig.classList.remove('tabbed'); sel = -1;
+      stages.forEach(function(s){ s.classList.remove('sel'); }); if (canvas) canvas.classList.remove('sel');
       ScrollTrigger.refresh();
       inView = stView.isActive;
       scene = -1; setScene(sceneAt(stPin.progress));
@@ -2662,9 +2705,11 @@ html.still *{animation:none!important;transition:none!important}
   tabs.forEach(function(b){
     b.addEventListener('click', function(){
       var i = +b.dataset.go;
-      if (pinned){   /* the page scrolls to that scene; the scroll position then selects it */
+      if (pinned){   /* a stage tab moves the clock; the others scroll to their scene, and the scroll position then selects it */
+        var to = i >= 4 ? 1 : 0;
+        if (to === 0){ if (scene === 0){ seek(STAGE_AT[i], true); return; } pending = STAGE_AT[i]; }
         var span = track.offsetHeight - innerHeight;
-        window.scrollTo({ top: window.scrollY + track.getBoundingClientRect().top + span * ((i + .1) / NSC) + 2, behavior: 'smooth' });
+        window.scrollTo({ top: window.scrollY + track.getBoundingClientRect().top + span * ((to + .1) / NSC) + 2, behavior: 'smooth' });
         return;
       }
       if (i >= SEG.length) return;
