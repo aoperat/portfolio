@@ -1,0 +1,78 @@
+# 운영 배포. 테스트를 돌리고, 운영 이미지 두 개를 만들어 GitHub 이미지 저장소(GHCR)에 올린다.
+# 집 서버(homelab1)가 5분마다 새 이미지를 확인해서 받아 다시 켠다(서버의 homelab-deploy.timer).
+#
+# 배포하는 법 (둘 중 하나)
+#   - 태그:  git tag deploy-YYYYMMDD-N && git push origin deploy-YYYYMMDD-N
+#   - 단추:  GitHub 저장소 → Actions → "Deploy to production" → Run workflow   (또는 gh workflow run deploy-prod.yml)
+# main 에 push 하는 것만으로는 운영이 바뀌지 않는다.
+#
+# 되돌리기: 서버의 /srv/portfolio/compose.yaml 에서 image 의 :latest 를 이전 커밋 태그(:sha-xxxxxxx)로 바꾸고
+#           sudo docker compose up -d. 다시 자동으로 받게 하려면 :latest 로 되돌린다.
+name: Deploy to production
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "deploy-*"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test "tools/track/*.test.mjs"
+
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Short commit id
+        id: meta
+        run: echo "sha=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - name: Build and push portfolio-web
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          provenance: false
+          # 공개 주소가 https://iftwice.com/portfolio 라서 하위 경로 /portfolio 아래에 둔다(compose.yaml 참고).
+          build-args: |
+            BASE_PATH=/portfolio
+            SITE_URL=https://iftwice.com/portfolio
+          tags: |
+            ghcr.io/aoperat/portfolio-web:latest
+            ghcr.io/aoperat/portfolio-web:${{ steps.meta.outputs.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/aoperat/portfolio
+            org.opencontainers.image.revision=${{ github.sha }}
+      - name: Build and push portfolio-track
+        uses: docker/build-push-action@v6
+        with:
+          context: tools/track
+          push: true
+          provenance: false
+          tags: |
+            ghcr.io/aoperat/portfolio-track:latest
+            ghcr.io/aoperat/portfolio-track:${{ steps.meta.outputs.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/aoperat/portfolio
+            org.opencontainers.image.revision=${{ github.sha }}

@@ -1,4 +1,7 @@
-# 포트폴리오를 이 PC 에서 띄우는 묶음. 사용법은 DOCKER.md 참고.
+# 포트폴리오 운영 묶음. 집 서버(homelab1)의 /srv/portfolio 에서 돈다(2027-01-01 에 이 PC 에서 옮겼다). 이 파일의 사본이 거기에 있다.
+# 이미지는 GitHub Actions(.github/workflows/deploy-prod.yml)가 만들어 ghcr.io/aoperat/ 에 올리고, 서버가 5분마다 받아 다시 켠다.
+# 내보내기: main 에 push 한 뒤 배포 태그(git tag deploy-YYYYMMDD-N && git push origin deploy-YYYYMMDD-N). 자세한 것은 DOCKER.md 맨 위.
+# 아래 설명의 "이 PC" 는 이제 서버를 뜻한다(127.0.0.1 = 서버 안에서만 열린다).
 #   web   : 사이트(nginx)
 #   stats : 방문 통계(GoatCounter). 통계 화면은 이 PC 에서만 열린다.
 #   track : 방문자 활동 기록(구간별 머문 시간, 누른 것). 보는 화면은 이 PC 에서만 열린다.
@@ -6,14 +9,8 @@ name: portfolio
 
 services:
   web:
-    build:
-      context: .
-      args:
-        # 값은 같은 폴더의 .env 파일이나 환경변수로 바꿀 수 있다(없으면 오른쪽 기본값).
-        # 공개 주소가 https://iftwice.com/portfolio (예전 https://dolparo.com/portfolio) 라서 하위 경로 /portfolio 가 기본이다.
-        BASE_PATH: ${PORTFOLIO_BASE_PATH:-/portfolio}
-        SITE_URL: ${PORTFOLIO_SITE_URL:-https://iftwice.com/portfolio}
-    image: portfolio-web:local
+    # 공개 주소가 https://iftwice.com/portfolio 라서 이미지는 하위 경로 /portfolio 로 만들어진다(워크플로의 build-args).
+    image: ghcr.io/aoperat/portfolio-web:latest
     container_name: portfolio-web
     # PC 를 다시 켜도 자동으로 올라온다. 직접 끈(stop/down) 경우에만 꺼진 채로 둔다.
     restart: unless-stopped
@@ -56,9 +53,7 @@ services:
       - no-new-privileges:true
 
   track:
-    build:
-      context: ./tools/track
-    image: portfolio-track:local
+    image: ghcr.io/aoperat/portfolio-track:latest
     container_name: portfolio-track
     restart: unless-stopped
     mem_limit: 128m

@@ -2,6 +2,7 @@
 .git
 .gitignore
 .gitattributes
+.github
 .nojekyll
 .omc
 .preview-shots

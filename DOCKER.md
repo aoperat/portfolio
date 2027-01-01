@@ -1,4 +1,14 @@
-# 이 PC 에서 Docker 로 포트폴리오 운영하기
+# Docker 로 포트폴리오 운영하기
+
+> **2027-01-01 부터 운영은 집 서버(homelab1)에서 돌아요.** 이 PC 의 컨테이너 셋은 멈춰 두었고 다시 켜지 않아요(방문 기록이 둘로 갈라져요).
+>
+> - 운영 위치: 서버의 `/srv/portfolio` (`compose.yaml` 사본, 데이터 볼륨 `portfolio_stats-data`·`portfolio_track-data`)
+> - **내보내기**: 커밋해서 `main` 에 push → 배포 태그 push (`git tag deploy-YYYYMMDD-N && git push origin deploy-YYYYMMDD-N`) 또는 `gh workflow run deploy-prod.yml`. GitHub Actions 가 이미지를 만들어 GHCR 에 올리면 5분 안에 서버가 받아 다시 켜요. `main` 에 push 만 해서는 운영이 바뀌지 않아요.
+> - **방문 현황 화면과 통계 화면**은 서버 안에서만 열려요. 이 PC 에서 보려면 `ssh -L 8132:127.0.0.1:8132 -L 8131:127.0.0.1:8131 homelab1` 을 켜 둔 채 <http://localhost:8132/>, <http://localhost:8131/>.
+> - **백업**: 서버의 `/srv/portfolio/backup.sh` 가 매일 04:30(한국 시간)에 `/mnt/data/backup/portfolio/` 로 떠요(7일 보관). 이 PC 의 예약 작업 `portfolio-stats-backup` 은 꺼 두었어요.
+> - 밖에서 들어오는 길: 서버의 터널(`/srv/tunnel`)이 iftwice.com, dolparo.com 의 `/portfolio` 를 서버의 127.0.0.1:8130 으로 넘겨요.
+> - 아래 본문의 `docker compose ...` 명령과 `localhost:813x` 주소는 **서버에서**(`ssh homelab1`, `cd /srv/portfolio`, `sudo docker compose ...`) 쓰는 것으로 읽어 주세요. "갱신"과 `--build` 로 다시 만드는 방법, "통계 백업"·"복원하기"의 Windows 경로는 옛 방식이라 그대로는 맞지 않아요.
+
 
 이 저장소는 빌드 과정이 없는 정적 사이트예요(HTML, CSS, JS, 영상 파일 그대로).
 Docker 묶음에는 세 가지가 들어 있어요.
