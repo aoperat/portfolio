@@ -125,7 +125,7 @@ docker compose exec stats goatcounter db create site -vhost portfolio-stats.loca
 | --- | --- |
 | 예약 작업(Windows 작업 스케줄러) | `portfolio-stats-backup`, 매일 04:30. 창이 뜨지 않게 숨겨서 돌아요 |
 | 백업 파일 | `C:\WorkSpaces\portfolio-backup\stats-날짜-시간.sqlite3` (통계), `track-날짜-시간.sqlite3` (활동 기록) |
-| 사본(외장 디스크) | `F:\portfolio-stats-backup\`. 디스크가 꽂혀 있지 않으면 건너뛰어요 |
+| 사본(외장 디스크) | `F:\01_server-backup\portfolio-stats\`. 디스크가 꽂혀 있지 않으면 건너뛰어요 |
 | 결과 기록 | `C:\WorkSpaces\portfolio-backup\backup.log`. 한 줄에 `OK` / `FAIL` / `SKIP` |
 | 설정(폴더, 보관 일수) | `tools/backup/backup.config.psd1` |
 
@@ -154,7 +154,7 @@ docker compose start stats
 ```
 
 - 풀어서: ① 통계 서버를 잠깐 멈추고 ② 지금 파일을 `db.sqlite3.before-restore` 라는 이름으로 옆에 남겨 둔 다음 백업 파일로 바꿔 끼우고 ③ 다시 켜요. 사이트(`web`)는 그대로 열려 있어요.
-- `stats-20261222-0430.sqlite3` 자리에 되돌릴 백업 파일 이름을 적어요. 외장 디스크의 사본을 쓰려면 `C:\WorkSpaces\portfolio-backup` 자리에 `F:\portfolio-stats-backup` 을 적어요.
+- `stats-20261222-0430.sqlite3` 자리에 되돌릴 백업 파일 이름을 적어요. 외장 디스크의 사본을 쓰려면 `C:\WorkSpaces\portfolio-backup` 자리에 `F:\01_server-backup\portfolio-stats` 을 적어요.
 - 켠 뒤 <http://localhost:8131/> 에 로그인해서 숫자가 보이면 끝이에요. 문제없으면 남겨 둔 `db.sqlite3.before-restore` 는 지워도 돼요.
 - 볼륨까지 없어진 경우: `docker compose up -d` 로 먼저 띄운 뒤 위 순서를 그대로 해요("처음 한 번: 통계 계정 만들기"는 하지 않아도 돼요. 계정도 백업에 들어 있어요).
 

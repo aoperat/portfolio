@@ -10,7 +10,7 @@
 
   # 사본을 두는 곳 (외장 디스크). 디스크가 꽂혀 있지 않으면 건너뛰고 기록만 남긴다(실패로 치지 않음).
   # 사본을 만들지 않으려면 '' 로 둔다.
-  CopyDir = 'F:\portfolio-stats-backup'
+  CopyDir = 'F:\01_server-backup\portfolio-stats'
 
   # 보관 일수. 이보다 오래된 백업은 BackupDir 와 CopyDir 양쪽에서 지운다.
   KeepDays = 7
